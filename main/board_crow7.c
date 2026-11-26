@@ -4,8 +4,8 @@
 //
 // Screen: 800 x 480 16-bit RGB565 parallel panel (DE 42, VSYNC 41, HSYNC 40, PCLK 39 at 16 MHz;
 //         B0..B4 = 21, 47, 48, 45, 38; G0..G5 = 9, 10, 11, 12, 13, 14; R0..R4 = 7, 17, 18, 3, 46).
-//         The apps draw the 360 x 640 (640 x 360 landscape) tablet frame, scaled to fill the 800 x 480 panel.
-//         Portrait apps are transposed onto the landscape panel.
+//         The apps draw the 360 x 640 (640 x 360 landscape) tablet frame, scaled 1.25x to 800 x 450 with
+//         15 px black bars at the top and bottom of the 800 x 480 panel. Portrait apps transpose onto 800 x 450.
 // Touch:  GT911 at 0x5D (or 0x14) on I2C0 (SDA 15, SCL 16), reset pin GPIO1.
 // Power & Backlight: STC8H1K28 coprocessor at 0x30 on I2C0 (0x00..0xF4 brightness, 245 backlight off, 249 unmute,
 //         250 wake touch); GPIO19 and GPIO20 high for board power rails (not USB); GPIO2 high for v1.0 backlight.
@@ -63,6 +63,7 @@ static const char *TAG = "board";
 // Physical RGB panel dimensions (landscape native scan: 800 wide by 480 high)
 #define PANEL_W 800
 #define PANEL_H 480
+#define BAR_Y   15  // 360 * 5 / 4 = 450 active rows; (480 - 450) / 2 = 15 px black bars
 #define PCLK_HZ 16000000
 
 typedef struct {
@@ -299,38 +300,42 @@ static inline void expand_8_to_10(const uint16_t *p, uint16_t *dst)
 }
 
 // Fast sequential-read transpose for ORIENT_PORTRAIT: reads 8 consecutive source rows (5.7 KB) into internal RAM
-// per strip so PSRAM is never read with a 720-byte stride.
+// per strip so PSRAM is never read with a 720-byte stride. Scales 4 source rows to 5 panel lines (1.25x) from BAR_Y.
 static void draw_portrait(const uint16_t *fb, uint16_t *dst)
 {
     static uint16_t s_strip[8][LCD_W];
     for (int sx0 = 0, rx0 = 0; sx0 < LCD_H; sx0 += 8, rx0 += 10) {
         memcpy(s_strip, fb + sx0 * LCD_W, sizeof s_strip);
-        for (int ry = 0, sy = 0; sy < LCD_W; sy += 3, ry += 4) {
+        for (int ry = BAR_Y, sy = 0; sy < LCD_W; sy += 4, ry += 5) {
             const int px0 = LCD_W - 1 - sy;
             const int px1 = px0 - 1;
             const int px2 = px0 - 2;
-            uint16_t p0[8], p1[8], p2[8];
+            const int px3 = px0 - 3;
+            uint16_t p0[8], p1[8], p2[8], p3[8];
             for (int k = 0; k < 8; k++) {
                 p0[k] = s_strip[k][px0];
                 p1[k] = s_strip[k][px1];
                 p2[k] = s_strip[k][px2];
+                p3[k] = s_strip[k][px3];
             }
             uint16_t *d0 = dst + ry * PANEL_W + rx0;
             uint16_t *d1 = d0 + PANEL_W;
             uint16_t *d2 = d1 + PANEL_W;
             uint16_t *d3 = d2 + PANEL_W;
+            uint16_t *d4 = d3 + PANEL_W;
             expand_8_to_10(p0, d0);
             expand_8_to_10(p1, d1);
             memcpy(d2, d1, 10 * sizeof(uint16_t));
             expand_8_to_10(p2, d3);
+            expand_8_to_10(p3, d4);
         }
     }
     esp_cache_msync(dst, PANEL_W * PANEL_H * sizeof(uint16_t), ESP_CACHE_MSYNC_FLAG_DIR_C2M);
 }
 
 // The physical panel is 800 x 480 (landscape). In TFN OS's physical portrait coordinates (LCD_W=360, LCD_H=640),
-// ORIENT_LAND_A (the natural landscape view, 640 x 360) maps directly to the full 800 x 480 panel (5:4 horizontal,
-// 4:3 vertical) via an internal-RAM line buffer to maximize PSRAM burst write throughput.
+// ORIENT_LAND_A (the natural landscape view, 640 x 360) scales uniformly by 5:4 (1.25x) to 800 x 450, leaving
+// 15 black lines at the top and bottom of the 800 x 480 panel.
 static void draw_frame(const uint16_t *fb, int orient, uint16_t *dst)
 {
     static uint16_t s_line[PANEL_W];
@@ -339,11 +344,12 @@ static void draw_frame(const uint16_t *fb, int orient, uint16_t *dst)
         draw_portrait(fb, dst);
         return;
     }
-    for (int ry = 0, sy = 0; sy < LCD_W; sy += 3, ry += 4) {
+    for (int ry = BAR_Y, sy = 0; sy < LCD_W; sy += 4, ry += 5) {
         uint16_t *d0 = dst + ry * PANEL_W;
         uint16_t *d1 = d0 + PANEL_W;
         uint16_t *d2 = d1 + PANEL_W;
         uint16_t *d3 = d2 + PANEL_W;
+        uint16_t *d4 = d3 + PANEL_W;
         if (o == ORIENT_LAND_A) {
             scale_row_land_a(fb + sy * LCD_H, s_line);
             memcpy(d0, s_line, PANEL_W * sizeof(uint16_t));
@@ -352,6 +358,8 @@ static void draw_frame(const uint16_t *fb, int orient, uint16_t *dst)
             memcpy(d2, s_line, PANEL_W * sizeof(uint16_t));
             scale_row_land_a(fb + (sy + 2) * LCD_H, s_line);
             memcpy(d3, s_line, PANEL_W * sizeof(uint16_t));
+            scale_row_land_a(fb + (sy + 3) * LCD_H, s_line);
+            memcpy(d4, s_line, PANEL_W * sizeof(uint16_t));
         } else {
             scale_row_orient(fb, o, LCD_W - 1 - sy, s_line);
             memcpy(d0, s_line, PANEL_W * sizeof(uint16_t));
@@ -360,6 +368,8 @@ static void draw_frame(const uint16_t *fb, int orient, uint16_t *dst)
             memcpy(d2, s_line, PANEL_W * sizeof(uint16_t));
             scale_row_orient(fb, o, LCD_W - 1 - (sy + 2), s_line);
             memcpy(d3, s_line, PANEL_W * sizeof(uint16_t));
+            scale_row_orient(fb, o, LCD_W - 1 - (sy + 3), s_line);
+            memcpy(d4, s_line, PANEL_W * sizeof(uint16_t));
         }
     }
     esp_cache_msync(dst, PANEL_W * PANEL_H * sizeof(uint16_t), ESP_CACHE_MSYNC_FLAG_DIR_C2M);
@@ -539,13 +549,12 @@ int board_touch_points(int *x, int *y, int max)
                 const uint8_t *p = buf + i * 8;
                 int tx = p[1] | (p[2] << 8);  // 0..799 along the 800-px panel width
                 int ty = p[3] | (p[4] << 8);  // 0..479 along the 480-px panel height
-                int px = LCD_W - 1 - (ty * LCD_W / PANEL_H);
-                int py = tx * LCD_H / PANEL_W;
-                if (px < 0) {
-                    px = 0;
-                } else if (px >= LCD_W) {
-                    px = LCD_W - 1;
+                int adj_y = ty < BAR_Y ? 0 : (ty - BAR_Y) * 4 / 5;
+                if (adj_y >= LCD_W) {
+                    adj_y = LCD_W - 1;
                 }
+                int px = LCD_W - 1 - adj_y;
+                int py = tx * 4 / 5;
                 if (py < 0) {
                     py = 0;
                 } else if (py >= LCD_H) {

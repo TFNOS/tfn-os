@@ -406,6 +406,35 @@ bool tud_audio_get_req_entity_cb(uint8_t rhport, tusb_control_request_t const *r
     return false;
 }
 
+#elif defined(ESP_PLATFORM)  // firmware with TinyUSB disabled: USB AUDIO stays off
+
+static bool ua_mounted(void)
+{
+    return false;
+}
+static bool ua_ready(void)
+{
+    return false;
+}
+static uint16_t ua_write(const int16_t *s, int n)
+{
+    (void)s;
+    (void)n;
+    return 0;
+}
+
+void usb_audio_open(int src)
+{
+    (void)src;
+}
+void usb_audio_close(void)
+{
+}
+ua_state_t usb_audio_state(void)
+{
+    return UA_OFF;
+}
+
 #else  // the host tests: a computer that reads all the sound
 
 static bool ua_mounted(void)

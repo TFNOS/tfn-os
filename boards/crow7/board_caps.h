@@ -9,8 +9,7 @@
 // ---------------------------------------------------------------- the screen and the UI
 // the frame of the apps in portrait (ORIENT_PORTRAIT of gfx.h): the short side is horizontal.
 // The CrowPanel Advance 7.0 has an 800 x 480 RGB565 landscape panel; board_crow7.c scales the 640 x 360
-// tablet landscape frame (360 x 640 in portrait) to fill the entire 800 x 480 screen (or 800 x 480 in
-// the native frame).
+// tablet landscape frame (360 x 640 in portrait) by 1.25x to 800 x 450 with 15 px black bars at top and bottom.
 #define LCD_W          360
 #define LCD_H          640
 #define BOARD_NATIVE_W 0

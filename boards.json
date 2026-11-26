@@ -193,7 +193,7 @@
       "table_md5": "d0111583e707c2bab7e6dbcf8491ecc1",
       "flash": {"bootloader": "0x0", "table": "0x8000", "app": "0x10000", "otadata": "0x910000", "first_time": true,
                 "baud": 921600, "after": "hard_reset"},
-      "notes": ["800 x 480 16-bit RGB565 panel; 360 x 640 (640 x 360 landscape) tablet app frame scaled to fill the full 800 x 480 screen"]
+      "notes": ["800 x 480 16-bit RGB565 panel; 360 x 640 (640 x 360 landscape) tablet app frame scaled 1.25x (800 x 450) with 15 px black bars at top and bottom"]
     }
   }
 }

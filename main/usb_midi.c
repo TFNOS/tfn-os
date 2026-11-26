@@ -164,6 +164,29 @@ void usb_midi_poll(void)
     }
 }
 
+#elif defined(ESP_PLATFORM)  // firmware with TinyUSB disabled: USB MIDI stays off
+
+void usb_midi_open(void)
+{
+}
+void usb_midi_close(void)
+{
+}
+um_state_t usb_midi_state(void)
+{
+    return UM_OFF;
+}
+bool usb_midi_send(const uint8_t *msg, int len)
+{
+    (void)msg;
+    (void)len;
+    return false;
+}
+void usb_midi_poll(void)
+{
+    (void)rx_byte;
+}
+
 #else  // the host tests
 
 static bool s_linked_host = true;
