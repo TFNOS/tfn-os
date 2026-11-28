@@ -48,11 +48,14 @@ uint32_t usb_midi_received(void)
 }
 
 #ifdef ESP_PLATFORM
+#include "sdkconfig.h"  // (CONFIG_IDF_TARGET_ESP32S3: the PHY switch below)
+#endif
+
+#if defined(ESP_PLATFORM) && CONFIG_TINYUSB_MIDI_COUNT
 
 #include "esp_log.h"
 #include "tinyusb.h"
 #include "tinyusb_default_config.h"
-#include "sdkconfig.h"  // (CONFIG_IDF_TARGET_ESP32S3: the PHY switch below)
 #include "hal/usb_serial_jtag_ll.h"
 
 static const char *TAG = "usb_midi";
@@ -159,6 +162,29 @@ void usb_midi_poll(void)
         // p[0]: the cable and the code index; p[1..3]: the message
         rx_byte(p[1]);
     }
+}
+
+#elif defined(ESP_PLATFORM)  // firmware with TinyUSB disabled: USB MIDI stays off
+
+void usb_midi_open(void)
+{
+}
+void usb_midi_close(void)
+{
+}
+um_state_t usb_midi_state(void)
+{
+    return UM_OFF;
+}
+bool usb_midi_send(const uint8_t *msg, int len)
+{
+    (void)msg;
+    (void)len;
+    return false;
+}
+void usb_midi_poll(void)
+{
+    (void)rx_byte;
 }
 
 #else  // the host tests

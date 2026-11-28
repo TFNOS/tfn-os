@@ -196,11 +196,14 @@ void usb_audio_boot(void)
 }
 
 #ifdef ESP_PLATFORM
+#include "sdkconfig.h"  // (CONFIG_IDF_TARGET_ESP32S3: the PHY switch below)
+#endif
+
+#if defined(ESP_PLATFORM) && CONFIG_TINYUSB_MIDI_COUNT
 
 #include "esp_log.h"
 #include "tinyusb.h"
 #include "tinyusb_default_config.h"
-#include "sdkconfig.h"  // (CONFIG_IDF_TARGET_ESP32S3: the PHY switch below)
 #include "hal/usb_serial_jtag_ll.h"
 
 static const char *TAG = "usb_audio";
@@ -401,6 +404,35 @@ bool tud_audio_get_req_entity_cb(uint8_t rhport, tusb_control_request_t const *r
         }
     }
     return false;
+}
+
+#elif defined(ESP_PLATFORM)  // firmware with TinyUSB disabled: USB AUDIO stays off
+
+static bool ua_mounted(void)
+{
+    return false;
+}
+static bool ua_ready(void)
+{
+    return false;
+}
+static uint16_t ua_write(const int16_t *s, int n)
+{
+    (void)s;
+    (void)n;
+    return 0;
+}
+
+void usb_audio_open(int src)
+{
+    (void)src;
+}
+void usb_audio_close(void)
+{
+}
+ua_state_t usb_audio_state(void)
+{
+    return UA_OFF;
 }
 
 #else  // the host tests: a computer that reads all the sound
