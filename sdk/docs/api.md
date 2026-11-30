@@ -3978,7 +3978,7 @@ int comp_fw_poll(int *fw, uint8_t **img, int *len, char *msg, int mlen);
 bool device_guard_setup_allowed(void);
 ```
 
-(No comment in the header.)
+true = this request may change an account (a protected board: only after an admin login)
 
 #### `device_guard_accounts_read`
 
