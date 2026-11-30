@@ -1,0 +1,19 @@
+{
+ "tfn_app": 1,
+ "name": "NOTEPAD",
+ "sym": "app_notepad",
+ "group": "UTIL",
+ "emoji": "📝",
+ "icon": "icon.png",
+ "new": true,
+ "srcs": [
+  "app_notepad.c"
+ ],
+ "kinds": [
+  "tab5"
+ ],
+ "store": {
+  "en": "Notes for the Tab5 keyboard: a list of your notes, and an editor with word wrap and a cursor. Type, move with the arrows, HOME, END and PGUP/PGDN, save with CTRL+S. Each note saves itself. With no keyboard, TYPE opens the keyboard of the screen.",
+  "he": "פתקים למקלדת של ה-Tab5: רשימה של הפתקים שלכם, ועורך עם גלישת שורות וסמן. הקלידו, זוזו עם החצים, HOME, END ו-PGUP/PGDN, ושמרו עם CTRL+S. כל פתק נשמר מעצמו. בלי מקלדת, TYPE פותח את המקלדת של המסך."
+ }
+}

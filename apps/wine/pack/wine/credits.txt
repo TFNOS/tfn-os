@@ -1,0 +1,72 @@
+f_meat|Nenad Stojkovic, CC BY 4.0
+f_poultry|Evan Swigart from Chicago, USA, CC BY 2.0
+f_fish|pompi, CC0
+f_spicy|Hrittick Mondal, CC0
+f_cheese|Rama, CC BY-SA 2.0 fr
+f_pasta|jeffreyw, CC BY 2.0
+f_veg|Gila Brand, CC BY 2.5
+f_dessert|Funknendai, CC0
+f_nofood|FranHogan, CC BY-SA 4.0
+o_everyday|Jason M. C., Han, CC BY-SA 4.0
+o_celebrate|Raimond Spekking, CC BY-SA 4.0
+o_bbq|Benoit Prieur, CC0
+o_romantic|Smathur80, CC BY-SA 3.0
+o_gift|Meanwell Packaging, CC BY 2.0
+o_holiday|Gilabrand at en.wikipedia, CC BY 2.5
+g_cabsauv|Agne27 at English Wikipedia, CC BY-SA 3.0
+g_merlot|David Carrero Fernandez-Baillo, CC BY-SA 3.0
+g_syrah|Hahn Family Wines, CC BY 2.0
+g_carignan|Pancrat, CC BY-SA 3.0
+g_argaman|Roded Shlomo, PikiWiki Israel, CC BY 2.5
+g_pinotnoir|Luke, CC BY-SA 2.0
+g_gamay|Viking59, Public domain
+g_tempranillo|Maria Jesus Tome, CC BY 2.0
+g_sangiovese|https://www.flickr.com/people/sherseydc/, CC BY-SA 2.0
+g_nebbiolo|Please note: This photo can be reproduced. Please quote the ..., CC BY-SA 4.0
+g_grenache|Josh McFadden, CC BY-SA 2.0
+g_malbec|Ian L, CC BY 2.0
+g_zinfandel|Frank Schulenburg, CC BY-SA 4.0
+g_lambrusco|Caspar Diederik from Amsterdam, The Netherlands, CC BY-SA 2.0
+g_touriga|Marina de Brito, CC BY 2.0
+g_marawi|Suhaib Sarabta, CC BY-SA 4.0
+g_sauvblanc|User:Vl, CC BY-SA 3.0
+g_chardonnay|Jenavive at English Wikipedia, Public domain
+g_riesling|Peulle, CC0
+g_gewurz|Fischer.H, CC BY-SA 4.0
+g_albarino|Miguel Queimado, Public domain
+g_pinotgrigio|Ermell, CC BY-SA 4.0
+g_gruner|Rosenzweig, CC BY-SA 3.0
+g_semillon|Chateau La Tour de Chollet, CC BY 2.0
+g_glera|Please note: This photo can be reproduced. Please quote the ..., CC BY-SA 4.0
+g_moscato|Jean-Marc Rosier http://www.cjrosier.com + http://www.gordes..., CC BY-SA 3.0
+g_palomino|Alexis Kreyder, CC0
+g_furmint|Andrs.kovacs, CC BY-SA 3.0
+g_macabeo|Viala et Vermorel, Public domain
+r_galilee| ilana shkolnik, CC BY 2.5
+r_golan|PikiWiki Israel, Public domain
+r_judean|Bukvoed, CC BY 4.0
+r_negev|Israel Preker, PikiWiki Israel, CC BY 2.5
+r_bordeaux|Ken Case, Public domain
+r_burgundy|Andrea Schaffer, CC BY 2.0
+r_beaujolais|Sunappu-shashin, CC BY-SA 4.0
+r_champagne|Meena Kadri, CC BY 2.0
+r_rhone|Frederick Wildman and Sons, Ltd, CC BY-SA 2.0
+r_provence|Allie_Caulfield, CC BY 2.0
+r_loire|Benjamin Smith, CC BY-SA 4.0
+r_alsace|Einaz80, CC BY-SA 4.0
+r_mosel|Peulle, CC0
+r_rioja|Ken Case, Public domain
+r_riasbaixas|jacilluch, CC BY-SA 2.0
+r_penedes|Angela Llop, CC BY-SA 3.0
+r_jerez|Antonio M. Romero Dorado, CC BY-SA 4.0
+r_tuscany|Adbar, CC BY-SA 3.0
+r_piedmont|Davide Tomatis, CC BY-SA 4.0
+r_veneto|Mruzzene (talk) Latter image enhancement by Sandstein (talk)., Public domain
+r_emilia|AngeloNacchio, CC BY-SA 4.0
+r_douro|mat's eye, CC BY 2.0
+r_austria|Jakub Haun, CC BY-SA 4.0
+r_tokaj|Pudelek, CC BY-SA 4.0
+r_mendoza|David, CC BY 2.0
+r_barossa|User:DXR, CC BY-SA 4.0
+r_california|Brocken Inaglory, CC BY-SA 3.0
+r_marlborough|Jonathan Harker, CC BY 4.0
