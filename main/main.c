@@ -221,12 +221,6 @@ uint8_t app_board_caps(void)
 #endif
 }
 
-// The clip mask of the toon module (150 KB of PSRAM, libs/toon/toon.c) goes when an app leaves. A build with no toon
-// module uses this empty function.
-__attribute__((weak)) void t_release(void)
-{
-}
-
 static void switch_app(const app_t *app, int64_t t)
 {
     // TFN OS: the menu item of an installed app loads its file here. Another app: the old app leaves FIRST, so its
@@ -260,9 +254,6 @@ static void switch_app(const app_t *app, int64_t t)
         tfn_left(old);
     }
     power_hold(false);  // (app_standby_hold: only for the app that asked)
-    if (old != app) {
-        t_release();  // (the toon clip mask of the old app)
-    }
     mai_pocket_ms = 0;
     mai_app = app;
     gfx_set_native(BOARD_ROUND ? app->round : app->native);

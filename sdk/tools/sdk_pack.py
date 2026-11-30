@@ -53,7 +53,7 @@ MODULE_LIBS = ('tfsfx', 'tfphys', 'tfnet', 'tfmqtt', 'zimread', 'zstd', 'rfpulse
 # the parts of a module lib that the app compiles (the wiring sketch of I2C SCANNER and SERIAL MONITOR)
 MODULE_SRC = {'rfpulse': ('rfp_sketch.inc',)}
 # the source libs: an app includes their code (they are not firmware modules)
-SOURCE_LIBS = ('minimp3', 'simplewebp', 'interfont')
+SOURCE_LIBS = ('minimp3', 'simplewebp', 'interfont', 'toon', 'scn')
 # the licence of a lib with no LICENSE file in its folder (the font data of interfont: NOTICE.md): it goes into the
 # package as libs/<lib>/LICENSE
 LIB_LICENCES = {'interfont': 'docs/licenses/Inter-OFL.txt'}

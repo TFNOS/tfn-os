@@ -181,6 +181,8 @@ def check(doc, main_dir, files=True):
         for u in d.get('uses', []):
             if u not in mods:
                 err.append('module %s: it uses %s, which is not a module' % (m, u))
+            elif mods[u].get('app') and not d.get('app'):
+                err.append('module %s: it uses %s, an app module (not in the firmware)' % (m, u))
         for p in d.get('psram', []):
             if p not in d.get('srcs', []):
                 err.append('module %s: psram %s is not one of its sources' % (m, p))
@@ -411,9 +413,11 @@ def code_of(doc, main_dir, in_build, slim=False, off=()):
     for a in in_build:
         add_app(a)
     if slim:
-        # (the slim firmware: the modules and the scene art stay, with no app: the app files call their names)
+        # (the slim firmware: the modules and the scene art stay, with no app: the app files call their names; an app
+        # module is not in the firmware: each app file that uses it has its code)
         for m in mods:
-            add_mod(m)
+            if not mods[m].get('app'):
+                add_mod(m)
         for a in doc['apps']:
             if not available(a, main_dir):
                 continue

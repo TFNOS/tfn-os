@@ -17,7 +17,7 @@ tcanvas_t T;
 static tmat_t s_stack[STACK_N];
 static int s_sp;
 // The clip mask (T_MAX_W x T_MAX_H bytes, 150 KB): it is in PSRAM only while an app uses it. t_mask_begin() gets it,
-// and the OS calls t_release() when an app leaves. Each board that does not run a toon app keeps the 150 KB free.
+// and the app calls t_release() when it leaves.
 static uint8_t *s_mask;
 static uint8_t s_mark = 1;
 static bool s_to_mask;

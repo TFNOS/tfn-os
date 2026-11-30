@@ -114,13 +114,20 @@ def scan(folder, srcs):
 
 def from_repo(name):
     a, srcs = mk_app.app_of(name)
-    paths = [mk_app.src_path(s) for s in srcs]
+    doc = json.load(open(os.path.join(ROOT, 'main', 'apps.json'), encoding='utf-8'))
+    mod_srcs = mk_app.app_module_srcs(doc, a)
+    paths = [mk_app.src_path(s) for s in srcs if s not in mod_srcs]
+    lib_paths = [mk_app.src_path(s) for s in mod_srcs]
     folder = os.path.dirname(paths[0])
     j = {'tfn_app': 1, 'name': a['name'], 'sym': a['sym'], 'group': a.get('group', 'GAMES')}
     for k in ('emoji', 'new', 'form', 'form_help', 'oauth', 'class'):
         if a.get(k):
             j[k] = a[k]
     j['srcs'] = [rel(p, folder) for p in paths]
+    # the app modules that it uses: the lib sources that the app file compiles ("<lib>/<file>.c", libs/ of the SDK)
+    libs = ['/'.join(lib_of(p)) for p in lib_paths if lib_of(p)]
+    if libs:
+        j['libs'] = libs
     if a.get('link'):
         j['link'] = [rel(mk_app.src_path(f), folder) for f in a['link']]
     if a.get('watch'):
@@ -129,7 +136,7 @@ def from_repo(name):
                       'every': w.get('every', 15)}
     if a.get('only'):
         j['kinds'] = list(a['only'])
-    return j, folder, paths + ([mk_app.src_path(s) for s in a['watch']['srcs']] if a.get('watch') else [])
+    return j, folder, paths + lib_paths + ([mk_app.src_path(s) for s in a['watch']['srcs']] if a.get('watch') else [])
 
 
 def from_src(args):

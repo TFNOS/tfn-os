@@ -22,6 +22,7 @@ runs `python sdk/tools/app_json.py --check`: each `apps/<app>/app.json` must agr
 | `version` | text | no | The version of the package (`1.0.0` when you do not give it; `--ver` replaces it). |
 | `srcs` | list of text | yes | The sources (`.c`, `.cc`, `.cpp`), relative to the folder of `app.json`. The tool compiles each one. A source can include more files of the folder (`.inc`, `.h`). |
 | `defines` | list of text | no | More `-D` options for each source, for example `"MY_DEBUG=1"`. |
+| `libs` | list of text | no | The sources of the app modules that the app uses, as `<lib>/<file>.c` in `libs/` of the SDK package (for example `"tfphys/tfphys.c"`). An app module is not in the firmware, so the app file has its code. `app_json.py` writes it from `uses` of `main/apps.json`. |
 | `link` | list of text | no | Prebuilt libraries (`.a`) that the app file links, relative to the folder. A library is for one CPU (Xtensa: all kinds but `tab5`; RISC-V: `tab5`). |
 | `watch` | object | no | A background check (`watch.elf`, [notify.md](notify.md)): `srcs` (a list), `sym` (the `watch_t`), `every` (the minutes between two checks, 15 by default). |
 | `new` | true/false | no | The menu puts the app first, with its NEW pill. |

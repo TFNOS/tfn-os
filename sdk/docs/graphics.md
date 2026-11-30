@@ -67,7 +67,8 @@ the horizon of CROAK and PIER, the tiles in space of STAR ROAD.
 
 ### B. Cartoon puppets (`libs/toon`)
 
-A small rasterizer with cartoon puppets (big heads, noodle arms, squash and stretch), a stage and a VHS filter.
+A small rasterizer with cartoon puppets (big heads, noodle arms, squash and stretch), a stage and a VHS filter. An app
+module: the app file has its code (it is not in the firmware).
 
 - Games: FIGHT (8 fighters, the VHS look), the people of WHITE CITY.
 - Tools: none (the puppets are code). The camera check: a PC tool in C (not in this repo).

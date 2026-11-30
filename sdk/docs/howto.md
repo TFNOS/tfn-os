@@ -342,7 +342,8 @@ glows, soft shadows, a light that changes.
 
 `libs/toon` draws puppets (a big head, noodle arms, gloves, squash and stretch) into a low-resolution buffer, with
 a stage and a VHS filter. A new puppet is a set of shapes and a pose table in C. Use it for a cartoon fighter or a
-cartoon cast. The camera check `cam_check.c` (FIGHT) proves that the zoom never hides the action.
+cartoon cast. It is an app module, not a part of the firmware: write `"uses": ["toon"]` in `main/apps.json`, and the
+app file gets its code (`"libs"` in `app.json`). The camera check `cam_check.c` (FIGHT) proves that the zoom never hides the action.
 
 ### 3.3 Class C: code-drawn quest scenes
 
