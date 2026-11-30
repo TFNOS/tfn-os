@@ -168,6 +168,34 @@ The code of other projects is in `third_party/<name>/`, each folder with its lic
 - **Source:** the list of public root certificates of Mozilla, as curl publishes it (https://curl.se/ca/cacert.pem).
 - **Licence:** the list is under the Mozilla Public License 2.0; the certificates are public data of their authorities.
 
+## The root certificates of GMAIL, REDDIT and AI LIMITS
+
+- **Files:** `apps/gmail/gm_roots.inc` (GTS Root R1 and R4 in PEM), `apps/reddit/rd_roots.inc` (DigiCert Global Root
+  G2 in PEM), `apps/ai_limits/al_roots.inc` (made by `apps/ai_limits/tools/mk_roots.py`) and the test data
+  `apps/ai_limits/test/al_chains.inc` (the issuer names of the certificates of the hosts).
+- **Source:** the list of public root certificates of Mozilla, as curl publishes it (https://curl.se/ca/cacert.pem).
+- **Licence:** the list is under the Mozilla Public License 2.0; the certificates are public data of their authorities.
+
+## The tables of TELEGRAM (Telethon)
+
+- **Files:** `apps/telegram/tg_keys.inc` (the RSA public keys of the Telegram servers), `apps/telegram/tg_schema.inc`
+  and `apps/telegram/tg_ids.h` (the TL schema of layer 222), made by `apps/telegram/tools/mk_keys.py` and
+  `apps/telegram/tools/mk_schema.py`.
+- **Source:** the files `telethon/crypto/rsa.py`, `telethon_generator/data/api.tl` and
+  `telethon_generator/data/mtproto.tl` of [Telethon](https://github.com/LonamiWebs/Telethon) (Lonami Exo), read as data;
+  the keys and the schema are public data of Telegram (https://core.telegram.org/schema).
+- **Licence:** Telethon is under the MIT License. TELEGRAM is not an official app of Telegram: each user uses his own
+  API ID (https://core.telegram.org/api/obtaining_api_id) and agrees to the terms of the Telegram API.
+
+## The places of HOME FRONT (Pikud HaOref)
+
+- **Files:** `apps/home_front/hf_places.inc` (the names of the places and the areas, the times to the protected space),
+  made by `apps/home_front/tools/mk_places.py` from the public district lists of the Israeli Home Front Command
+  (Pikud HaOref, www.oref.org.il). The app (and the service `main/oref.c`, an extra that is off by default) reads the
+  public alerts of that site.
+- **Note:** HOME FRONT is not an official product of the Home Front Command, and it does not take the place of its
+  official app and sirens.
+
 ## The Torah readings table of hebcal
 
 - **File:** `libs/hebcal/hc_parsha.inc` (the weekly readings for each type of Hebrew year).
