@@ -1,0 +1,20 @@
+{
+ "tfn_app": 1,
+ "name": "SUNSET",
+ "sym": "app_sunset",
+ "group": "GAMES",
+ "emoji": "🌅",
+ "icon": "icon.png",
+ "new": true,
+ "srcs": [
+  "../cruise/app_cruise.c",
+  "../cruise/cruise_tlv.c",
+  "../cruise/cruise_music.c",
+  "../cruise/sunset_music.c"
+ ],
+ "idf": "all",
+ "store": {
+  "en": "A time-loop quest on the Tel Aviv promenade. ADAM wants to propose to NOA at the green flash. Each evening something goes wrong, and the sunset starts again. You and your dog PITA remember. Tap to walk, talk and give things. English and Hebrew.",
+  "he": "משחק הרפתקאות של לולאת זמן בטיילת של תל אביב. אדם רוצה להציע נישואין לנועה בהבזק הירוק. בכל ערב משהו משתבש והשקיעה מתחילה מחדש. רק אתם והכלבה פיתה זוכרים. געו כדי ללכת, לדבר ולתת חפצים. אנגלית ועברית."
+ }
+}
