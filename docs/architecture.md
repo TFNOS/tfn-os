@@ -90,7 +90,9 @@ The colours of the system screens have names in `main/tfn/theme.h`.
 
 - `libs/<module>/` holds the code that more than one app uses: for example `libs/tfsfx` (the MP3 effects),
   `libs/tfnet` (HTTP and JSON for the apps), `libs/tfphys` (the physics), `libs/zimread` and `third_party/zstd` (the offline
-  ZIM reader), `libs/kscroll` (the momentum scroll).
+  ZIM reader), `libs/kscroll` (the momentum scroll). A module is in the firmware (its names are ABI names), or it is an
+  app module (`"app": true` in `main/apps.json`: `tfphys`, `zimread`, `zstd` ...): each app file that uses it has
+  its code.
 - `apps/<app>/` holds one app: its sources, its `store.json` (the text of the store) and its tools.
 
 An app is built in (it is in the firmware) or it is an app package (the board installs it from the store or from a

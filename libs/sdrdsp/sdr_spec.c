@@ -195,7 +195,7 @@ static void plan_frame(const rfsrc_caps_t *c, const sdr_req_t *r, sdr_plan_t *p,
     static const float ENBW[SDR_WIN_N] = {1.5f, 2.004f, 3.77f, 1.0f};
     p->rbw_hz = (float)(ENBW[r->window] * fs / n);
     double per = c->tune_us / 1000.0 + p->pairs / fs * 1000.0 + p->pairs * 0.00012 +
-                 p->navg * (double)n * log2((double)n) * 0.00004;
+                 p->navg * (double)n * (double)log2f((float)n) * 0.00004;  // (log2f: n is a power of 2, an ABI name)
     p->frame_ms = (float)(nseg * per);
 }
 

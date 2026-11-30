@@ -72,9 +72,11 @@ ask for an ABI name ([raw.md](raw.md)).
 - `new`: `true` puts the app at the front of its group with the NEW pill. New games and games in progress go
   first. Keep it until the game is done.
 - `srcs`: the own files of the app (the `.c` files only; the `.inc` files come in by `#include`).
-- `uses`: the shared modules of `libs/` (the `modules` part of the file lists them). The firmware build and the host
-  tests compile them, but `mk_app.py` does NOT compile them into an app file. A module whose names are in the ABI
-  (`midi_bg`, `duo`, `instr`, `drumkit`, `tfsfx`, `tfphys`, `tfnet`, `tfmqtt`, `zimread`, `zstd`) needs nothing more:
+- `uses`: the shared modules of `libs/` (the `modules` part of the file lists them). The host tests compile them. A
+  firmware module is in the firmware build, and `mk_app.py` does NOT compile it into an app file. An app module
+  (`"app": true`: `tfphys`, `tfmqtt`, `zimread`, `zstd`, `sdrdsp`, `strokefont`, `toon`, `scn`) is not in the
+  firmware: `mk_app.py` compiles its sources into the app file (`"libs"` of `app.json`). A module whose names are in
+  the ABI (`midi_bg`, `duo`, `instr`, `drumkit`, `tfsfx`, `tfnet`) needs nothing more:
   include its `.h` file in the SDK form (`#include "midi_bg/midi_bg.h"`, not `"../../libs/midi_bg/midi_bg.h"` and
   not `"midi_bg.h"`: CI checks it). A lib whose names are not in the ABI (for example `kscroll`) is a header or a source that the app
   compiles itself, only for the app file build:

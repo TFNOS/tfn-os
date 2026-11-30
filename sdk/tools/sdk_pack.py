@@ -48,12 +48,13 @@ HEADER_LIBS = ('tfdraw', 'tficon', 'kscroll', 'jingle', 'quest_tilt', 't5view', 
                'rndview', 'advhint', 'slowtap', 'tapui', 'hebcal', 'aatext', 'bidi')
 # the module libs: firmware modules (main/apps.json "modules"); their functions are ABI names, the package has only
 # their headers (an app includes "tfnet/tfnet.h" and calls the firmware), and the files of MODULE_SRC
-MODULE_LIBS = ('tfsfx', 'tfphys', 'tfnet', 'tfmqtt', 'zimread', 'zstd', 'rfpulse', 'rfdecode', 'irdecode', 'rfsrc',
-               'sdrdsp', 'strokefont', 'drumkit', 'instr', 'midi_bg', 'tfncomp')
+MODULE_LIBS = ('tfsfx', 'tfnet', 'rfpulse', 'rfdecode', 'irdecode', 'rfsrc', 'drumkit', 'instr', 'midi_bg', 'tfncomp')
 # the parts of a module lib that the app compiles (the wiring sketch of I2C SCANNER and SERIAL MONITOR)
 MODULE_SRC = {'rfpulse': ('rfp_sketch.inc',)}
-# the source libs: an app includes their code (they are not firmware modules)
-SOURCE_LIBS = ('minimp3', 'simplewebp', 'interfont', 'toon', 'scn')
+# the source libs: an app includes or compiles their code (they are not firmware modules); the app modules of
+# main/apps.json ("app": true) are here: "libs" of app.json names their sources
+SOURCE_LIBS = ('minimp3', 'simplewebp', 'interfont', 'toon', 'scn', 'tfphys', 'tfmqtt', 'zimread', 'zstd', 'sdrdsp',
+               'strokefont')
 # the licence of a lib with no LICENSE file in its folder (the font data of interfont: NOTICE.md): it goes into the
 # package as libs/<lib>/LICENSE
 LIB_LICENCES = {'interfont': 'docs/licenses/Inter-OFL.txt'}
