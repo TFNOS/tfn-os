@@ -66,10 +66,18 @@ export function appsFor(index, kind) {
     .sort((x, y) => x.app.name.localeCompare(y.app.name));
 }
 
-// The board kinds of the index, in the order of the list of known boards (boards.js), then the others.
+// The kind of the app files of a board kind: a board with "appKind" (boards.js) takes the apps of another kind (the
+// M5Stack StopWatch takes the apps of the am175).
+export function appKindOf(kind, boards) {
+  const b = boards.find((x) => x.kind === kind);
+  return (b && b.appKind) || kind;
+}
+
+// The board kinds of the index, in the order of the list of known boards (boards.js), then the others. A board that
+// takes the apps of another kind is in the list when the index has apps of that kind.
 export function kindsOf(index, boards) {
   const have = new Set(index.apps.flatMap((a) => Object.keys(a.kinds)));
-  const known = boards.filter((b) => have.has(b.kind)).map((b) => b.kind);
+  const known = boards.filter((b) => have.has(appKindOf(b.kind, boards))).map((b) => b.kind);
   return known.concat([...have].filter((k) => !known.includes(k)).sort());
 }
 

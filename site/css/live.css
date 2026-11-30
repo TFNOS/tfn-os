@@ -1,5 +1,5 @@
 /* The livelier parts of the front page (index.html, after home.css): the key words of the hero in colour, the hero
-   board that tilts after the mouse (js/home.js), the six boards under the hero with screens that change, a ribbon of
+   board that tilts after the mouse (js/home.js), the seven boards under the hero with screens that change, a ribbon of
    the animated app icons, dim tilted boards behind the page, the boards at the bottom as outlines, and the titles
    of the feature groups. All motion stops with "reduce motion". */
 
@@ -17,7 +17,7 @@
   margin-bottom: 10px;
 }
 
-/* a tighter hero, so that the six boards show on the first screen of a laptop */
+/* a tighter hero, so that the seven boards show on the first screen of a laptop */
 .home-hero {
   padding-top: clamp(22px, 3.5vw, 44px);
 }
@@ -40,7 +40,7 @@
   transition: transform 0.35s ease-out;
 }
 
-/* the six boards under the hero, at one scale (the sum of the case widths is 423 mm) */
+/* the seven boards under the hero, at one scale (the sum of the case widths is 475 mm) */
 .top-shelf {
   display: flex;
   align-items: flex-end;
@@ -53,7 +53,7 @@
 }
 
 .top-shelf .dev {
-  --mm: calc((100cqw - 90px) / 423);
+  --mm: calc((100cqw - 104px) / 475);
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -91,6 +91,7 @@
 .top-shelf .dev:nth-child(4) { --d: 1.5s; }
 .top-shelf .dev:nth-child(5) { --d: 2s; }
 .top-shelf .dev:nth-child(6) { --d: 2.5s; }
+.top-shelf .dev:nth-child(7) { --d: 3s; }
 
 @keyframes cyc {
   0% { opacity: 0; }
@@ -220,6 +221,7 @@
   box-shadow: inset 0 0 0 2px var(--ink-2);
 }
 
+.shelf-sil .dev-body::before,
 .shelf-sil .dev-body::after {
   background: var(--ink-2);
 }
@@ -310,10 +312,10 @@
 }
 
 .top-shelf .dev {
-  --mm: min(calc((100cqw - 90px) / 423), 2.5px);
+  --mm: min(calc((100cqw - 104px) / 475), 2.5px);
 }
 
-/* the board of the hero keeps its size on a wide screen (then the six boards stay on the first screen) */
+/* the board of the hero keeps its size on a wide screen (then the seven boards stay on the first screen) */
 .hero-art {
   max-width: 640px;
   justify-self: end;

@@ -56,7 +56,7 @@ export async function execute(esp, plan, files, opts) {
     }
   });
   stage('reset');
-  await esp.reset();
+  await esp.reset(plan.resetWatchdog);
   stage('done');
   return result;
 }

@@ -138,8 +138,9 @@ export class FakeEsp {
     });
   }
 
-  async reset() {
+  async reset(watchdog = false) {
     this.resets++;
+    this.watchdogResets = (this.watchdogResets || 0) + (watchdog ? 1 : 0);
   }
 
   async close() {}
