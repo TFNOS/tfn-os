@@ -65,6 +65,9 @@ void t_srect(int x, int y, int w, int h, tcol_t c);
 void t_mask_begin(void);
 void t_mask_poly(const float *xy, int n);
 void t_mask_ellipse(float cx, float cy, float rx, float ry);
+// Free the clip mask (the next t_mask_begin() gets it again). Only the OS calls it, when an app leaves: it is not an
+// ABI name, so an app file cannot call it.
+void t_release(void);
 static inline void t_clip(bool on)
 {
     T.clip = on;
