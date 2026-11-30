@@ -14,10 +14,11 @@ __attribute__((weak)) bool tennis_two_players(void)
 }
 
 static void screen_key(int64_t t, const char *why);
-int64_t g_vkey_until_ms;  // (console.c "key ms", tests: the BOOT key is down until this time)
-int64_t g_vpwr_until_ms;  // (console.c "key pwr ms", tests: the PWR key)
-int mai_key_presses;      // the BOOT key presses for an app with app_t.key (app_key_presses)
-static bool s_key_eaten;  // a BOOT press that the panel took: not the app's until the key goes up
+int64_t g_vkey_until_ms;   // (console.c "key ms", tests: the BOOT key is down until this time)
+int64_t g_vpwr_until_ms;   // (console.c "key pwr ms", tests: the PWR key)
+int64_t g_vkeyb_until_ms;  // (console.c "key b ms", tests: KEY B of an app with APP_KEY_TWO)
+int mai_key_presses;       // the BOOT key presses for an app with app_t.key (app_key_presses)
+static bool s_key_eaten;   // a BOOT press that the panel took: not the app's until the key goes up
 static bool boot_key_now(void)
 {
     return board_boot_key_down() || esp_timer_get_time() / 1000 < g_vkey_until_ms;
@@ -126,6 +127,59 @@ int app_key_presses(void)
 bool app_key_down(void)
 {
     return mai_app && mai_app->key && !sysui_panel_on() && !s_key_eaten && boot_key_now();
+}
+
+// THE SECOND KEY OF AN APP (app_t.key APP_KEY_TWO; the StopWatch: KEY B). The board gives KEY B to the app (no BACK
+// and no tick of the motor: the app makes its own) while such an app is open. These weak ones = a board with no
+// second key.
+__attribute__((weak)) void board_keys_for_app(bool on)
+{
+    (void)on;
+}
+__attribute__((weak)) bool board_key_b_down(void)
+{
+    return false;
+}
+
+__attribute__((weak)) int board_app_keys(void)
+{
+    return 0;
+}
+int app_keys_count(void)
+{
+    return board_app_keys();
+}
+
+static int s_b_presses;
+static bool s_b_was;
+void mai_keys_two_poll(int64_t t)
+{
+    const bool own = mai_app && (mai_app->key & APP_KEY_TWO) == APP_KEY_TWO;
+    static bool s_own;
+    if (own != s_own) {
+        s_own = own;
+        board_keys_for_app(own);
+        s_b_presses = 0;
+    }
+    const bool b = own && !sysui_panel_on() && (board_key_b_down() || t < g_vkeyb_until_ms);
+    if (b && !s_b_was) {
+        s_b_presses++;
+        mai_wake(t, "KEY B");
+    }
+    s_b_was = b;
+}
+
+int app_keys_read(int *presses_a, int *presses_b)
+{
+    const bool own = mai_app && (mai_app->key & APP_KEY_TWO) == APP_KEY_TWO;
+    if (presses_a) {
+        *presses_a = app_key_presses();
+    }
+    if (presses_b) {
+        *presses_b = own ? s_b_presses : 0;
+    }
+    s_b_presses = 0;
+    return (app_key_down() ? 1 : 0) | (own && s_b_was ? 2 : 0);
 }
 
 #if BOARD_WHEEL

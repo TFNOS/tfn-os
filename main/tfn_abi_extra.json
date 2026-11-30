@@ -435,6 +435,13 @@
 {"name": "listen_text", "why": "the ears (tfn/listen.h): the heard text", "by": "TFN OS"},
 {"name": "listen_answer", "why": "the ears (tfn/listen.h): the answer of a small brain", "by": "TFN OS"},
 {"name": "listen_ask", "why": "the ears (tfn/listen.h): a small brain answers a typed text", "by": "TFN OS"},
-{"name": "listen_handler", "why": "the ears (tfn/listen.h): an app gets the sentences of THE TALK KEY", "by": "TFN OS"}
+{"name": "listen_handler", "why": "the ears (tfn/listen.h): an app gets the sentences of THE TALK KEY", "by": "TFN OS"},
+{"name": "haptic_play", "why": "the vibration (tfn/haptic.h): a pattern of the motor", "by": "TFN OS (the M5Stack StopWatch)"},
+{"name": "haptic_pulse", "why": "the vibration (tfn/haptic.h): one pulse of the motor", "by": "TFN OS (the M5Stack StopWatch)"},
+{"name": "haptic_stop", "why": "the vibration (tfn/haptic.h): the motor off", "by": "TFN OS (the M5Stack StopWatch)"},
+{"name": "haptic_ready", "why": "the vibration (tfn/haptic.h): the board has a motor and the vibration is on", "by": "TFN OS (the M5Stack StopWatch)"},
+{"name": "app_keys_read", "why": "the two keys of an app (tfn/app.h, app_t.key APP_KEY_TWO: the StopWatch KEY A and KEY B)", "by": "TFN OS"},
+{"name": "app_keys_count", "why": "the keys of an app and the fingers of the touch chip (tfn/app.h app_keys_count, tfn/input.h input_touch_max): a game shows the keys and changes the controls on a board with one finger", "by": "TFN OS"},
+{"name": "input_touch_max", "why": "the keys of an app and the fingers of the touch chip (tfn/app.h app_keys_count, tfn/input.h input_touch_max): a game shows the keys and changes the controls on a board with one finger", "by": "TFN OS"}
 ]
 }

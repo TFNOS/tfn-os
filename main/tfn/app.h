@@ -50,8 +50,11 @@ typedef struct app {
                                                 // 1:1 inside the circle (not the zoom that cuts its corners)
     bool wheel;                                 // it reads the wheel itself (input_wheel*); else the wheel
                                                 // is a left/right tilt and its button a tap in the middle
-    bool key;                                   // it reads the BOOT key of the 3.49 itself (app_key_*: a jump in
-                                                // a platform game); the key opens no CHAT in it
+    uint8_t key;                                // APP_KEY_*: it reads the keys itself. APP_KEY_BOOT: the BOOT key
+                                                // of the 3.49 (app_key_*: a jump in a platform game; the key opens no
+                                                // CHAT in it). APP_KEY_TWO: also the second key of the board (the
+                                                // StopWatch: KEY A at 10 o'clock, KEY B at 2 o'clock; app_keys_read):
+                                                // KEY B is no BACK then (BACK = the power key)
     bool run;                                   // the settings panel (sysui.h): the app runs on under the panel
                                                 // (a timer, a music tool, a call); false = it stops there, and its
                                                 // clock stops too (also true while a radio link is on: main.c)
@@ -60,6 +63,9 @@ typedef struct app {
 // app_t.round (one byte, as the bool before it: the old app files keep 0 / 1)
 #define APP_ROUND    1
 #define APP_ROUND_HI 2
+// app_t.key (one byte, as the bool before it: the old app files keep 0 / 1)
+#define APP_KEY_BOOT 1
+#define APP_KEY_TWO  3  // (the BOOT key and the second key)
 
 // What an app needs from the board.
 #define APP_NEEDS_BAR 0x01  // the 172 x 640 bar screen (its layout is for that shape only)
@@ -94,3 +100,10 @@ void app_standby_hold(bool on);
 // false on a board without the key, and in an app without app_t.key)
 int app_key_presses(void);
 bool app_key_down(void);
+// THE TWO KEYS (an app with app_t.key = APP_KEY_TWO): the keys down now (bit 0 = KEY A / BOOT, bit 1 = KEY B) and
+// the presses of each key since the last call (each pointer can be NULL). A board with one key: bit 1 is never set
+// (the 1.75C: use the two halves of the screen).
+int app_keys_read(int *presses_a, int *presses_b);
+// The keys that this board gives to an app with APP_KEY_TWO: 2 = KEY A and KEY B (the StopWatch), 1 = KEY A only
+// (the BOOT key of the 3.49), 0 = none (use the screen). An app can show the keys on the screen only when they exist.
+int app_keys_count(void);

@@ -3,7 +3,7 @@
 // name (the table of main/tfn_app.c has no names). ELFPERM(bit, id, text): the default permission classes;
 // ELFNEED(name, lo, hi, bit): the names that need a class (the default policy).
 #define TFN_ABI_VERSION 1
-#define TFN_ABI_REV 34
+#define TFN_ABI_REV 35
 
 ELFSYM(DRUM_NAMES, 0x88cd06f2, 0x2e34bb86)
 ELFSYM(KF_BIG, 0xaab604d5, 0xf34364de)
@@ -83,6 +83,8 @@ ELFSYM(app_board_caps, 0xe9b2c219, 0xb003355d)
 ELFSYM(app_find, 0xed1c85d6, 0xbbc11b19)
 ELFSYM(app_key_down, 0x0da45c7d, 0x2079bf3a)
 ELFSYM(app_key_presses, 0xf4b1f808, 0x4d2a566b)
+ELFSYM(app_keys_count, 0x6cbe7069, 0x49aa721d)
+ELFSYM(app_keys_read, 0xdeb6a4ca, 0x721ef471)
 ELFSYM(app_launch_arg, 0xe6277b05, 0x979f9370)
 ELFSYM(app_menu, 0xa6d7d1de, 0x8f329fba)
 ELFSYM(app_open, 0x4d836415, 0x88f57dcc)
@@ -441,6 +443,10 @@ ELFSYM(gpio_pullup_en, 0xf276cdd5, 0x1c29d472)
 ELFSYM(gpio_reset_pin, 0x3b53c18a, 0xce05f62f)
 ELFSYM(gpio_set_intr_type, 0xf357d1d0, 0xe73b5a13)
 ELFSYM(gpio_set_level, 0x3e37eacc, 0x16e4a5a6)
+ELFSYM(haptic_play, 0x4d5bfb8d, 0x5a7229a6)
+ELFSYM(haptic_pulse, 0x2189fac8, 0x26720c49)
+ELFSYM(haptic_ready, 0xc4eb5e6e, 0xba51dd67)
+ELFSYM(haptic_stop, 0xc21a5da7, 0x4c4f048d)
 ELFSYM(heap_caps_calloc, 0x31026c60, 0xf0e68b35)
 ELFSYM(heap_caps_free, 0x8f391750, 0xfde8ae38)
 ELFSYM(heap_caps_get_allocated_size, 0x37047188, 0x65763c6b)
@@ -491,6 +497,7 @@ ELFSYM(input_has_wheel, 0x2ecf1e98, 0xbb0cdc44)
 ELFSYM(input_multitouch, 0x2c5c506c, 0xb2a9c3ca)
 ELFSYM(input_points, 0xbaff3d03, 0xbbed998a)
 ELFSYM(input_tap_cancel, 0xb89224a8, 0xed2768ac)
+ELFSYM(input_touch_max, 0x9af789d2, 0x9b5309b7)
 ELFSYM(input_wheel, 0xdbcfe003, 0x34616572)
 ELFSYM(input_wheel_down, 0x3d8072a0, 0x6e026710)
 ELFSYM(input_wheel_presses, 0xf3360c3b, 0x07e380fc)

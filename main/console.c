@@ -95,6 +95,7 @@ static const con_cmd_t CON_CMDS[] = {
         {"touchraw", con_touchraw},
         {"touches", con_touches},
         {"quiet", con_quiet},
+        {"hap", con_hap},
         {"say", con_say},
         {"listen", con_listen},
         {"snd", con_snd},

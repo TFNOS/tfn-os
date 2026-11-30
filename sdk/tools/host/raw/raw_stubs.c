@@ -99,6 +99,12 @@ __attribute__((weak)) void listen_text(char *out, int cap) { if (cap > 0) { out[
 __attribute__((weak)) void listen_answer(char *out, int cap) { if (cap > 0) { out[0] = 0; } }
 __attribute__((weak)) bool listen_ask(const char *brain, const char *text) { (void)brain; (void)text; return false; }
 __attribute__((weak)) void listen_handler(listen_handler_fn fn) { (void)fn; }
+// the vibration (tfn/haptic.h): the PC has no motor
+#include "tfn/haptic.h"
+__attribute__((weak)) void haptic_play(haptic_t h) { (void)h; }
+__attribute__((weak)) void haptic_pulse(int ms, int strength) { (void)ms; (void)strength; }
+__attribute__((weak)) void haptic_stop(void) {}
+__attribute__((weak)) bool haptic_ready(void) { return false; }
 // the stop of the sounds that use a memory block (tfn/audio.h): the PC has no mixer
 __attribute__((weak)) void audio_stop_mem(const void *p, size_t n) { (void)p; (void)n; }
 // the raw frames of the link (main/tfn/link.h): no radio

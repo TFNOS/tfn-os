@@ -52,6 +52,7 @@ static void list_dir(const char *dir, int depth, int *n, uint64_t *sum)
 #include "tfn_speech.h"
 #include "tfn_listen.h"
 #include "alarm.h"
+#include "haptic.h"
 
 #if defined(CONFIG_TFN_DEVICE_PROTECTION) && CONFIG_TFN_DEVICE_PROTECTION
 // "maint"
@@ -392,12 +393,38 @@ void con_quiet(char *cmd)
     char *a = strtok(NULL, " \t\r\n");
     bool q = !a || atoi(a);
     board_speaker(!q);
+    haptic_quiet(q);
     if (q) {
         audio_set_volume(0);
     } else {
         settings_apply();
     }
     ESP_LOGI(TAG, "quiet %d", q);
+}
+
+// "hap": the vibration (haptic.h): "hap <pattern 0..9>", "hap p <ms> <strength>", "hap lvl <0..3>", "hap" = the state
+void con_hap(char *cmd)
+{
+    (void)cmd;
+    char *a = strtok(NULL, " \t\r\n");
+    if (a && !strcmp(a, "p")) {
+        char *ms = strtok(NULL, " \t\r\n"), *pc = strtok(NULL, " \t\r\n");
+        haptic_pulse(ms ? atoi(ms) : 100, pc ? atoi(pc) : 100);
+    } else if (a && !strcmp(a, "g")) {  // (a test: the pin of the motor as a plain output: "hap g 1" / "hap g 0")
+        char *v = strtok(NULL, " \t\r\n");
+#if BOARD_HAPTIC
+        board_haptic(v && atoi(v) ? -1 : -2);
+#else
+        (void)v;
+#endif
+    } else if (a && !strcmp(a, "lvl")) {
+        char *v = strtok(NULL, " \t\r\n");
+        haptic_set_level(v ? atoi(v) : 2);
+    } else if (a) {
+        haptic_play((haptic_t)atoi(a));
+    }
+    ESP_LOGI(TAG, "hap: motor %d, level %d, touch %d, ready %d", BOARD_HAPTIC, haptic_level(), haptic_ui_on(),
+             haptic_ready());
 }
 
 // the voice reader (tfn/speech.h): "say read <text file> <cache folder> [hold s] [line]", "say rd" (its state),

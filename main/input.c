@@ -350,6 +350,16 @@ bool input_multitouch(void)
     return s_multi;
 }
 
+// (the boards with a chip of one finger give their own; the others report two or more)
+__attribute__((weak)) int board_touch_max(void)
+{
+    return 2;
+}
+int input_touch_max(void)
+{
+    return board_touch_max();
+}
+
 int input_points(int16_t *x, int16_t *y, int max)
 {
     portENTER_CRITICAL(&s_ends_lock);

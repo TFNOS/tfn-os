@@ -56,6 +56,15 @@ void board_touch_int_ack(void);
 
 // True while the PWR key is down (the Watcher: the wheel button).
 bool board_pwr_key_down(void);
+// THE SECOND KEY (the StopWatch: KEY B): on = an app with APP_KEY_TWO is open (KEY B is no PWR key then, and the keys
+// give no tick of the motor); board_key_b_down() = KEY B is down. (main_keys.c has weak ones for the other boards.)
+void board_keys_for_app(bool on);
+bool board_key_b_down(void);
+// The keys that an app with APP_KEY_TWO can read (app_keys_count): 2 = KEY A and KEY B (the StopWatch), 1 = the BOOT
+// key (the 3.49), 0 = none. The most fingers that the touch chip reports at one time (input_touch_max): 1 = a chip of
+// one finger (the CST820 of the StopWatch, the CST816 of the AMOLED-1.8 V2). (main_keys.c, input.c: weak ones = 0, 2.)
+int board_app_keys(void);
+int board_touch_max(void);
 // The second key of the 3.49 (BOOT, GPIO0): down now. The other boards: false (a long press opens CHAT).
 bool board_boot_key_down(void);
 
@@ -66,9 +75,12 @@ void board_round_fit(bool on);
 // The raw count of the wheel encoder (for the console check of the steps).
 int board_wheel_raw(void);
 
+// The vibration motor (BOARD_HAPTIC boards only; haptic.c): 0 = off, 1..100 = the strength.
+void board_haptic(int pct);
+
 // Cut the battery power latch. On USB power, go to deep sleep until the PWR key is pushed.
 void board_power_off(void);
-#if CONFIG_TFN_TARGET_AMOLED18 || CONFIG_TFN_TARGET_AMOLED175
+#if CONFIG_TFN_TARGET_AMOLED18 || CONFIG_TFN_TARGET_AMOLED175 || CONFIG_TFN_TARGET_STOPWATCH
 void board_pmu_log(int secs);  // the power log of the AXP2101 (the console "pmu [N]")
 void board_pmu_a3(bool on);    // A3V3 (sound, microphone) on/off; on also clears the off of the heat guard
 #endif

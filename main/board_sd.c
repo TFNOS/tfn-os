@@ -1,7 +1,7 @@
 // The microSD card: the parts that are the same on all boards with a card slot (board_sd.h). The board files have
 // board_sd_card_mount() with their own bus and pins. The AMOLED-1.75C has no card slot (board_am175.c).
 #include "sdkconfig.h"
-#if !CONFIG_TFN_TARGET_AMOLED175
+#if !CONFIG_TFN_TARGET_AMOLED175 && !CONFIG_TFN_TARGET_STOPWATCH
 #include "board_sd.h"
 #include <stdint.h>
 #include "board.h"
