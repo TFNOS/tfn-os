@@ -1,0 +1,14 @@
+{
+ "tfn_app": 1,
+ "name": "ZAP",
+ "sym": "app_zap",
+ "group": "GAMES",
+ "emoji": "⚡",
+ "srcs": [
+  "app_zap.c"
+ ],
+ "store": {
+  "en": "A ball of lightning flies between two Tesla towers. Play with 2 players on one board or on 2 boards, or alone against the computer. Push when the ball is in your ring to catch it. Hold to charge it, and let go to send it back. First to 5 points.",
+  "he": "כדור ברק עף בין שני מגדלי טסלה. משחקים שניים על לוח אחד או על שני לוחות, או שחקן אחד נגד המחשב. לחצו כשהכדור בתוך הטבעת כדי לתפוס אותו. החזיקו כדי להטעין אותו, ושחררו כדי להחזיר אותו. הראשון ל-5 נקודות מנצח."
+ }
+}

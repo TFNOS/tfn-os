@@ -1,0 +1,14 @@
+{
+ "tfn_app": 1,
+ "name": "WHACK",
+ "sym": "app_whack",
+ "group": "GAMES",
+ "emoji": "🔨",
+ "srcs": [
+  "app_whack.c"
+ ],
+ "store": {
+  "en": "Whack-a-frog in a pond. Tap the frogs that pop up from 12 lily pads, and do not tap the bomb frog or the prince. 7 frog types and 15 levels of 45 seconds. In 2 player mode, each player has half of the screen.",
+  "he": "הכה את הצפרדע בבריכה. געו בצפרדעים שקופצות מ-12 עלי נופר, ואל תגעו בצפרדע הפצצה ובנסיך. 7 סוגי צפרדעים ו-15 שלבים של 45 שניות. במצב לשני שחקנים יש לכל שחקן חצי מסך."
+ }
+}
