@@ -55,9 +55,9 @@ typedef struct {
 void pad_config_load(void);
 const pad_profile_t *pad_profile(int i);  // the profile i (0 .. PAD_PROFILES - 1)
 int pad_active(void);                     // the active profile
-void pad_set_active(int i);          // saves to NVS (the app opens with it the next time)
-void pad_set_move_style(int style);  // the MOVE style of the active profile; saves to NVS
-uint32_t pad_config_version(void);   // +1 for each change
+void pad_set_active(int i);               // saves to NVS (the app opens with it the next time)
+void pad_set_move_style(int style);       // the MOVE style of the active profile; saves to NVS
+uint32_t pad_config_version(void);        // +1 for each change
 
 // The requests of the console for GAMEPAD: "padcal" (start a calibration: true one time for each request) and
 // "padlog N" (the live values in the log until this time, ms of esp_timer; 0 = none).
