@@ -4,6 +4,7 @@
  "sym": "app_pads",
  "group": "GAMES",
  "emoji": "🎛️",
+ "icon": "icon.png",
  "srcs": [
   "app_pads.c"
  ],

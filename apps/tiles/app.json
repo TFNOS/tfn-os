@@ -4,6 +4,7 @@
  "sym": "app_tiles",
  "group": "GAMES",
  "emoji": "🎼",
+ "icon": "icon.png",
  "new": true,
  "srcs": [
   "app_tiles.c"

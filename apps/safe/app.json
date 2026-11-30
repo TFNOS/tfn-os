@@ -4,6 +4,7 @@
  "sym": "app_safe",
  "group": "GAMES",
  "emoji": "🔐",
+ "icon": "icon.png",
  "srcs": [
   "app_safe.c"
  ],

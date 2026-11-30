@@ -4,6 +4,7 @@
  "sym": "app_studio",
  "group": "UTIL",
  "emoji": "🎹",
+ "icon": "icon.png",
  "srcs": [
   "app_studio.c",
   "studio.c"

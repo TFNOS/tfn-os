@@ -4,6 +4,7 @@
  "sym": "app_drums",
  "group": "GAMES",
  "emoji": "🥁",
+ "icon": "icon.png",
  "srcs": [
   "app_drums.c"
  ],

@@ -4,6 +4,7 @@
  "sym": "app_prism",
  "group": "GAMES",
  "emoji": "💎",
+ "icon": "icon.png",
  "srcs": [
   "app_prism.c"
  ],
