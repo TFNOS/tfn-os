@@ -1,7 +1,7 @@
 # Pools
 
 A pool is a group of boards that trust each other. The boards of a pool find each other on the network, play the
-games for 2 boards, and talk with WALKIE and TALKIE. A board of another pool cannot see these boards and cannot talk
+games for 2 boards, and talk with TALKIE. A board of another pool cannot see these boards and cannot talk
 to them. Anyone can make a pool: the pool manager `poolmgr` on a computer ([poolmgr.md](poolmgr.md)), or the pool
 tool (`sdk/tools/pool_tool.py`, section 10).
 
@@ -102,7 +102,7 @@ while a network moves to pools. Turn it off when all members run STRICT.
 Each link packet of a pool board has a pool tag byte, a 32-bit counter and an 8-byte SipHash-2-4 tag over the sender
 MAC and the packet. The receiver checks the pool tag (another pool: `other`), the sender (not a member: `who`), the
 tag (`bad`) and the counter (seen, or more than 64 below the highest: `old`). A good packet counts as `ok`. The apps
-get the same messages as before: no app changes for the pools. The WALKIE calls and the invites of a pool have
+get the same messages as before: no app changes for the pools. The TALKIE calls and the invites of a pool have
 version 2 with the same tag and counter.
 
 ## 8. The console `pool`

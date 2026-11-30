@@ -52,13 +52,6 @@ uint32_t audio_queued_refs(void);
 // true: the speaker is quiet (the mix still goes to the tap)
 void audio_speaker_off(bool off);
 
-// ---- the voice stream (WALKIE): samples at AUDIO_SAMPLE_RATE, mixed into the output ----
-// One writer (the app) and the audio task as the reader. What does not fit is dropped.
-void audio_stream_write(const int16_t *s, int n);
-int audio_stream_fill(void);  // samples that wait
-void audio_stream_clear(void);
-void audio_stream_gain(int q8);  // 256 = 1.0
-
 int audio_limiter_take(void);  // the lowest gain of the output limiter since the last call, percent (tests)
 // the highest peak of the mix before the VOLUME boost and the limiter since the last call, percent of full scale
 // (100 = 32767; over 100 = the sum of the sounds is too loud and the limiter must work: the console `snd`, tests)

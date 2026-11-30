@@ -41,15 +41,9 @@
 #include ARCADE_APPS_LIST
 #undef ARCADE_APP
 
-// The app that is open now.
-const app_t *app_current(void);
 // A match with another board now (main.c: a game of 2 BOARDS, a turn game, the own link of an app with a board that
-// answers): the screen stays on, the app runs under the panel and the notices, and a WALKIE call gets BUSY.
+// answers): the screen stays on, the app runs under the panel and the notices, and a TALKIE call gets BUSY.
 bool app_in_match(void);
-// WALKIE for the web page (web_walkie.c): its state as JSON (returns the length), and a switch
-// request (0 = I HEAR THEM, 1 = THEY HEAR ME), done in the next update of the app.
-int walkie_web_state(char *out, int max);
-void walkie_web_set(int which, bool on);
 // The screen saver now (tests): off = true: the screen goes off at once, else it dims first.
 void app_saver_now(bool off);
 // the frames a second of the app that runs (measured each 300 frames; 0 = not yet), and the longest frame (ms) and the

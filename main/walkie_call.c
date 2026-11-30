@@ -1,4 +1,4 @@
-// WALKIE calls (walkie_call.h): the call packets over the LAN and the VPN, the setting of the board that gets a call,
+// The calls of the walkie engine (walkie_call.h): the call packets over the LAN and the VPN, the setting of the board that gets a call,
 // the question on the screen with the ring.
 #include "walkie_call.h"
 #include <stdio.h>
@@ -34,7 +34,95 @@ enum {
 #define CALL_MAX_MS    30000
 #define CALL_DEEP_MS   LAN_DEEP_GONE_MS  // a friend in DEEP IDLE: until its next check
 #define ASK_GONE_MS    5000              // the question closes when no CALL came for this long (the caller stopped)
-#define ANSWER_KEEP_MS 10000             // the answer waits this long for WALKIE
+#define ANSWER_KEEP_MS 10000             // the answer waits this long for TALKIE
+
+// ---------------------------------------------------------------- TALKIE (an app file of the store)
+// The OS knows the app by its menu name: an app file has its own app_t.
+#define WK_APP "TALKIE"
+static bool wk_is(const app_t *a, const char *name)
+{
+    return a && a->name && !strcmp(a->name, name);
+}
+bool walkie_app_open(void)
+{
+    return wk_is(app_current(), WK_APP);
+}
+bool walkie_open(void)
+{
+    if (walkie_app_open()) {
+        return true;
+    }
+    const app_t *a = app_find(WK_APP);
+    if (!a) {
+        return false;
+    }
+    app_open(a);
+    return true;
+}
+
+// the state that the open app gives (walkie_state_set); the web task reads it too
+static portMUX_TYPE wk_mux = portMUX_INITIALIZER_UNLOCKED;
+static walkie_state_t wk_st;
+static volatile int8_t wk_web_req[2] = {-1, -1};  // a switch request of the web page: -1 = none, 0, 1
+
+void walkie_state_set(const walkie_state_t *st)
+{
+    portENTER_CRITICAL(&wk_mux);
+    if (st) {
+        wk_st = *st;
+        wk_st.peer[FRIEND_NAME - 1] = 0;
+    } else {
+        memset(&wk_st, 0, sizeof wk_st);
+    }
+    portEXIT_CRITICAL(&wk_mux);
+}
+static walkie_state_t wk_state(void)
+{
+    portENTER_CRITICAL(&wk_mux);
+    walkie_state_t st = wk_st;
+    portEXIT_CRITICAL(&wk_mux);
+    if (!walkie_app_open()) {
+        memset(&st, 0, sizeof st);  // (an app that stopped with no NULL: it is not open)
+    }
+    return st;
+}
+bool walkie_paired(void)
+{
+    return wk_state().paired;
+}
+int walkie_web_state(char *out, int max)
+{
+    walkie_state_t st = wk_state();
+    bool open = walkie_app_open(), paired = open && st.paired;
+    char peer[FRIEND_NAME];
+    int k = 0;
+    for (const char *p = st.peer; *p && k < FRIEND_NAME - 1; p++) {
+        peer[k++] = (*p == '"' || *p == '\\') ? ' ' : *p;
+    }
+    peer[k] = 0;
+    const char *talk = !paired || st.talk == WK_TALK_NONE ? "none"
+                       : st.talk == WK_TALK_ME            ? "this board"
+                                                          : "the other board";
+    return snprintf(out, (size_t)max,
+                    "{\"open\":%s,\"paired\":%s,\"peer\":\"%s\",\"talk\":\"%s\",\"hear_them\":%d,\"they_hear_me\":%d}",
+                    open ? "true" : "false", paired ? "true" : "false", peer, talk, paired && st.hear_them,
+                    paired && st.they_hear_me);
+}
+void walkie_web_set(int which, bool on)
+{
+    if (which == 0 || which == 1) {
+        wk_web_req[which] = on ? 1 : 0;
+    }
+}
+int walkie_web_take(int which)
+{
+    if (which != 0 && which != 1) {
+        return -1;
+    }
+    int v = wk_web_req[which];
+    wk_web_req[which] = -1;
+    return v;
+}
 
 static int64_t wc_now(void)
 {
@@ -174,9 +262,7 @@ static void wc_answer_to(int f, int64_t now)
 {
     wc_answer = f;
     wc_answer_at = now;
-    if (app_current() != &app_walkie) {
-        app_open(&app_walkie);
-    }
+    walkie_open();
 }
 static void wc_ask_done(int yes)
 {
@@ -195,8 +281,12 @@ static void wc_ask_done(int yes)
 }
 static void wc_incoming(int f, int64_t now)
 {
-    const app_t *a = app_current();
-    bool in_walkie = a == &app_walkie || a == &app_talkie;  // (TALKIE: the same engine)
+    bool in_walkie = walkie_app_open();
+    if (!app_find(WK_APP)) {
+        ESP_LOGI(WC_TAG, "call from %s: TALKIE is not installed", friends_get(f)->name);
+        wc_send(f, OP_DECLINE);  // (an app file of the store: the caller sees NOT NOW)
+        return;
+    }
     // a talk, or a match with another board (app_in_match: 2 BOARDS, a turn game, PONG, FIGHT, TEAM BUILDING, BOULEVARD)
     if ((in_walkie && walkie_paired()) || (!in_walkie && app_in_match())) {
         wc_send(f, OP_BUSY);  // (the caller may be the peer: it ignores BUSY then)
@@ -207,9 +297,9 @@ static void wc_incoming(int f, int64_t now)
         return;
     }  // the same call: the question stays
     if (wc_answer == f) {
-        return;  // WALKIE opens
+        return;  // TALKIE opens
     }
-    if (in_walkie) {  // WALKIE waits in its lobby: it answers at once
+    if (in_walkie) {  // TALKIE waits for a friend: it answers at once
         app_screen_wake();
         wc_answer_to(f, now);
         return;
@@ -228,7 +318,7 @@ static void wc_incoming(int f, int64_t now)
     if (m == WK_CALL_OPEN) {
         // (a call must show a notice on the board of the friend, not only the talk screen)
         char msg[64];
-        snprintf(msg, sizeof msg, "%s CALLS YOU ON WALKIE", friends_get(f)->name);
+        snprintf(msg, sizeof msg, "%s CALLS YOU ON TALKIE", friends_get(f)->name);
         sysui_message(msg, 3);
         if (walkie_call_ring()) {
             sfx_tone(1050, 1300, 300, W_SQUARE, 40);
@@ -239,19 +329,22 @@ static void wc_incoming(int f, int64_t now)
     wc_ask_fi = f;
     wc_ask_last = wc_ring_t0 = now;
     wc_ring_ph = -1;
-    sysui_ask(friends_get(f)->name, "CALLS YOU ON WALKIE", "ANSWER", "NOT NOW", 0, wc_ask_done);
+    sysui_ask(friends_get(f)->name, "CALLS YOU ON TALKIE", "ANSWER", "NOT NOW", 0, wc_ask_done);
 }
 // WAKE: the manager opens TALKIE (when a user speaks, TALKIE opens on the board of the friend and plays the voice)
 static int64_t wc_wake_at;
 static void wc_wake(int f, int64_t now)
 {
-    const app_t *a = app_current();
-    bool in_walkie = a == &app_walkie || a == &app_talkie;
+    bool in_walkie = walkie_app_open();
+    if (!app_find(WK_APP)) {
+        wc_send(f, OP_DECLINE);  // (an app file of the store that is not installed: the manager keeps the voice)
+        return;
+    }
     if ((in_walkie && walkie_paired()) || (!in_walkie && app_in_match())) {
         wc_send(f, OP_BUSY);  // (a talk with another friend, or a match with a board)
         return;
     }
-    // the answer: WALKIE / TALKIE pairs ONLY with the manager (the real test: a woken TALKIE paired with another
+    // the answer: TALKIE pairs ONLY with the manager (the real test: a woken TALKIE paired with another
     // friend in TALKIE, and the voice of the manager went nowhere)
     if (in_walkie) {
         app_screen_wake();
@@ -274,7 +367,7 @@ static void wc_wake(int f, int64_t now)
     app_screen_wake();
     wc_answer = f;
     wc_answer_at = now;
-    app_open(&app_talkie);
+    walkie_open();
 }
 
 // WAKE on a board in a pool (design 2.8.2): a good call v2 of a roster MANAGER; a call v1 of a friend only in RELAXED,
@@ -328,7 +421,7 @@ void walkie_call_update(int64_t now)
             if (wc_ask_fi == f) {
                 sysui_ask_close();
             }
-            if (wc_answer == f && app_current() != &app_walkie) {
+            if (wc_answer == f && !walkie_app_open()) {
                 wc_answer = -1;
             }
             break;

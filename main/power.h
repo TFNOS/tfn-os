@@ -21,7 +21,7 @@ enum {
 };
 
 void power_init(void);
-// The screen state (PW_*) and, with PW_OFF, whether an app works in the background (WALKIE paired, the web camera).
+// The screen state (PW_*) and, with PW_OFF, whether an app works in the background (TALKIE paired, the web camera).
 void power_mode(int mode, bool background);
 // A wake of the screen (main.c wake()): counted by its cause (a fixed string).
 void power_wake(const char *why);

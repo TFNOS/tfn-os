@@ -2,7 +2,7 @@
 
 > A tool makes this file. Do not change it by hand. To make it again: `python sdk/tools/gen_api_doc.py`.
 
-**ABI version 1 rev 34: 1707 names.** An app file can call only these names. `sdk/tools/mk_app.py` stops when an app needs another name and writes a request for it ([raw.md](raw.md)). Inside one ABI version, the list only gets new names; each addition gives the next revision.
+**ABI version 1 rev 35: 1724 names.** An app file can call only these names. `sdk/tools/mk_app.py` stops when an app needs another name and writes a request for it ([raw.md](raw.md)). Inside one ABI version, the list only gets new names; each addition gives the next revision.
 
 The source of each entry is the public header in `main/tfn/` and the comment above the declaration. A name that only some board kinds have shows the kinds. All 5 kinds have each other name (lcd349, cores3, am18, watcher, tab5).
 
@@ -24,7 +24,7 @@ The header helpers at the end (`static inline`, for example `rgb()` and `icon_ti
 - [System layer](#system-layer) (`sysui.h`)
 - [Music engine](#music-engine) (`music.h`, `midi_bg.h`, `midifile.h`, `drumkit.h`, `instr.h`)
 - [MIDI ports](#midi-ports) (`usb_midi.h`, `ble_midi.h`)
-- [Network and radio](#network-and-radio) (`wifi.h`, `link.h`, `friends.h`, `net2.h`, `duo.h`, `duel.h`, `ha.h`)
+- [Network and radio](#network-and-radio) (`wifi.h`, `link.h`, `friends.h`, `net2.h`, `duo.h`, `duel.h`, `ha.h`, `lan.h`, `walkie.h`)
 - [Drawing modules](#drawing-modules) (`toon.h`, `scn.h`, `qr.h`)
 - [Network and data modules](#network-and-data-modules) (`tfnet.h`, `tfmqtt.h`, `zimread.h`)
 - [Other: alarm.h](#other-alarmh)
@@ -933,6 +933,42 @@ uint32_t audio_captured(void);
 
 (The comment of the declarations above applies.)
 
+#### `audio_stream_write`
+
+```c
+void audio_stream_write(const int16_t *s, int n);
+```
+
+the voice stream (TALKIE): samples at AUDIO_SAMPLE_RATE, mixed into the output One writer (the app) and the audio task as the reader. What does not fit is dropped.
+
+#### `audio_stream_fill`
+
+```c
+int audio_stream_fill(void);
+```
+
+(The comment of the declarations above applies.)
+
+samples that wait
+
+#### `audio_stream_clear`
+
+```c
+void audio_stream_clear(void);
+```
+
+(The comment of the declarations above applies.)
+
+#### `audio_stream_gain`
+
+```c
+void audio_stream_gain(int q8);
+```
+
+(The comment of the declarations above applies.)
+
+256 = 1.0
+
 ## Start tunes
 
 ### `tunes.h`
@@ -1265,6 +1301,22 @@ int ui_text_w(const kfont_t *f, const char *utf8);
 
 (The comment of the declarations above applies.)
 
+#### `ui_text`
+
+```c
+void ui_text(const kfont_t *f, int x, int base, const char *utf8, uint16_t col);
+```
+
+(The comment of the declarations above applies.)
+
+#### `ui_text_fit`
+
+```c
+const kfont_t *ui_text_fit(const kfont_t *const *fonts, int n, const char *utf8, int w);
+```
+
+(The comment of the declarations above applies.)
+
 ## System layer
 
 ### `sysui.h`
@@ -1275,7 +1327,7 @@ int ui_text_w(const kfont_t *f, const char *utf8);
 void sysui_ask(const char *title, const char *line, const char *yes, const char *no, int secs, void (*done)(int));
 ```
 
-A question over any app (a WALKIE call): a title (UTF-8, for example a name), one line, two buttons; secs = 0: until an answer. done(1) = the first button, done(0) = the second, done(-1) = closed (sysui_ask_close, or the time). The app task only.
+A question over any app (a TALKIE call): a title (UTF-8, for example a name), one line, two buttons; secs = 0: until an answer. done(1) = the first button, done(0) = the second, done(-1) = closed (sysui_ask_close, or the time). The app task only.
 
 #### `sysui_ask_close`
 
@@ -1958,7 +2010,47 @@ bool link_raw_recv(link_raw_t *m);
 
 The next raw frame (no wait). False: none.
 
+#### `link_quiet`
+
+```c
+void link_quiet(bool quiet);
+```
+
+QUIET (TALKIE with the screen off, no voice, the friend on the LAN / VPN): the WiFi power save comes back while the link is on; the LAN copy of each packet carries the link (an ESP-NOW packet can come late or not at all). link_start() and link_stop() end it.
+
 ### `friends.h`
+
+#### `friends_count`
+
+```c
+int friends_count(void);
+```
+
+the number of friends
+
+#### `friends_get`
+
+```c
+const friend_t *friends_get(int i);
+```
+
+the friend i (0 .. friends_count() - 1)
+
+#### `friends_choose`
+
+```c
+void friends_choose(int i);
+```
+
+The friend for the next game (-1 = any friend that is near; FRIENDS_NOBODY = nobody yet: an app pairs only after a tap or a call)
+
+#### `friends_chosen`
+
+```c
+int friends_chosen(void);
+```
+
+(The comment of the declarations above applies.)
 
 #### `friends_find`
 
@@ -2151,6 +2243,22 @@ void net2_draw_lost(int64_t now);
 ```
 
 (The comment of the declarations above applies.)
+
+#### `net2_failed`
+
+```c
+bool net2_failed(void);
+```
+
+the radio did not start
+
+#### `net2_peer`
+
+```c
+const uint8_t *net2_peer(void);
+```
+
+The MAC of the other board (while paired).
 
 ### `duo.h`
 
@@ -2427,6 +2535,50 @@ int ha_call(const char *domain, const char *service, const char *entity, const c
 ```
 
 (The comment of the declarations above applies.)
+
+### `lan.h`
+
+#### `lan_peers`
+
+```c
+int lan_peers(lan_peer_t *out, int max);
+```
+
+The boards on the LAN now (not this one). Returns how many.
+
+### `walkie.h`
+
+#### `walkie_call_take_answer`
+
+```c
+int walkie_call_take_answer(void);
+```
+
+The board that answered: the friend to pair with (the app takes it each frame while it waits; -1 = none).
+
+#### `walkie_state_set`
+
+```c
+void walkie_state_set(const walkie_state_t *st);
+```
+
+The app gives its state to the OS each frame (NULL when it leaves): a call from another board gets BUSY while the boards are paired, and the web page of the board shows it.
+
+#### `walkie_web_take`
+
+```c
+int walkie_web_take(int which);
+```
+
+A switch request of the web page of the board: which = 0 (I HEAR THEM) or 1 (THEY HEAR ME). Returns -1 (no request), 0 (off) or 1 (on); the request goes when the app takes it.
+
+#### `web_audio_active`
+
+```c
+bool web_audio_active(void);
+```
+
+A browser listens to this board or talked in the last 2 s (TALKIE keeps its voice at the start; main.c keeps the speaker and the radio on while the screen is off).
 
 ## Drawing modules
 
@@ -6121,7 +6273,6 @@ ESP-IDF functions that no built-in app calls. They come from `main/tfn_abi_extra
 | `uart_set_word_length` | `gpio` (USE THE PINS OF THE BOARD) | 14 | the UART driver of ESP-IDF: the SERIAL MONITOR app (a serial device on the free pins; the app deletes the driver in leave) |
 | `uart_wait_tx_done` | `gpio` (USE THE PINS OF THE BOARD) | 14 | the UART driver of ESP-IDF: the SERIAL MONITOR app (a serial device on the free pins; the app deletes the driver in leave) |
 | `uart_write_bytes` | `gpio` (USE THE PINS OF THE BOARD) | 14 | the UART driver of ESP-IDF: the SERIAL MONITOR app (a serial device on the free pins; the app deletes the driver in leave) |
-| `ui_text` | none | 33 | the text of a kfont face at a place (a core app as an app file) |
 
 ## Compiler runtime (automatic)
 

@@ -22,15 +22,9 @@
 #include "audio.h"
 #include "duo.h"
 
-bool net2_failed(void);  // the radio did not start
 uint16_t net2_peer_info(void);
 
 // CLIENT: a local time (ms) in the time of the HOST, as seen on this screen.
 int64_t net2_host_ms(int64_t local_ms);
 
 void net2_tone(uint16_t f0, uint16_t f1, uint16_t ms, wave_t w, uint8_t vol);
-
-// The last N2_EV_LOST came from a BYE (the other board ended the link), not from a time out.
-bool net2_last_bye(void);
-// The MAC of the other board (while paired).
-const uint8_t *net2_peer(void);

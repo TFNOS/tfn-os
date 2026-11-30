@@ -1,6 +1,6 @@
 {
 "version": 1,
-"rev": 34,
+"rev": 35,
 "about": "TFN OS: the firmware names that app packages can call (made by sdk/tools/abi_gen.py from the built-in apps and main/tfn_abi_extra.json; add-only inside one version). symbols: name -> the board kinds whose firmware has it. revs: the revision that added a name (none = 0). perms: the permission classes. need: name -> the class that an app needs for it.",
 "perms": {
 "adc": {
@@ -417,6 +417,10 @@
 "app_standby_hold": 9,
 "audio_alert": 9,
 "audio_stop_mem": 24,
+"audio_stream_clear": 35,
+"audio_stream_fill": 35,
+"audio_stream_gain": 35,
+"audio_stream_write": 35,
 "ble_gap_adv_active": 2,
 "ble_gap_adv_rsp_set_data": 2,
 "ble_gap_adv_rsp_set_fields": 2,
@@ -606,6 +610,10 @@
 "export_place_ask": 4,
 "export_place_set": 4,
 "fabs": 11,
+"friends_choose": 35,
+"friends_chosen": 35,
+"friends_count": 35,
+"friends_get": 35,
 "friends_invite": 8,
 "gfx_hi": 21,
 "gfx_hi_want": 21,
@@ -669,6 +677,7 @@
 "kbd_set_ok_question": 11,
 "kbd_state": 11,
 "kbd_wheel": 11,
+"lan_peers": 35,
 "ledc_bind_channel_timer": 2,
 "ledc_channel_config": 2,
 "ledc_set_duty": 2,
@@ -677,6 +686,7 @@
 "ledc_timer_resume": 2,
 "ledc_timer_rst": 2,
 "ledc_update_duty": 2,
+"link_quiet": 35,
 "link_raw_close": 25,
 "link_raw_open": 25,
 "link_raw_recv": 25,
@@ -1212,6 +1222,8 @@
 "mq_topic_ok": 22,
 "mq_type_name": 22,
 "multi_heap_get_info": 2,
+"net2_failed": 35,
+"net2_peer": 35,
 "net2_peer_info": 33,
 "nvs_close": 2,
 "nvs_commit": 2,
@@ -1519,6 +1531,7 @@
 "uart_wait_tx_done": 14,
 "uart_write_bytes": 14,
 "ui_text": 33,
+"ui_text_fit": 35,
 "ulTaskGenericNotifyTake": 2,
 "ulTaskGetIdleRunTimeCounterForCore": 2,
 "usb_audio_close": 6,
@@ -1546,6 +1559,10 @@
 "vSemaphoreDeleteWithCaps": 2,
 "vTaskGetInfo": 20,
 "vTaskSetTimeOutState": 2,
+"walkie_call_take_answer": 35,
+"walkie_state_set": 35,
+"walkie_web_take": 35,
+"web_audio_active": 35,
 "wifi_capture_begin": 3,
 "wifi_capture_deauth": 3,
 "wifi_capture_end": 3,
@@ -2648,6 +2665,42 @@
 "watcher"
 ],
 "audio_stop_mem": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"audio_stream_clear": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"audio_stream_fill": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"audio_stream_gain": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"audio_stream_write": [
 "am175",
 "am18",
 "cores3",
@@ -5132,7 +5185,43 @@
 "tab5",
 "watcher"
 ],
+"friends_choose": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"friends_chosen": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"friends_count": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
 "friends_find": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"friends_get": [
 "am175",
 "am18",
 "cores3",
@@ -6437,6 +6526,15 @@
 "tab5",
 "watcher"
 ],
+"lan_peers": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
 "ledc_bind_channel_timer": [
 "lcd349",
 "tab5",
@@ -6487,6 +6585,15 @@
 "watcher"
 ],
 "link_my_mac": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"link_quiet": [
 "am175",
 "am18",
 "cores3",
@@ -11850,6 +11957,15 @@
 "tab5",
 "watcher"
 ],
+"net2_failed": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
 "net2_lobby_accept": [
 "am175",
 "am18",
@@ -11887,6 +12003,15 @@
 "watcher"
 ],
 "net2_open": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"net2_peer": [
 "am175",
 "am18",
 "cores3",
@@ -15845,6 +15970,15 @@
 "tab5",
 "watcher"
 ],
+"ui_text_fit": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
 "ui_text_w": [
 "am175",
 "am18",
@@ -16216,6 +16350,42 @@
 ],
 "vsnprintf": [
 "tab5"
+],
+"walkie_call_take_answer": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"walkie_state_set": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"walkie_web_take": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"web_audio_active": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
 ],
 "wifi_capture_begin": [
 "am175",

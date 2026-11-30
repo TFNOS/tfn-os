@@ -3,7 +3,7 @@
 // LAN: the arcade boards on the same WiFi network find each other with UDP (port LAN_PORT).
 // - Each board sends a beacon each 2 s (broadcast): its MAC, its name (FRIENDS) and its app.
 // - The link packets of link.c also go to each board on the list (UDP unicast), so the 2 BOARDS
-//   features (WALKIE, the games, FRIENDS) work over the LAN too, out of the ESP-NOW range.
+//   features (TALKIE, the games, FRIENDS) work over the LAN too, out of the ESP-NOW range.
 // The UDP datagram of a link packet = the MAC of the sender (6 bytes) + the link packet.
 // Over the VPN (vpn.c): the beacon also goes to the hub (the central manager), and the manager
 // answers with the list of the boards and their tunnel addresses ('A' 'R'). A board on the LAN
@@ -11,30 +11,19 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include "tfn/lan.h"
 
 #define LAN_PORT    47474
-#define LAN_PEERS   16    // (with 10 boards and the manager, 8 places are not enough)
 #define LAN_GONE_MS 7000  // a board with no beacon for this long is not on the list
 // a board in DEEP IDLE (its beacon says it): the longest check gap (60 s) and a slow connect
 #define LAN_DEEP_GONE_MS 80000
 
-typedef struct {
-    uint8_t mac[6];
-    uint32_t ip;    // network byte order: the LAN address if fresh, else the tunnel address
-    bool vpn;       // ip is the tunnel address
-    char name[16];  // its FRIENDS name
-    char app[12];   // the app that is open on it
-    int64_t seen;   // ms
-} lan_peer_t;
-
 // wifi.c: the WiFi is connected (the first call starts the socket and the task).
 void lan_start(void);
-// The boards on the LAN now (not this one). Returns how many.
-int lan_peers(lan_peer_t *out, int max);
 // link.c: send a link packet to each board on the LAN; the receive function for link packets.
 void lan_send_link(const uint8_t *pkt, int len);
 void lan_set_rx(void (*cb)(const uint8_t mac[6], const uint8_t *pkt, int len));
-// WALKIE calls (walkie_call.c): a call packet to one board (its LAN address, else its tunnel address; false = not
+// TALKIE calls (walkie_call.c): a call packet to one board (its LAN address, else its tunnel address; false = not
 // known now), and the receive function (the lan task calls it).
 bool lan_send_call(const uint8_t to[6], uint8_t op);
 // the last beacon of this board had the DEEP IDLE flag (its radio sleeps between the checks)

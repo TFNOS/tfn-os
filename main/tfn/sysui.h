@@ -7,7 +7,7 @@
 // sound (loud beeps and a flashing screen), the start picture (splash), a frequency sweep of the speaker.
 // main.c calls sysui_update() and sysui_draw() each frame and gives each touch to sysui_input() first.
 
-// A question over any app (a WALKIE call): a title (UTF-8, for example a name), one line, two buttons; secs = 0: until
+// A question over any app (a TALKIE call): a title (UTF-8, for example a name), one line, two buttons; secs = 0: until
 // an answer. done(1) = the first button, done(0) = the second, done(-1) = closed (sysui_ask_close, or the time).
 // The app task only.
 void sysui_ask(const char *title, const char *line, const char *yes, const char *no, int secs, void (*done)(int));

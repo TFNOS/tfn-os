@@ -55,7 +55,7 @@ int sysui_locate_hz(void)
     return hz < 200 || hz > 8000 ? LOC_HZ_DEF : hz;
 }
 
-// the question (a WALKIE call)
+// the question (a TALKIE call)
 static bool s_ask_on;
 #define ASK_TEXT 96  // the bytes of the line of a question (the permission line of the STORE: "IT CAN " + the list)
 static char s_ask_t[48], s_ask_l[ASK_TEXT], s_ask_y[32], s_ask_n[32];  // (a Hebrew button: 2 bytes a letter)
@@ -155,7 +155,7 @@ static void locate_stop(void)
 }
 void sysui_update(int64_t now)
 {
-    walkie_call_update(now);  // the WALKIE calls (they can open a question)
+    walkie_call_update(now);  // the TALKIE calls (they can open a question)
     if (s_pend_new) {
         portENTER_CRITICAL(&s_mux);
         memcpy(s_msg, s_pend, sizeof s_msg);

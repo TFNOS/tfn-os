@@ -211,3 +211,10 @@ void audio_capture(int16_t *buf, uint32_t max, uint32_t skip);
 void audio_capture_stop(void);
 bool audio_capturing(void);
 uint32_t audio_captured(void);
+
+// ---- the voice stream (TALKIE): samples at AUDIO_SAMPLE_RATE, mixed into the output ----
+// One writer (the app) and the audio task as the reader. What does not fit is dropped.
+void audio_stream_write(const int16_t *s, int n);
+int audio_stream_fill(void);  // samples that wait
+void audio_stream_clear(void);
+void audio_stream_gain(int q8);  // 256 = 1.0

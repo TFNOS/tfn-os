@@ -658,7 +658,7 @@ a pin (`libs/rfpulse`) and the decoders (`libs/rfdecode`, `libs/irdecode`, pure 
 
 ### 4.9 Two boards
 
-**Copy:** `apps/pong` (`NET_*` code), `apps/rally`, `main/app_walkie.c` (a firmware app).
+**Copy:** `apps/pong` (`NET_*` code), `apps/talkie` (the voice between two boards).
 
 - `net2.h`: the lobby (each board sends HELLO; the faster board is the HOST), the state packets of the HOST, the
   inputs of the CLIENT in the time of the HOST, the effect events. Only friends pair (SETTINGS > FRIENDS).

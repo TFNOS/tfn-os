@@ -172,7 +172,7 @@ PAGE shows the address and a QR code.
 | `/apps` | The installed apps: install a package, remove an app, the developer mode |
 | `/files` | The files of the board and of the SD card |
 | `/pad` | The profiles and the Bluetooth name of the gamepad |
-| `/walkie` | WALKIE from the browser |
+| `/walkie` | talk with the board from the browser, and the state of TALKIE |
 | `/login`, `/logout` | The web password (section 7.1) |
 
 The extras add more pages when they are in the firmware (for example `/ha` for Home Assistant and `/cam` for the web
@@ -196,7 +196,7 @@ If you forget the password, use the USB console: `webpass off` (or `webpass set 
 
 ### 8.1 Friends
 
-Two boards learn each other one time. Then the games for 2 boards and WALKIE pair at once when a friend is near.
+Two boards learn each other one time. Then the games for 2 boards and TALKIE pair at once when a friend is near.
 
 1. Open SETUP > FRIENDS on both boards.
 2. Tap LEARN A FRIEND on both boards. Each board adds the other one.

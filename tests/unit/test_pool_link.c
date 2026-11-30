@@ -561,7 +561,7 @@ static void test_wake(void)
         cap_reset();
         lan_in(IP_B, c, sizeof c);
         walkie_call_update(fk_now_us / 1000);
-        CHECK(logged("ask B|CALLS YOU ON WALKIE") == !strict);
+        CHECK(logged("ask B|CALLS YOU ON TALKIE") == !strict);
         ms(5100);
         walkie_call_update(fk_now_us / 1000);  // (the question closes: no call for 5 s)
     }

@@ -196,7 +196,7 @@ void mai_saver_update(int64_t t)
 {
     mai_net_update(t);
     // 2 BOARDS (a game, a lobby with a board): the screen stays on (radio_peer)
-    if (!mai_key_off && radio_peer() && !(mai_app && mai_app->background)) {  // (WALKIE runs with the screen off)
+    if (!mai_key_off && radio_peer() && !(mai_app && mai_app->background)) {  // (TALKIE runs with the screen off)
         mai_active_at = t;
         if (mai_saver != SAVER_ON) {
             mai_wake(t, "a radio link");

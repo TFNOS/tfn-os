@@ -20,8 +20,6 @@ void ui_rrect_a(int x, int y, int w, int h, int r, uint16_t c, int a);
 // ring round a tile costs only its band)
 void ui_rrect_band(int x, int y, int w, int h, int r, uint16_t c, int a, int t);
 
-void ui_text(const kfont_t *f, int x, int base, const char *utf8, uint16_t col);
-const kfont_t *ui_text_fit(const kfont_t *const *fonts, int n, const char *utf8, int w);
 // THE DOT TEXT IN A REAL FACE: the same arguments as gfx_text, gfx_text_width, gfx_text_center and
 // gfx_text_center_in (y is the top of the dot line of scale sc), drawn in the Rubik face of about the same size
 // (1 = KF_LABEL, 2 = KF_TEXT, 3 = KF_BIG, 4 and more = KF_TITLE). A system page that drew the dot font maps the
@@ -30,7 +28,3 @@ void ui_dot_text(int x, int y, const char *s, int sc, uint16_t c);
 int ui_dot_text_w(const char *s, int sc);
 void ui_dot_text_c(int y, const char *s, int sc, uint16_t c);
 void ui_dot_text_in(int x, int w, int y, const char *s, int sc, uint16_t c);
-// a friendly colour for a name (the same name: the same colour), for an avatar
-uint16_t ui_name_colour(const char *utf8);
-// the first letter of a name (UTF-8) as a short string (for an avatar)
-void ui_initial(const char *utf8, char out[4]);
