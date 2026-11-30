@@ -41,10 +41,10 @@ One source tree builds TFN OS for six board kinds. `boards/<kind>/board_caps.h` 
 
 ## The apps in this repo
 
-- **The system:** MENU, SETUP, FILES, STORE, GAMEPAD.
-- **The voice:** TALKIE (push to talk from board to board).
+- **The system:** MENU, SETUP, FILES, STORE.
+- **The voice:** TALKIE (push to talk from board to board), from the store.
 - **The tools:** CLOCK (alarms, timers, a stopwatch), LEVEL, TOUCH LAB, I2C SCANNER, SERIAL MONITOR, MQTT, WEATHER,
-  MIDI.
+  MIDI, GAMEPAD.
 - **The games:** DICE, STACK, SIMON.
 
 `main/apps.json` is the one list of the apps. Each app has its folder in `apps/<app>/`, with a `store.json` (the

@@ -442,6 +442,7 @@
 "bt_pad_boot": 7,
 "bt_pad_forget": 7,
 "bt_pad_name": 7,
+"bt_pad_send": 35,
 "bt_pad_sent": 7,
 "bt_pad_set_name": 7,
 "bt_pad_start": 7,
@@ -638,6 +639,8 @@
 "i2c_master_transmit": 2,
 "i2c_master_transmit_receive": 2,
 "i2c_new_master_bus": 2,
+"imu_linacc_phys": 35,
+"imu_velocity_phys": 35,
 "ird_binary": 13,
 "ird_bit": 13,
 "ird_decode": 13,
@@ -1188,6 +1191,14 @@
 "nvs_set_u16": 2,
 "nvs_set_u32": 2,
 "nvs_set_u8": 2,
+"pad_active": 35,
+"pad_cal_take": 35,
+"pad_config_load": 35,
+"pad_config_version": 35,
+"pad_log_until": 35,
+"pad_profile": 35,
+"pad_set_active": 35,
+"pad_set_move_style": 35,
 "pcTaskGetName": 2,
 "pow": 11,
 "psa_aead_decrypt": 2,
@@ -2971,6 +2982,15 @@
 "watcher"
 ],
 "bt_pad_name": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"bt_pad_send": [
 "am175",
 "am18",
 "cores3",
@@ -5798,6 +5818,15 @@
 "tab5",
 "watcher"
 ],
+"imu_linacc_phys": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
 "imu_linear_logical": [
 "am175",
 "am18",
@@ -5898,6 +5927,15 @@
 "watcher"
 ],
 "imu_upright_any": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"imu_velocity_phys": [
 "am175",
 "am18",
 "cores3",
@@ -11593,6 +11631,78 @@
 "watcher"
 ],
 "opendir": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"pad_active": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"pad_cal_take": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"pad_config_load": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"pad_config_version": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"pad_log_until": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"pad_profile": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"pad_set_active": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"pad_set_move_style": [
 "am175",
 "am18",
 "cores3",

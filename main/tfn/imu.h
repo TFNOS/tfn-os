@@ -69,3 +69,9 @@ orient_t imu_upright(bool landscape, orient_t current, float min_g);
 // changes only when the other axis is clearly stronger. Returns `current` if the board is
 // too flat to decide.
 orient_t imu_upright_any(orient_t current, float min_g);
+
+// The speed of the board in m/s, physical frame (GAMEPAD RETRO MOVE). The linear acceleration
+// against a slow gravity filter, integrated with a leak (0.5 s); at rest it goes to 0 fast.
+void imu_velocity_phys(float v[3]);
+// The linear acceleration (gravity removed) in the physical frame, m/s2, filtered about 20 ms.
+void imu_linacc_phys(float a[3]);

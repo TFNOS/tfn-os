@@ -33,10 +33,4 @@ void imu_accel_cal_get(float off[3], float gain[3]);
 // The last reading of the sensor: the accelerometer (g) with no calibration and no scale, the gyro (rad/s)
 void imu_raw(float a[3], float w[3]);
 
-// The speed of the board in m/s, physical frame (GAMEPAD RETRO MOVE). The linear acceleration
-// against a slow gravity filter, integrated with a leak (0.5 s); at rest it goes to 0 fast.
-void imu_velocity_phys(float v[3]);
-// The linear acceleration (gravity removed) in the physical frame, m/s2, filtered about 20 ms.
-void imu_linacc_phys(float a[3]);
-
 float imu_turn_rate(void);

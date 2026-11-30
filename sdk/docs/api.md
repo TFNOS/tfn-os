@@ -2,7 +2,7 @@
 
 > A tool makes this file. Do not change it by hand. To make it again: `python sdk/tools/gen_api_doc.py`.
 
-**ABI version 1 rev 35: 1522 names.** An app file can call only these names. `sdk/tools/mk_app.py` stops when an app needs another name and writes a request for it ([raw.md](raw.md)). Inside one ABI version, the list only gets new names; each addition gives the next revision.
+**ABI version 1 rev 35: 1533 names.** An app file can call only these names. `sdk/tools/mk_app.py` stops when an app needs another name and writes a request for it ([raw.md](raw.md)). Inside one ABI version, the list only gets new names; each addition gives the next revision.
 
 The source of each entry is the public header in `main/tfn/` and the comment above the declaration. A name that only some board kinds have shows the kinds. All 5 kinds have each other name (lcd349, cores3, am18, watcher, tab5).
 
@@ -24,11 +24,11 @@ The header helpers at the end (`static inline`, for example `rgb()` and `icon_ti
 - [System layer](#system-layer) (`sysui.h`)
 - [Music engine](#music-engine) (`music.h`, `midi_bg.h`, `midifile.h`, `drumkit.h`, `instr.h`)
 - [MIDI ports](#midi-ports) (`usb_midi.h`, `ble_midi.h`)
+- [Bluetooth gamepad](#bluetooth-gamepad) (`bt_pad.h`, `pad_config.h`)
 - [Network and radio](#network-and-radio) (`wifi.h`, `link.h`, `friends.h`, `net2.h`, `duo.h`, `duel.h`, `ha.h`, `lan.h`, `walkie.h`)
 - [Drawing modules](#drawing-modules) (`qr.h`)
 - [Network and data modules](#network-and-data-modules) (`tfnet.h`)
 - [Other: alarm.h](#other-alarmh)
-- [Other: bt_pad.h](#other-bt_padh)
 - [Other: companion.h](#other-companionh)
 - [Other: device_guard.h](#other-device_guardh)
 - [Other: irdecode.h](#other-irdecodeh)
@@ -675,6 +675,22 @@ orient_t imu_upright_any(orient_t current, float min_g);
 ```
 
 Pick the upright orientation of the four (portrait or landscape, the menu). The family changes only when the other axis is clearly stronger. Returns `current` if the board is too flat to decide.
+
+#### `imu_velocity_phys`
+
+```c
+void imu_velocity_phys(float v[3]);
+```
+
+The speed of the board in m/s, physical frame (GAMEPAD RETRO MOVE). The linear acceleration against a slow gravity filter, integrated with a leak (0.5 s); at rest it goes to 0 fast.
+
+#### `imu_linacc_phys`
+
+```c
+void imu_linacc_phys(float a[3]);
+```
+
+The linear acceleration (gravity removed) in the physical frame, m/s2, filtered about 20 ms.
 
 ## Sound
 
@@ -1845,6 +1861,208 @@ uint32_t ble_midi_starts(void);
 
 (The comment of the declarations above applies.)
 
+## Bluetooth gamepad
+
+### `bt_pad.h`
+
+#### `bt_pad_start`
+
+```c
+bool bt_pad_start(void);
+```
+
+Start the stack and advertise (from the app task). Returns false on an error. The open app holds the stack.
+
+#### `bt_pad_state`
+
+```c
+pad_state_t bt_pad_state(void);
+```
+
+(The comment of the declarations above applies.)
+
+#### `bt_pad_name`
+
+```c
+const char *bt_pad_name(void);
+```
+
+(The comment of the declarations above applies.)
+
+the name the computer shows
+
+#### `bt_pad_set_name`
+
+```c
+void bt_pad_set_name(const char *name);
+```
+
+Change the name (1..29 characters). Before the start, or at any time: then the board advertises with the new name. A computer that has the old name can keep it until it pairs again.
+
+#### `bt_pad_send`
+
+```c
+void bt_pad_send(const pad_report_t *r);
+```
+
+Send the state to the computer. It sends only changes, and repeats the state each 200 ms. Safe to call each frame.
+
+#### `bt_pad_sent`
+
+```c
+uint32_t bt_pad_sent(void);
+```
+
+Reports sent since the start (for the screen).
+
+#### `bt_pad_forget`
+
+```c
+void bt_pad_forget(void);
+```
+
+Forget all paired computers (a new pairing is necessary).
+
+#### `bt_kbd_report`
+
+```c
+void bt_kbd_report(uint8_t mods, const uint8_t keys[6]);
+```
+
+the state of the keyboard: the modifiers and up to 6 keys (HID usage IDs: a = 0x04 .. z = 0x1D, 1 = 0x1E .. 0 = 0x27, ENTER 0x28, ESC 0x29, BACKSPACE 0x2A, TAB 0x2B, SPACE 0x2C, F1 = 0x3A .. F12 = 0x45, RIGHT 0x4F, LEFT 0x50, DOWN 0x51, UP 0x52, DELETE 0x4C, HOME 0x4A, END 0x4D, PAGE UP 0x4B, PAGE DOWN 0x4E). keys NULL = no key.
+
+#### `bt_kbd_tap`
+
+```c
+void bt_kbd_tap(uint8_t mods, uint8_t key);
+```
+
+a press and a release of one key (with the modifiers)
+
+#### `bt_kbd_type`
+
+```c
+int bt_kbd_type(const char *text);
+```
+
+type ASCII text with the keys of the US layout (the computer uses its own layout); returns the characters queued
+
+#### `bt_kbd_leds`
+
+```c
+uint8_t bt_kbd_leds(void);
+```
+
+the LEDs that the computer sets: NUM LOCK 1, CAPS LOCK 2, SCROLL LOCK 4
+
+#### `bt_media_tap`
+
+```c
+void bt_media_tap(uint16_t usage);
+```
+
+a press and a release of a media key (consumer usage: PLAY/PAUSE 0xCD, NEXT 0xB5, PREVIOUS 0xB6, MUTE 0xE2, VOLUME UP 0xE9, VOLUME DOWN 0xEA)
+
+#### `bt_mouse_move`
+
+```c
+void bt_mouse_move(int dx, int dy, int wheel);
+```
+
+the mouse: relative motion (it adds up and goes out each 8 ms), the buttons (bit 0 left, 1 right, 2 middle)
+
+#### `bt_mouse_buttons`
+
+```c
+void bt_mouse_buttons(uint8_t buttons);
+```
+
+(The comment of the declarations above applies.)
+
+#### `bt_pad_boot`
+
+```c
+bool bt_pad_boot(void);
+```
+
+true: the computer uses the boot protocol (a BIOS): only the keyboard and the mouse work then
+
+### `pad_config.h`
+
+#### `pad_config_load`
+
+```c
+void pad_config_load(void);
+```
+
+NVS -> memory (call it at the app init). Missing or bad values get the defaults.
+
+#### `pad_profile`
+
+```c
+const pad_profile_t *pad_profile(int i);
+```
+
+(The comment of the declarations above applies.)
+
+the profile i (0 .. PAD_PROFILES - 1)
+
+#### `pad_active`
+
+```c
+int pad_active(void);
+```
+
+(The comment of the declarations above applies.)
+
+the active profile
+
+#### `pad_set_active`
+
+```c
+void pad_set_active(int i);
+```
+
+(The comment of the declarations above applies.)
+
+saves to NVS (the app opens with it the next time)
+
+#### `pad_set_move_style`
+
+```c
+void pad_set_move_style(int style);
+```
+
+(The comment of the declarations above applies.)
+
+the MOVE style of the active profile; saves to NVS
+
+#### `pad_config_version`
+
+```c
+uint32_t pad_config_version(void);
+```
+
+(The comment of the declarations above applies.)
+
++1 for each change
+
+#### `pad_cal_take`
+
+```c
+bool pad_cal_take(void);
+```
+
+The requests of the console for GAMEPAD: "padcal" (start a calibration: true one time for each request) and "padlog N" (the live values in the log until this time, ms of esp_timer; 0 = none).
+
+#### `pad_log_until`
+
+```c
+int64_t pad_log_until(void);
+```
+
+(The comment of the declarations above applies.)
+
 ## Network and radio
 
 ### `wifi.h`
@@ -2899,124 +3117,6 @@ int clock_source(void);
 ```
 
 0 none, 1 the clock chip, 2 the network
-
-## Other: bt_pad.h
-
-### `bt_pad.h`
-
-#### `bt_pad_start`
-
-```c
-bool bt_pad_start(void);
-```
-
-Start the stack and advertise (from the app task). Returns false on an error. The open app holds the stack.
-
-#### `bt_pad_state`
-
-```c
-pad_state_t bt_pad_state(void);
-```
-
-(The comment of the declarations above applies.)
-
-#### `bt_pad_name`
-
-```c
-const char *bt_pad_name(void);
-```
-
-(The comment of the declarations above applies.)
-
-the name the computer shows
-
-#### `bt_pad_set_name`
-
-```c
-void bt_pad_set_name(const char *name);
-```
-
-Change the name (1..29 characters). Before the start, or at any time: then the board advertises with the new name. A computer that has the old name can keep it until it pairs again.
-
-#### `bt_pad_sent`
-
-```c
-uint32_t bt_pad_sent(void);
-```
-
-Reports sent since the start (for the screen).
-
-#### `bt_pad_forget`
-
-```c
-void bt_pad_forget(void);
-```
-
-Forget all paired computers (a new pairing is necessary).
-
-#### `bt_kbd_report`
-
-```c
-void bt_kbd_report(uint8_t mods, const uint8_t keys[6]);
-```
-
-the state of the keyboard: the modifiers and up to 6 keys (HID usage IDs: a = 0x04 .. z = 0x1D, 1 = 0x1E .. 0 = 0x27, ENTER 0x28, ESC 0x29, BACKSPACE 0x2A, TAB 0x2B, SPACE 0x2C, F1 = 0x3A .. F12 = 0x45, RIGHT 0x4F, LEFT 0x50, DOWN 0x51, UP 0x52, DELETE 0x4C, HOME 0x4A, END 0x4D, PAGE UP 0x4B, PAGE DOWN 0x4E). keys NULL = no key.
-
-#### `bt_kbd_tap`
-
-```c
-void bt_kbd_tap(uint8_t mods, uint8_t key);
-```
-
-a press and a release of one key (with the modifiers)
-
-#### `bt_kbd_type`
-
-```c
-int bt_kbd_type(const char *text);
-```
-
-type ASCII text with the keys of the US layout (the computer uses its own layout); returns the characters queued
-
-#### `bt_kbd_leds`
-
-```c
-uint8_t bt_kbd_leds(void);
-```
-
-the LEDs that the computer sets: NUM LOCK 1, CAPS LOCK 2, SCROLL LOCK 4
-
-#### `bt_media_tap`
-
-```c
-void bt_media_tap(uint16_t usage);
-```
-
-a press and a release of a media key (consumer usage: PLAY/PAUSE 0xCD, NEXT 0xB5, PREVIOUS 0xB6, MUTE 0xE2, VOLUME UP 0xE9, VOLUME DOWN 0xEA)
-
-#### `bt_mouse_move`
-
-```c
-void bt_mouse_move(int dx, int dy, int wheel);
-```
-
-the mouse: relative motion (it adds up and goes out each 8 ms), the buttons (bit 0 left, 1 right, 2 middle)
-
-#### `bt_mouse_buttons`
-
-```c
-void bt_mouse_buttons(uint8_t buttons);
-```
-
-(The comment of the declarations above applies.)
-
-#### `bt_pad_boot`
-
-```c
-bool bt_pad_boot(void);
-```
-
-true: the computer uses the boot protocol (a BIOS): only the keyboard and the mouse work then
 
 ## Other: companion.h
 
@@ -6115,3 +6215,11 @@ static inline bool orient_is_landscape(orient_t o);
 ```
 
 True for ORIENT_LAND_A and ORIENT_LAND_B.
+
+### `uikit.h`
+
+```c
+static inline bool ui_hit(int x, int y, int rx, int ry, int rw, int rh, int m);
+```
+
+true when (x, y) is in the box rx, ry, rw x rh, or less than m px out of it (a margin for a thumb)

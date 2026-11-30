@@ -6,12 +6,6 @@
 #include <stdint.h>
 #include "kfont.h"
 
-// true when (x, y) is in the box rx, ry, rw x rh, or less than m px out of it (a margin for a thumb)
-static inline bool ui_hit(int x, int y, int rx, int ry, int rw, int rh, int m)
-{
-    return x >= rx - m && x < rx + rw + m && y >= ry - m && y < ry + rh + m;
-}
-
 // one pixel at alpha a (0..255)
 void ui_px(int x, int y, uint16_t c, int a);
 // the same at alpha a (0..255): a soft shape over the frame (the grip of the settings panel)

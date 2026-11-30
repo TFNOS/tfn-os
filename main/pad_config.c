@@ -335,6 +335,28 @@ void pad_config_load(void)
 
 // ---------------------------------------------------------------- for the app
 
+// the requests of the console for GAMEPAD (the console task writes, the app task reads)
+static volatile bool s_cal_req;
+static volatile int64_t s_log_until;
+void pad_cal_ask(void)
+{
+    s_cal_req = true;
+}
+bool pad_cal_take(void)
+{
+    bool r = s_cal_req;
+    s_cal_req = false;
+    return r;
+}
+void pad_log_set(int64_t until_ms)
+{
+    s_log_until = until_ms;
+}
+int64_t pad_log_until(void)
+{
+    return s_log_until;
+}
+
 const pad_profile_t *pad_profile(int i)
 {
     return &s_prof[(i < 0 || i >= PAD_PROFILES) ? 0 : i];

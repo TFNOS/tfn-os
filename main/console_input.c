@@ -1,5 +1,6 @@
 // The console commands of the input: the touch, the keys and the keyboard, the motion sensor, the gamepad (the table: console.c).
 #include "console_priv.h"
+#include "pad_config.h"
 
 static const char *TAG = "console";
 
@@ -46,9 +47,8 @@ void con_padtest(char *cmd)
 // "padcal"
 void con_padcal(char *cmd)
 {
-    // GAMEPAD: start the calibration (the app must be open)
-    extern volatile int g_pad_cal_req;
-    g_pad_cal_req = 1;
+    // GAMEPAD: start the calibration (the app must be open; it takes the request: tfn/pad_config.h)
+    pad_cal_ask();
     ESP_LOGI(TAG, "padcal: asked");
 }
 
@@ -56,10 +56,9 @@ void con_padcal(char *cmd)
 void con_padlog(char *cmd)
 {
     // GAMEPAD: the live tilt, speed and direction, 10 lines a second, for N s
-    extern volatile int64_t g_pad_log_until;
     char *a = strtok(NULL, " \t\r\n");
     int secs = a ? atoi(a) : 10;
-    g_pad_log_until = esp_timer_get_time() / 1000 + (int64_t)secs * 1000;
+    pad_log_set(esp_timer_get_time() / 1000 + (int64_t)secs * 1000);
     ESP_LOGI(TAG, "padlog %d s", secs);
 }
 

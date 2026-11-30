@@ -72,7 +72,7 @@ The core has these groups of files:
 | The console | `main/console.c` (the command table) and `main/console_*.c` (the commands) |
 | The update | `main/ota.c` |
 | The runtime of the app packages | `main/tfn_app.c`, `main/tfn_load.c`, `main/tfn_install.c`, `main/tfn_scan.c`, `main/tfn_icons.c`, `main/tfn_watch.c`, `main/tfn_store.c`, `main/tfn_web.c` |
-| The system apps | `main/app_menu.c` (with `main/menu_*.c`), `main/app_settings.c` (SETUP), `main/app_files.c` (FILES), `main/app_store.c` (STORE), `main/app_gamepad.c` |
+| The system apps | `main/app_menu.c` (with `main/menu_*.c`), `main/app_settings.c` (SETUP), `main/app_files.c` (FILES), `main/app_store.c` (STORE) |
 
 `main/apps.json` is the one list of the apps and of the core files. `main/apps_gen.py` reads it at each CMake
 configure and writes the lists of the build into the build folder. Do not edit the made lists by hand.

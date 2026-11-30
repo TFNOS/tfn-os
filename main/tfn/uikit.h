@@ -7,6 +7,12 @@
 #include <stdint.h>
 #include "kfont.h"
 
+// true when (x, y) is in the box rx, ry, rw x rh, or less than m px out of it (a margin for a thumb)
+static inline bool ui_hit(int x, int y, int rx, int ry, int rw, int rh, int m)
+{
+    return x >= rx - m && x < rx + rw + m && y >= ry - m && y < ry + rh + m;
+}
+
 // a mix of two gfx colours (rgb()): t = 0 gives a, t = 255 gives b
 uint16_t ui_mix(uint16_t a, uint16_t b, int t);
 // a filled box with round corners of radius r (soft edges)
