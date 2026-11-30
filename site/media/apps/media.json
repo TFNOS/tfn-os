@@ -551,5 +551,76 @@
   "secs": 5.0,
   "v": "13f946db",
   "extra": []
+ },
+ "cruise": {
+  "anim": "cruise.mp4",
+  "poster": "cruise.jpg",
+  "w": 640,
+  "h": 172,
+  "fps": 16,
+  "secs": 5.0,
+  "v": "b28f5370",
+  "extra": []
+ },
+ "sunset": {
+  "anim": "sunset.mp4",
+  "poster": "sunset.jpg",
+  "w": 640,
+  "h": 172,
+  "fps": 16,
+  "secs": 5.0,
+  "v": "28cd4e4f",
+  "extra": []
+ },
+ "keeper": {
+  "anim": "keeper.mp4",
+  "poster": "keeper.jpg",
+  "w": 640,
+  "h": 172,
+  "fps": 16,
+  "secs": 5.0,
+  "v": "160b02b6",
+  "extra": []
+ },
+ "ah3d": {
+  "anim": "ah3d.mp4",
+  "poster": "ah3d.jpg",
+  "w": 640,
+  "h": 172,
+  "fps": 16,
+  "secs": 5.0,
+  "v": "ab8b7bd6",
+  "extra": []
+ },
+ "rimrun": {
+  "anim": "rimrun.mp4",
+  "poster": "rimrun.jpg",
+  "w": 640,
+  "h": 172,
+  "fps": 16,
+  "secs": 5.0,
+  "v": "eb6b2913",
+  "extra": []
+ },
+ "recipes": {
+  "anim": "recipes.mp4",
+  "poster": "recipes.jpg",
+  "w": 640,
+  "h": 172,
+  "fps": 16,
+  "secs": 5.0,
+  "v": "f4e91c60",
+  "extra": []
+ },
+ "wine": {
+  "anim": "wine.mp4",
+  "poster": "wine.jpg",
+  "w": 640,
+  "h": 172,
+  "fps": 16,
+  "secs": 5.0,
+  "v": "73d013ef",
+  "rot": 90,
+  "extra": []
  }
 }
