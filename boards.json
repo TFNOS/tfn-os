@@ -12,6 +12,7 @@
     "last 33 bytes (the checksum and the SHA-256) set to 0 (Boot-Hash of the flash tool). An empty list = no known value.",
     "flash: the write plan of tfn flash (the addresses in the flash of the board).",
     "release: true = a kind of the public release (.github/workflows/release.yml KINDS, site/js/boards.js \"web: true\").",
+    "app_kind: the kind of the app files of the store that this board takes (its firmware is its own kind; the store has no packages of this kind).",
     "manager_release: true = a kind that only the release of the manager builds (not a kind of the public release); the release build tool ORDER = the release kinds and these kinds.",
     "release_cfg: the values of a public release build after force_cfg (sdk/tools/release_cfg.py force).",
     "A null value = not found in the files of the repo; its note tells why."
@@ -194,6 +195,30 @@
       "flash": {"bootloader": "0x0", "table": "0x8000", "app": "0x10000", "otadata": "0x910000", "first_time": true,
                 "baud": 921600, "after": "hard_reset"},
       "notes": ["800 x 480 16-bit RGB565 panel; 360 x 640 (640 x 360 landscape) tablet app frame scaled 1.25x (800 x 450) with 15 px black bars at top and bottom"]
+    },
+    "stopwatch": {
+      "name": "M5Stack StopWatch",
+      "chip": "esp32s3",
+      "release": true,
+      "kconfig_target": "CONFIG_TFN_TARGET_STOPWATCH",
+      "sdkconfig_defaults": ["sdkconfig.defaults", "sdkconfig.defaults.stopwatch"],
+      "dev_sdkconfig": "sdkconfig.stopwatch",
+      "partition_table": "partitions_wide.csv",
+      "flash_size": "16MB",
+      "flash_chip_mb": 16,
+      "console_usb": ["303a:1001"],
+      "console": "usb_serial_jtag",
+      "frame": {"w": 240, "h": 320, "native_w": 412, "native_h": 412, "round_hi": 466},
+      "app_kind": "am175",
+      "boot_md5": [],
+      "boot_source": null,
+      "table_md5": "d0111583e707c2bab7e6dbcf8491ecc1",
+      "flash": {"bootloader": "0x0", "table": "0x8000", "app": "0x10000", "otadata": "0x910000", "first_time": true,
+                "baud": 921600, "after": "watchdog_reset"},
+      "notes": ["the apps are the apps of the am175 (app_kind): the same 466 x 466 round panel and the same frames; the firmware is its own kind",
+                "after: a reset with the RTS pin starts the ROM download mode on this board; a watchdog reset starts the firmware",
+                "the wide table of the CoreS3 (4.5 MB app slots): the firmware with the apps of the am175 and the StopWatch parts does not fit a 3.5 MB slot",
+                "boot_md5: no known value yet (no release build of this kind)"]
     }
   }
 }

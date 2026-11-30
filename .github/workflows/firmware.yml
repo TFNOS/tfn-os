@@ -10,7 +10,7 @@ on:
     inputs:
       kinds:
         description: 'The kinds (JSON list)'
-        default: '["lcd349", "cores3", "am18", "am175", "watcher", "tab5"]'
+        default: '["lcd349", "cores3", "am18", "am175", "watcher", "tab5", "stopwatch"]'
         required: true
 permissions:
   contents: read
@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: ${{ fromJSON(inputs.kinds || '["lcd349", "cores3", "am18", "am175", "watcher", "tab5"]') }}
+        kind: ${{ fromJSON(inputs.kinds || '["lcd349", "cores3", "am18", "am175", "watcher", "tab5", "stopwatch"]') }}
     env:
       IDF_CCACHE_ENABLE: 1
       CCACHE_DIR: ${{ github.workspace }}/.ccache
