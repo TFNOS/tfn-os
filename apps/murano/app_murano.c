@@ -29,6 +29,7 @@
 #include "esp_timer.h"
 #include "tfn/app.h"
 #include "tfn/audio.h"
+#include "tfn/haptic.h"
 #include "jingle/jingle.h"
 // MURANO: a new order (in place of the start tune of the system): a short baroque cadence in D minor, a harpsichord
 static const tune_note_t MU_GO[] = {
@@ -78,8 +79,13 @@ enum {
     FX_N
 };
 static const char *const FXN[FX_N] = {"tink", "burst", "drop", "crack", "jacks", "whoosh", "coins"};
+// The vibration of each effect: -1 = none.
+static const int8_t FX_HAP[FX_N] = {HAPTIC_TAP, HAPTIC_BOOM, HAPTIC_HIT, HAPTIC_HIT, -1, -1, HAPTIC_SUCCESS};
 static void fx(int id, int vol)
 {
+    if (id >= 0 && id < FX_N && FX_HAP[id] >= 0) {
+        haptic_play((haptic_t)FX_HAP[id]);
+    }
     tfsfx_play_var(id, vol, 0.06f);
 }
 

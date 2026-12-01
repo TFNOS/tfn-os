@@ -10,6 +10,7 @@
 #include <string.h>
 #include "tfn/app.h"
 #include "tfn/audio.h"
+#include "tfn/haptic.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_timer.h"
@@ -147,6 +148,10 @@ static const char *const SF_NAME[SF_N] = {"crack", "shatter", "burst", "tinkle",
                                           "snap",  "metal",   "clang", "thud",   "splash", "pour",     "cut",
                                           "creak", "chain",   "winch", "click",  "select", "star"};
 static float s_snd_t[SF_N];  // the last start of each effect (s): no flood of one effect
+// The vibration of each effect: -1 = none (the small knocks of the objects are too frequent).
+static const int8_t SF_HAP[SF_N] = {
+        HAPTIC_HIT,  HAPTIC_HIT, HAPTIC_BOOM, -1,         -1, HAPTIC_HIT, -1, -1,          -1,          HAPTIC_BUMP,
+        HAPTIC_BUMP, -1,         -1,          HAPTIC_TAP, -1, -1,         -1, HAPTIC_TICK, HAPTIC_TICK, HAPTIC_SUCCESS};
 static void snd(int id, int vol, float var)
 {
     if (!s_sound || id < 0 || id >= SF_N) {
@@ -156,6 +161,9 @@ static void snd(int id, int vol, float var)
         return;
     }
     s_snd_t[id] = s_clock;
+    if (SF_HAP[id] >= 0) {
+        haptic_play((haptic_t)SF_HAP[id]);
+    }
     tfsfx_play_var(id, clampi(vol, 1, 100), var);
 }
 static bool s_mus_on;  // the player of the music is started (midi_bg_start once, again after a stop)

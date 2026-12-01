@@ -50,8 +50,14 @@ static int64_t s_lost_t;     // the link to the other board ended at this time (
 static int s_time_mul = 10;  // the panel TIME: 10 = normal, 16 = long (tenths)
 static bool s_sound = true;
 
+// The vibration of each effect: -1 = none (the timer tick and the whoosh are too frequent or too weak).
+static const int8_t FX_HAP[FX_N] = {HAPTIC_TICK, HAPTIC_SUCCESS, HAPTIC_FAIL, -1, -1,
+                                    -1,          HAPTIC_SUCCESS, HAPTIC_FAIL, -1};
 static void sfx(int id, int vol)
 {
+    if (id >= 0 && id < FX_N && FX_HAP[id] >= 0) {
+        haptic_play((haptic_t)FX_HAP[id]);
+    }
     if (s_sound) {
         tfsfx_play(id, vol, 1.0f);
     }

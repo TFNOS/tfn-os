@@ -1,0 +1,21 @@
+{
+ "tfn_app": 1,
+ "name": "SUNSET VIEW",
+ "sym": "app_sunview",
+ "group": "GAMES",
+ "emoji": "🌇",
+ "icon": "icon.png",
+ "new": true,
+ "srcs": [
+  "../cruise/app_cruise.c",
+  "../cruise/cruise_tlv.c",
+  "../cruise/cruise_music.c",
+  "../cruise/sunset_music.c",
+  "../cruise/sv_music.c"
+ ],
+ "idf": "all",
+ "store": {
+  "en": "The sunset of the Tel Aviv promenade, as a picture to look at. The sun goes down slowly into the sea, the night comes, and then it starts again. The music of SUNSET plays all the time. Tilt a little to look left or right, slide to move along the promenade, and tap two times to start again.",
+  "he": "השקיעה של הטיילת בתל אביב, כתמונה להסתכל עליה. השמש שוקעת לאט בים, הלילה מגיע, ואז הכול מתחיל מחדש. המוזיקה של SUNSET מתנגנת כל הזמן. הטו מעט כדי להסתכל שמאלה או ימינה, החליקו כדי לנוע לאורך הטיילת, וגעו פעמיים כדי להתחיל מחדש."
+ }
+}

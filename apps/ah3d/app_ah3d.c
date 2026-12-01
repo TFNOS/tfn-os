@@ -5,7 +5,7 @@
 // from the depth of the picture. The play is AFTER HOURS: a tap on a place or a thing, the hero walks there with no
 // help and acts; the rules, the bag, the documents, the journal, the map and the hint are those of AFTER HOURS.
 // - The data pack: /sdcard/ah3d/ (the shots of the places, the save file, and the documents and the icons of AFTER
-//   HOURS; the music files m_*.mp3 are optional).
+//   HOURS, the music files m_*.mp3).
 #include <math.h>
 #include <stdbool.h>
 #include <stdint.h>

@@ -452,7 +452,7 @@ static float s_next_biker;        // the next cyclist of the promenade (not on t
 // the dog when it runs free (world x, the feet row, its facing)
 static bool s_quest;
 static bool s_side_only;  // ONE MORE SUNSET: the side view only (no 3D copies, no dissolve picture)
-static bool s_noplayer;   // a view with no rider and no walker (not used by CRUISE and SUNSET)
+static bool s_noplayer;   // SUNSET VIEW: no rider and no walker
 static float s_quest_px;  // the quest: the world x of the player (the camera is free)
 static int s_face = 1, s_dogface = 1;
 static bool s_dogfree;
@@ -2520,7 +2520,7 @@ static void collect_draws(void)
             }
         }
     }
-    // the rider
+    // the rider (SUNSET VIEW: none)
     if (s_noplayer) {
         qsort(s_draw, (size_t)s_ndraw, sizeof(draw_t), cmp_draw);
         return;
@@ -9686,6 +9686,7 @@ static void cruise_app_render(int64_t now)
 
 // ---------------------------------------------------------------- ONE MORE SUNSET (the quest)
 #include "sunset_quest.inc"
+#include "sunset_view.inc"  // SUNSET VIEW: the promenade of SUNSET as a view, no story
 
 const app_t app_cruise = {
         .name = "CRUISE",

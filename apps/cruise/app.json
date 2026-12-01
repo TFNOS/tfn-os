@@ -9,7 +9,8 @@
   "app_cruise.c",
   "cruise_tlv.c",
   "cruise_music.c",
-  "sunset_music.c"
+  "sunset_music.c",
+  "sv_music.c"
  ],
  "idf": "all",
  "store": {

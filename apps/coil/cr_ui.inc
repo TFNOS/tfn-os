@@ -95,15 +95,24 @@ static void engine_sound(bool on)
 }
 static void snd_pick(int n)
 {
+    if (!s_demo) {
+        haptic_play(HAPTIC_TICK);
+    }
     fx(1320, 1980, 90, W_SINE, 40);
     fx(1980, 2640, 120, W_TRI, 26 + n * 2);
 }
 static void snd_thud(float v)
 {
+    if (!s_demo) {
+        haptic_play(HAPTIC_BUMP);
+    }
     fx(140, 46, 110, W_SINE, (int)clampf(v * 7, 10, 60));
 }
 static void snd_crash(void)
 {
+    if (!s_demo) {
+        haptic_play(HAPTIC_BOOM);
+    }
     fx(520, 60, 420, W_NOISE, 50);
     fx(240, 60, 300, W_TRI, 40);
 }
@@ -117,6 +126,9 @@ static void snd_turn(void)
 }
 static void snd_gate(void)
 {
+    if (!s_demo) {
+        haptic_play(HAPTIC_TAP);
+    }
     fx(523, 1046, 300, W_TRI, 34);
 }
 // The short tunes. They are static: the audio task reads the notes while the tune plays, after the call is complete
@@ -502,6 +514,9 @@ static void result_go(void)
     }
     slowmo(0.5f, 0.6f);
     JPLAY(CR_T_WIN);
+    if (!s_demo) {
+        haptic_play(HAPTIC_SUCCESS);
+    }
 }
 static int next_level(void)
 {

@@ -8,6 +8,7 @@
 #include <string.h>
 #include "tfn/app.h"
 #include "tfn/audio.h"
+#include "tfn/haptic.h"
 #include "tfn/board.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
@@ -72,6 +73,7 @@ static void sfx_aim(void)
 }
 static void sfx_dig(void)
 {
+    haptic_play(HAPTIC_TAP);
     voice(0, 70, 160, 70, W_NOISE, 30);
     voice(0, 90, 220, 110, W_SINE, 34);
 }
@@ -120,6 +122,7 @@ static void sfx_fuse(void)
 }
 static void sfx_boom(void)
 {
+    haptic_play(HAPTIC_BOOM);
     voice(0, 900, 700, 40, W_NOISE, 85);
     voice(0, 700, 110, 30, W_SINE, 80);
 }
@@ -745,6 +748,7 @@ static void win(void)
     s_total_coins += s_coins;
     store_set("ms_coins", (uint32_t)s_total_coins);
     mood(MOOD_CHEER, 99);
+    haptic_play(HAPTIC_SUCCESS);
     if (s_g == NGARD - 1) {
         jingle(MSM_J_ALL, MS_J_ALL_MS);
     } else {

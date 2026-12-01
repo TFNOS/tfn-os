@@ -27,6 +27,7 @@
 #include "esp_timer.h"
 #include "tfn/app.h"
 #include "tfn/audio.h"
+#include "tfn/haptic.h"
 #include "jingle/jingle.h"
 #include "tfn/board.h"
 #include "tfn/gfx.h"

@@ -853,7 +853,7 @@ static void q_loop_start(void)
     q_goal_l = -1;
     q_goal_t = 0;
     music_reset();
-    if (!s_noplayer) {
+    if (!s_noplayer) {  // (SUNSET VIEW: no opening chord)
         JPLAY(SUNSET_OPEN);
         s_mus_wait = 2.0f;
     }

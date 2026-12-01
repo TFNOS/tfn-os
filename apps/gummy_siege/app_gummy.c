@@ -10,6 +10,7 @@
 #include <string.h>
 #include "tfn/app.h"
 #include "tfn/audio.h"
+#include "tfn/haptic.h"
 #include "tfn/board.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"

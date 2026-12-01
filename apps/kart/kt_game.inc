@@ -86,10 +86,16 @@ enum {
 };
 static const char *const FX_NAMES[FX_N] = {"blot", "bump", "wall", "boost", "slick", "lap",
                                            "beep", "go",   "pick", "win",   "lose"};
+// The vibration of each effect: -1 = none. The blot of a far kart (a low volume) does not vibrate.
+static const int8_t FX_HAP[FX_N] = {HAPTIC_HIT, HAPTIC_BUMP, HAPTIC_BUMP, HAPTIC_TAP,     HAPTIC_TICK, HAPTIC_TICK,
+                                    -1,         HAPTIC_TAP,  HAPTIC_TICK, HAPTIC_SUCCESS, HAPTIC_FAIL};
 static void fx(int id, int vol, float rate)
 {
     if (!s_sound) {
         return;
+    }
+    if (id >= 0 && id < FX_N && FX_HAP[id] >= 0 && (id != FX_BLOT || vol >= 90)) {
+        haptic_play((haptic_t)FX_HAP[id]);
     }
     tfsfx_play(id, vol, rate);
 }

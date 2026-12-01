@@ -177,10 +177,17 @@ enum {
 static const char *const FX_NAMES[FX_N] = {"hop",   "big",    "land", "crunch", "clunk", "pick", "spring", "sundrop",
                                            "spark", "splash", "beep", "no",     "slow",  "pop",  "steam"};
 static bool s_sound = true;
+// The vibration of each effect: -1 = none (the engine, the steam and the beeps are too frequent or too weak).
+static const int8_t FX_HAP[FX_N] = {HAPTIC_TICK, HAPTIC_TICK, HAPTIC_BUMP, HAPTIC_HIT,  HAPTIC_TAP,
+                                    HAPTIC_TICK, HAPTIC_BUMP, HAPTIC_TAP,  HAPTIC_TICK, HAPTIC_BUMP,
+                                    -1,          -1,          -1,          HAPTIC_TICK, -1};
 static void fx(int id, int vol, float rate)
 {
     if (!s_sound) {
         return;
+    }
+    if (id >= 0 && id < FX_N && FX_HAP[id] >= 0) {
+        haptic_play((haptic_t)FX_HAP[id]);
     }
     float r = rate * (1 - 0.35f * s_slow);
     tfsfx_play(id, vol, r < 0.25f ? 0.25f : r);
