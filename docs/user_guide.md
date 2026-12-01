@@ -96,7 +96,12 @@ A notice comes from the system (for example a new firmware or an update of an ap
   of a row to the side removes it. CLEAR ALL removes all of them (tap again to agree).
 - **The badge:** the icon of an app in the menu shows the count of its unread notices.
 - **SETUP > NOTIFICATIONS:** ALL ON or OFF, DO NOT DISTURB, IN GAMES, the background checks of the apps (every 5, 10,
-  15 or 30 minutes, or OFF), and for each app: ON, LIST ONLY or OFF, WAKE (light the screen) and SOUND.
+  15 or 30 minutes, or OFF), the background services of the apps (a row "<APP> SERVICE" for each one: RUNS or
+  STOPPED), and for each app: ON, LIST ONLY or OFF, WAKE (light the screen) and SOUND.
+- **A background service:** an app with the permission "service" (for example HOME FRONT) watches for an event also
+  while another app is open and with the screen off. At an event it lights the screen, plays the alert sound and opens
+  its app. A running service keeps the WiFi on, so the battery lasts a shorter time. Tap its row in SETUP >
+  NOTIFICATIONS to stop it.
 
 There is no banner in DO NOT DISTURB, in a game (unless IN GAMES is on), or when the app of the notice is open. With the
 screen off, the notice waits.

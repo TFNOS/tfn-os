@@ -37,6 +37,10 @@ enum {
     RW_APP
 };
 static char s_apps[NAPPS][NT_NAME];
+// the rows of the background services (watch.h): after the rows of the board, before the apps
+static int s_svc[WATCH_SVC_MAX], s_nsvc;
+static char s_svcn[WATCH_SVC_MAX][NT_NAME + 12];
+#define APP0 (RW_APP + s_nsvc)
 static int s_napps, s_y0, s_x0, s_press = -1;
 static bool s_drag, s_back;
 static kscroll_t s_ks;
@@ -75,7 +79,7 @@ static int list_h(void)
 }
 static int nrows(void)
 {
-    return RW_APP + s_napps;
+    return APP0 + s_napps;
 }
 
 void notify_page_open(void)
@@ -88,6 +92,13 @@ void notify_page_open(void)
     if (!sys && s_napps < NAPPS) {
         snprintf(s_apps[s_napps++], NT_NAME, "%s", NT_SYSTEM);  // (the firmware updates)
     }
+    s_nsvc = 0;
+    for (int i = 0; i < WATCH_SVC_MAX; i++) {
+        if (watch_svc_tab[i].on) {
+            snprintf(s_svcn[s_nsvc], sizeof s_svcn[0], "%.20s SERVICE", watch_svc_tab[i].name);
+            s_svc[s_nsvc++] = i;
+        }
+    }
     ks_init(&s_ks, (float)list_h(), 0);
     s_press = -1;
     s_drag = s_back = false;
@@ -99,7 +110,7 @@ static int pills(int r, int k, int *x, int *w)
 #if BOARD_ROUND
     if (NP_RND) {
         // (the round frame: one pill at the right, or three across the middle box)
-        if (r < RW_APP) {
+        if (r < APP0) {
             *w = k ? 0 : RS(180);
             *x = RB_X + RB_W - RS(180);
             return 1;
@@ -115,7 +126,7 @@ static int pills(int r, int k, int *x, int *w)
     }
 #endif
     const int x0 = BACK_W + 8, x1 = gfx_w - 8;
-    if (r < RW_APP) {
+    if (r < APP0) {
         if (k) {
             return 0;
         }
@@ -192,7 +203,13 @@ static void value(int r, int k, char *b, int n, bool *on)
         }
         return;
     }
-    const char *a = s_apps[r - RW_APP];
+    if (r < APP0) {  // (a background service: RUNS / STOPPED / OFF after a fault)
+        const watch_svc_t *S = &watch_svc_tab[s_svc[r - RW_APP]];
+        *on = S->on && !S->user_off && S->tick;
+        snprintf(b, n, "%s", S->user_off ? "STOPPED" : S->tick ? "RUNS" : "OFF: A FAULT");
+        return;
+    }
+    const char *a = s_apps[r - APP0];
     if (k == 0) {
         static const char *const M[3] = {"ON", "LIST ONLY", "OFF"};
         int m = notify_mode(a);
@@ -224,8 +241,11 @@ static void toggle(int r, int k)
     } else if (r == RW_BG) {
         int e = watch_every();
         watch_set_every(e == 5 ? 10 : e == 10 ? 15 : e == 15 ? 30 : e == 30 ? 0 : 5);
+    } else if (r < APP0) {
+        const watch_svc_t *S = &watch_svc_tab[s_svc[r - RW_APP]];
+        watch_svc_user_set(s_svc[r - RW_APP], S->user_off);
     } else {
-        const char *a = s_apps[r - RW_APP];
+        const char *a = s_apps[r - APP0];
         if (k == 0) {
             notify_set_mode(a, (notify_mode(a) + 1) % 3);
         } else if (k == 1) {
@@ -338,8 +358,9 @@ static void render_round(void)
                            : r == RW_READ  ? "READ NOTICES ALOUD"
                            : r == RW_ALARM ? "SPEAK AT AN ALARM"
 #endif
-                           : !strcmp(s_apps[r - RW_APP], NT_SYSTEM) ? "SYSTEM (UPDATES)"
-                                                                    : s_apps[r - RW_APP];
+                           : r < APP0                             ? s_svcn[r - RW_APP]
+                           : !strcmp(s_apps[r - APP0], NT_SYSTEM) ? "SYSTEM (UPDATES)"
+                                                                  : s_apps[r - APP0];
         ui_rrect(RB_X - RS(6), top + 2, RB_W + RS(12), rh - 6, RS(12), THEME_NOTE_PAGE_LINE);
         ui_text(rr_fit(&KF_TEXT, name, RB_W - RS(10)), RB_X + RS(4), top + RS(28), name, THEME_NOTE_PAGE_TEXT);
         for (int k = 0; k < 3; k++) {
@@ -386,7 +407,7 @@ void notify_page_render(int64_t now)
         if (top + rh < head_h() || top > gfx_h) {
             continue;
         }
-        if (r == RW_APP) {
+        if (r == APP0) {
             gfx_fill_rect(BACK_W + 8, top - 1, gfx_w - BACK_W - 16, 1, THEME_NOTE_PAGE_LINE);
         }
         const char *name = r == RW_ALL    ? "ALL NOTIFICATIONS"
@@ -397,11 +418,12 @@ void notify_page_render(int64_t now)
                            : r == RW_READ  ? "READ NOTICES ALOUD"
                            : r == RW_ALARM ? "SPEAK AT AN ALARM"
 #endif
-                           : !strcmp(s_apps[r - RW_APP], NT_SYSTEM) ? "SYSTEM (UPDATES)"
-                                                                    : s_apps[r - RW_APP];
-        const int ty = wide() || r < RW_APP ? top + (rh - 14) / 2 : top + 8;
+                           : r < APP0                             ? s_svcn[r - RW_APP]
+                           : !strcmp(s_apps[r - APP0], NT_SYSTEM) ? "SYSTEM (UPDATES)"
+                                                                  : s_apps[r - APP0];
+        const int ty = wide() || r < APP0 ? top + (rh - 14) / 2 : top + 8;
         int nx, nw;
-        if (r < RW_APP && pills(r, 0, &nx, &nw) > 0) {
+        if (r < APP0 && pills(r, 0, &nx, &nw) > 0) {
             // (the name and the pill on one line: the name in the room at the left of the pill)
             set_name_fit(BACK_W + 10, ty, nx - 8 - (BACK_W + 10), name, THEME_NOTE_PAGE_TEXT);
         } else {

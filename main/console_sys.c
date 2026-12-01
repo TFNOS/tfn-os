@@ -544,14 +544,6 @@ void con_standby(char *cmd)
     standby_console(NULL);  // (the arguments: the rest of the line, strtok)
 }
 
-#if CONFIG_TFN_EXTRA_OREF
-// "oref"
-void con_oref(char *cmd)
-{
-    oref_log();  // HOME FRONT ALERTS: the watch (oref.c)
-}
-#endif
-
 // "pw"
 void con_pw(char *cmd)
 {

@@ -116,11 +116,7 @@ static void hit_do(int i)
         s_scroll = 0;
         break;
     case H_TEST:
-        if (s_fw == 2) {
-            hf_watch_test();  // (no service: this app does the TEST)
-        } else {
-            store_set("oref_test", store_get("oref_test", 0) + 1);
-        }
+        hf_watch_test();  // (this app: the ALERT screen and the siren, with no network)
         s_test_at = s_now;
         toast(TX(T_TEST_SENT));
         break;

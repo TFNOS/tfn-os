@@ -32,7 +32,6 @@ bool power_tick(int64_t now_ms);
 void power_hold(bool on);
 // the same for an armed alarm in the next 24 hours (alarm.c): the board must be on to ring
 void power_alarm_hold(bool on);
-void power_oref_hold(bool on);  // oref.c: HOME FRONT ALERTS watch (no automatic POWER OFF)
 // true = a known heavy work runs on core 1 now (the TLS of the STANDBY weather, the ears and the brains of TALK): the
 // task watchdog does not watch the idle task of core 1 (else it prints a warning after 5 s; it only prints). A count:
 // each true needs its false. Call it from a task, not from an interrupt.

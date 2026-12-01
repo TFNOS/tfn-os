@@ -7,6 +7,7 @@
 "secret": {"bit": 14, "text": "KEEPS A SECRET KEY ON THE BOARD"},
 "hid": {"bit": 15, "text": "BE A BLUETOOTH KEYBOARD AND MOUSE FOR A COMPUTER"},
 "sound.alert": {"bit": 16, "text": "PLAYS AN ALARM ALSO WHEN THE SOUND IS OFF"},
+"service": {"bit": 18, "text": "RUNS A SERVICE IN THE BACKGROUND (ALSO WITH THE SCREEN OFF)"},
 "radio.rx": {"bit": 17, "text": "LISTENS TO THE RADIO (THE BOARD RESTARTS WITH NO WIFI)"}
 },
 "names": [
@@ -336,6 +337,9 @@
 {"name": "haptic_ready", "why": "the vibration (tfn/haptic.h): the board has a motor and the vibration is on", "by": "TFN OS (the M5Stack StopWatch)"},
 {"name": "app_keys_read", "why": "the two keys of an app (tfn/app.h, app_t.key APP_KEY_TWO: the StopWatch KEY A and KEY B)", "by": "TFN OS"},
 {"name": "app_keys_count", "why": "the keys of an app and the fingers of the touch chip (tfn/app.h app_keys_count, tfn/input.h input_touch_max): a game shows the keys and changes the controls on a board with one finger", "by": "TFN OS"},
-{"name": "input_touch_max", "why": "the keys of an app and the fingers of the touch chip (tfn/app.h app_keys_count, tfn/input.h input_touch_max): a game shows the keys and changes the controls on a board with one finger", "by": "TFN OS"}
+{"name": "input_touch_max", "why": "the keys of an app and the fingers of the touch chip (tfn/app.h app_keys_count, tfn/input.h input_touch_max): a game shows the keys and changes the controls on a board with one finger", "by": "TFN OS"},
+{"name": "watch_service", "perm": "service", "why": "the background service of a watcher: a short tick, also in another app and with the screen off (tfn/watch.h)", "by": "TFN OS"},
+{"name": "watch_service_state", "why": "the state of the background service of an app: runs, stopped by the user, off after a fault (tfn/watch.h)", "by": "TFN OS"},
+{"name": "tfn_notify_alert", "perm": "sound.alert", "why": "an alert of an app or its service: the notice, the wake of the screen, the alert sound, the open of the app (tfn/notify.h)", "by": "TFN OS"}
 ]
 }

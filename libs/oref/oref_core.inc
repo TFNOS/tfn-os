@@ -1,4 +1,4 @@
-// HOME FRONT ALERTS: the parts that the service (main/oref.c) and the app HOME FRONT (apps/home_front) share. Plain C
+// HOME FRONT ALERTS: the parts that the background service (apps/home_front/hf_svc.c) and the app HOME FRONT share. Plain C
 // with static functions only (each one includes its own copy; the PC tests too): the settings file, the reader of
 // the answer of Pikud HaOref (alerts.json) and the match with the chosen places.
 //
@@ -8,7 +8,8 @@
 //   sound 1       the siren and the chimes (0: only the screen)
 //   vol 80        the volume of the siren (10 .. 100; also on a muted board)
 //   updates 1     also the updates (the early warning, "the event ended"): an amber or a green screen and a chime
-//   url ...       tests only: another address for the answer (http:// or https://)
+//   url ...       tests only: another address for the answer (http:// or https://), or file:<path> (the service
+//                 reads that file: a fake source)
 //   place <name>  a chosen place, its Hebrew name as Pikud HaOref writes it (OREF_PLACES at most)
 #include <stdbool.h>
 #include <stdint.h>

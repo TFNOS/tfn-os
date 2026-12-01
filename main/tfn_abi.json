@@ -59,6 +59,10 @@
 "bit": 14,
 "text": "KEEPS A SECRET KEY ON THE BOARD"
 },
+"service": {
+"bit": 18,
+"text": "RUNS A SERVICE IN THE BACKGROUND (ALSO WITH THE SCREEN OFF)"
+},
 "sound.alert": {
 "bit": 16,
 "text": "PLAYS AN ALARM ALSO WHEN THE SOUND IS OFF"
@@ -339,6 +343,7 @@
 "spi_device_release_bus": "bus",
 "spi_device_transmit": "bus",
 "tfn_notify": "notify",
+"tfn_notify_alert": "sound.alert",
 "tfn_secret_get": "secret",
 "tfn_secret_set": "secret",
 "tn_close": "net",
@@ -370,6 +375,7 @@
 "uart_set_word_length": "gpio",
 "uart_wait_tx_done": "gpio",
 "uart_write_bytes": "gpio",
+"watch_service": "service",
 "wifi_capture_begin": "wifi.radio",
 "wifi_capture_deauth": "wifi.radio",
 "wifi_capture_end": "wifi.radio"
@@ -1372,6 +1378,7 @@
 "tcm_value": 27,
 "tcm_watch": 26,
 "tfn_notify": 4,
+"tfn_notify_alert": 35,
 "tfn_secret_get": 5,
 "tfn_secret_set": 5,
 "tfsfx_done": 22,
@@ -1462,6 +1469,8 @@
 "walkie_call_take_answer": 35,
 "walkie_state_set": 35,
 "walkie_web_take": 35,
+"watch_service": 35,
+"watch_service_state": 35,
 "web_audio_active": 35,
 "wifi_capture_begin": 3,
 "wifi_capture_deauth": 3,
@@ -13708,6 +13717,15 @@
 "tab5",
 "watcher"
 ],
+"tfn_notify_alert": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
 "tfn_secret_get": [
 "am175",
 "am18",
@@ -14747,6 +14765,24 @@
 "watcher"
 ],
 "walkie_web_take": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"watch_service": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"watch_service_state": [
 "am175",
 "am18",
 "cores3",

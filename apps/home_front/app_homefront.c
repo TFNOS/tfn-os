@@ -6,12 +6,12 @@
 //   NOW      the places with an alert now (all of Israel)
 //   ALERT    the full screen of an alert: red (an alert: the time to the protected space, then the stay), amber (an
 //            update), green (the event ended); STOP THE SIREN
-// THE LAYERS: the watch in the background is the service of the firmware (main/oref.c): it reads the settings file
-// that this app writes (libs/oref/oref_core.inc), and at an alert it wakes the screen, plays the siren and opens this app
-// with the argument "alert" (the alert is in /data/oref_last.txt, its number in the key "oref_seq"). The service is an
-// extra of the firmware (CONFIG_TFN_EXTRA_OREF, off by default). With no service (the key "oref_ping" gets no answer),
-// this app watches itself while it is open (hf_watch.inc: the same match, the ALERT screen and the siren), and HOME
-// says that the alerts come only while the app is open.
+// THE LAYERS: the watch in the background is the background service of this app (hf_svc.c, the watcher of the app
+// file: tfn/watch.h watch_service): it reads the settings file that this app writes (libs/oref/oref_core.inc), and at
+// an alert it writes /data/oref_last.txt and the key "oref_seq", then tfn_notify_alert() wakes the screen, plays the
+// alert sound and opens this app with the argument "alert". This app then shows the ALERT screen and plays the siren.
+// While this app is open, it also watches itself (hf_watch.inc: the same match). When the user stops the service
+// (SETUP > NOTIFICATIONS), HOME says that the alerts come only while the app is open.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -28,6 +28,7 @@
 #include "tfn/tz.h"
 #include "tfn/sysui.h"
 #include "tfn/uikit.h"
+#include "tfn/watch.h"
 #include "tfn/wifi.h"
 #include "tfdraw/tfdraw.h"
 #ifdef ESP_PLATFORM
@@ -331,9 +332,7 @@ static float s_scroll;
 static bool s_down, s_drag;
 static int s_dy0;
 static float s_scroll0;
-static uint32_t s_ping;
-static int64_t s_ping_at;
-static int s_fw;  // the service of the firmware: 0 not known yet, 1 yes, 2 no
+static int s_fw;  // the background service of this app (hf_svc.c): 1 it runs, 2 not (stopped or off)
 static int64_t s_test_at;
 static void open_alert(void)
 {
@@ -468,15 +467,12 @@ static void enter(int64_t now)
     s_live_new = false;
     s_siren_next = 0;
     s_hf_seen[0] = 0;
-    // is the service in this firmware? (it copies the ping into "oref_pong" while this app is open)
-    s_ping = (uint32_t)(esp_timer_get_time() & 0x7FFFFFFF) | 1;
-    store_set("oref_ping", s_ping);
-    s_ping_at = s_now;
-    s_fw = 0;
+    s_fw = watch_service_state() == WATCH_SVC_RUNS ? 1 : 2;
     last_read();
     s_seq_seen = store_get("oref_seq", 0);
     if (!strcmp(app_launch_arg(), "alert")) {
-        open_alert();
+        open_alert();  // (the service opened this app: the siren of the alert)
+        hf_sound(s_last.kind);
     }
     task_start();
     sysui_panel_items(&PANEL);
@@ -496,21 +492,16 @@ static void update(int64_t now)
         hf_watch_check();
     }
     hf_watch_siren();
-    // the answer of the service; a new alert while the app is open
+    // the state of the service; a new alert of the service while the app is open
     static int64_t s_chk;
     if (s_now - s_chk >= 500) {
         s_chk = s_now;
-        if (!s_fw || s_fw == 2) {
-            if (store_get("oref_pong", 0) == s_ping) {
-                s_fw = 1;
-            } else if (s_now - s_ping_at > 3500) {
-                s_fw = 2;
-            }
-        }
+        s_fw = watch_service_state() == WATCH_SVC_RUNS ? 1 : 2;
         const uint32_t sq = store_get("oref_seq", 0);
         if (sq != s_seq_seen) {
             s_seq_seen = sq;
             open_alert();
+            hf_sound(s_last.kind);
         }
     }
 }

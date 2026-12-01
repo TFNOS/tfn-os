@@ -191,8 +191,8 @@ The code of other projects is in `third_party/<name>/`, each folder with its lic
 
 - **Files:** `apps/home_front/hf_places.inc` (the names of the places and the areas, the times to the protected space),
   made by `apps/home_front/tools/mk_places.py` from the public district lists of the Israeli Home Front Command
-  (Pikud HaOref, www.oref.org.il). The app (and the service `main/oref.c`, an extra that is off by default) reads the
-  public alerts of that site.
+  (Pikud HaOref, www.oref.org.il). The app and its background service (`apps/home_front/hf_svc.c`) read the public
+  alerts of that site.
 - **Note:** HOME FRONT is not an official product of the Home Front Command, and it does not take the place of its
   official app and sirens.
 

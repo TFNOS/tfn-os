@@ -147,14 +147,6 @@ menu "TFN OS"
         # The optional features of the core (main/apps.json core.extras). When an extra is off, its files are not
         # in the build, and its hooks in the core are empty.
 
-        config TFN_EXTRA_OREF
-            bool "HOME FRONT ALERTS: the alerts of Pikud HaOref in the background"
-            default n
-            help
-                The service of the app HOME FRONT (main/oref.c): it watches the alerts for the chosen places, also in
-                another app or with the screen off, wakes the screen and plays the siren. The app turns the watch on.
-                When it is off, HOME FRONT shows the live alerts only while it is open.
-
         config TFN_EXTRA_HA
             bool "Home Assistant: the client of the app HOME and its board web page"
             default n

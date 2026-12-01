@@ -105,9 +105,6 @@ static const con_cmd_t CON_CMDS[] = {
         {"lup", con_tap},
         {"clock", con_clock},
         {"standby", con_standby},
-#if CONFIG_TFN_EXTRA_OREF
-        {"oref", con_oref},
-#endif
         {"pw", con_pw},
 #if BOARD_PMU_LOG
         {"pmu", con_pmu},

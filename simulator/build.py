@@ -234,6 +234,39 @@ def app_file_sources(frame="lcd349"):
     return out
 
 
+def watch_sources(srcs, bdir):
+    """The watchers of the apps of the build ("watch" of main/apps.json): their sources, and bdir/apps/sim_watch.inc
+    (the list of src/sim_watch.c: the menu name and the watch_t of each one)."""
+    if str(MAIN) not in sys.path:
+        sys.path.insert(0, str(MAIN))
+    import apps_gen
+    doc = apps_gen.load(str(MAIN / "apps.json"))
+    have = {Path(x).resolve() for x in srcs}
+    out, decl, lst = [], [], []
+    for a in doc["apps"]:
+        w = a.get("watch")
+        first = apps_gen.locate(str(MAIN), a["srcs"][0]) if w and a.get("srcs") else None
+        if not first or Path(first).resolve() not in have:
+            continue
+        for f in w["srcs"]:
+            p = apps_gen.locate(str(MAIN), f)
+            if p:
+                out.append(Path(p))
+        decl.append("extern const watch_t %s;" % w["sym"])
+        lst.append('SIM_WATCH("%s", %s)' % (a["name"], w["sym"]))
+    text = "
+".join(decl + ["#define SIM_WATCH_LIST " + " ".join(lst)]) + "
+"
+    path = bdir / "apps" / "sim_watch.inc"
+    try:
+        old = path.read_text()
+    except OSError:
+        old = None
+    if old != text:
+        path.write_text(text)
+    return out
+
+
 def wrapped_copy(path, names):
     """The name of the file that this source only includes ('#include "kbd.c"': TOY 3.11 puts system code that the ABI
     does not have into its app file), when that file is in the build too; else None. Built into one program with the
@@ -309,6 +342,7 @@ def build(apps="all", setup=False, force=False, jobs=None, quiet=False, frame="l
     names = {s.name for s in srcs + real}
     skipped = [s for s in srcs if wrapped_copy(s, names)]
     srcs = [s for s in srcs if s not in skipped]
+    srcs += watch_sources(srcs, bdir)
     firmware = srcs + real + extra
     inc = ["-I" + str(SIM / "idf"), "-I" + str(SIM / "src"), "-I" + str(HOST / FRAMES[frame][0]),
            "-I" + str(HOST / "common"), "-I" + str(MAIN), "-I" + str(bdir / "apps")] + incs

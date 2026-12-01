@@ -1,7 +1,8 @@
-# Notifications, background checks and secrets (TFN OS, ABI rev 5)
+# Notifications, background checks, background services and secrets (TFN OS, ABI rev 5 and rev 35)
 
 This guide is for the developer of an app file. It tells how an app sends a notification, how an app checks the
-network in the background, and how it keeps a token or a password. The board system is in `main/notify.h` and
+network in the background, how it runs a short service in the background (an alert that wakes the screen), and how it
+keeps a token or a password. The board system is in `main/notify.h` and
 `main/watch.h`. The API reference is `api.md`.
 
 ## 1. Send a notification
@@ -83,7 +84,75 @@ The rules of a watcher:
 The app and its watcher share the saved values (`store_get` / `store_set` with the saves prefix of the app), the
 files of the app and the secret store. They do not share memory: they are two loaded files.
 
-## 4. Keep a token or a password (the secret store)
+## 4. Run a background service (an alert that cannot wait)
+
+A round of the checks (section 3) comes each 5 to 30 minutes. Some apps must act in seconds, also while another app
+runs and with the screen off: for example HOME FRONT, which shows the alerts of the Home Front Command. Such an app
+asks for a **background service**: a short tick of its watcher at a period that it gives (2 s or more).
+
+```c
+// watch_mine.c (the watcher of the app: section 3)
+#include "tfn/notify.h"
+#include "tfn/watch.h"
+
+static void tick(void)
+{
+    // a short look (a file, or one request with a short timeout); for a new event:
+    tfn_notify_alert("ALERT", "The north gate", "alert",
+                     TFN_NOTIFY_WAKE | TFN_NOTIFY_SOUND | TFN_NOTIFY_OPEN);
+}
+
+static void init(void)
+{
+    watch_service(3000, tick);  // a tick each 3 s
+}
+
+static void check(void)
+{
+}
+
+const watch_t watch_mine = {60, init, check};
+```
+
+`tfn_notify_alert()` posts a notice (as `tfn_notify()`) and asks for more with its flags:
+
+| Flag | What the board does |
+|---|---|
+| `TFN_NOTIFY_WAKE` | The screen comes on (also from off). |
+| `TFN_NOTIFY_SOUND` | The alert sound of the system plays, also with the sound off. |
+| `TFN_NOTIFY_OPEN` | The app opens with the link as its argument (`app_launch_arg()`). Only from the watcher or its service; nothing when the app is open already. |
+
+The app then shows the event and plays its own sound (HOME FRONT: the red screen and the siren). When the app is
+open, it can watch by itself (its `update()`), and the service and the app must not act two times for one event:
+share a key of the store for the last event (HOME FRONT: `oref_seen`).
+
+The permission classes (`mk_app.py` adds them; the STORE shows them before the install): `service` ("RUNS A SERVICE
+IN THE BACKGROUND (ALSO WITH THE SCREEN OFF)") for `watch_service()`, `sound.alert` ("PLAYS AN ALARM ALSO WHEN THE
+SOUND IS OFF") for `tfn_notify_alert()`, and `background` for the watcher.
+
+The rules of a service:
+
+| Rule | Why |
+|---|---|
+| `WATCH_SVC_MAX` (2) services on a board. A third one gets `false`. | Each service keeps the WiFi on and uses the CPU. |
+| The period is `WATCH_SVC_MIN_MS` (2 s) or more. | The CPU and the battery. |
+| A tick has `WATCH_SVC_BUDGET_MS` (5 s) at most. `WATCH_SVC_FAULTS` (5) slow ticks in a row stop the service until a new version of the app (a notice tells the user). Give each request a short timeout. | All watchers share one task. |
+| A crash in a tick turns the watcher off at the next start (as a check). | The board must not crash again and again. |
+| The tick has the rules of a check: no screen, no sound, no touch, no task of its own. | It runs while another app draws and plays. |
+| The user can stop the service: SETUP > NOTIFICATIONS, the row "<APP> SERVICE" (RUNS / STOPPED). The notices of the app at LIST ONLY or OFF stop the wake, the sound and the open. | The user decides. |
+| A running service keeps the WiFi on (no DEEP IDLE) and the board from the automatic POWER OFF. | The battery: tell it in the text of the store. |
+
+`watch_service_state()` (the app or its watcher) gives `WATCH_SVC_RUNS`, `WATCH_SVC_USER_OFF`, `WATCH_SVC_FAULT` or
+`WATCH_SVC_NONE`: the app can tell the user when the service does not run (HOME FRONT: "ALERTS ONLY WHILE THIS APP IS
+OPEN"). The service ticks run on the watch task (core 1, a low priority); a round of the checks lets a due tick run
+between two checks. The console `watch` lists the services (`services`: the period, the runs, the last and the longest
+tick, the faults).
+
+A test with no network: let the tick read a file in place of the network (HOME FRONT: the line `url file:<path>` of
+its settings file). The simulator runs the watchers of its apps and their services (`simulator/src/sim_watch.c`), and
+`python simulator/test_service.py` sends a fake alert while another app is open and while the screen is off.
+
+## 5. Keep a token or a password (the secret store)
 
 ```c
 #include "tfn/watch.h"
@@ -99,7 +168,7 @@ tfn_secret_set("token", NULL);              // the log out
 - The board has no flash encryption: a person with the board and a USB cable can read the flash. Keep only what the
   user can revoke (an app password, a token), and tell the user where to revoke it.
 
-## 5. Test on a board
+## 6. Test on a board
 
 - `notify <app>|<title>|<text>[|<link>|<button 1>|<button 2>|<button 3>]` on the USB console posts a notice;
   `notify list` lists them; `notify clear` removes them.

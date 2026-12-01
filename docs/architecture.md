@@ -107,7 +107,6 @@ The extras are optional features of the core. Each extra has a Kconfig option in
 
 | Option | The feature |
 | --- | --- |
-| `CONFIG_TFN_EXTRA_OREF` | HOME FRONT ALERTS: the alerts of Pikud HaOref in the background (`main/oref.c`) |
 | `CONFIG_TFN_EXTRA_HA` | The Home Assistant client and its board web page (`main/ha.c`, `main/web_ha.c`) |
 | `CONFIG_TFN_EXTRA_WEBCAM` | The web camera page (`main/webcam.c`) |
 | `CONFIG_TFN_EXTRA_RF_NATIVE` | The WiFi receiver as a receiver of I/Q samples (`main/rf_native.c`, `main/rf_test.c`) |
@@ -138,7 +137,7 @@ gives the tasks of the OS (the name, the core, the priority, the file):
 | `console` | 0 | 2 | `main/console.c` | The USB serial console |
 | `lan` | 0 | 6 | `main/lan.c` | The UDP beacons and the link packets on the WiFi network |
 | `alarm` | 1 | 2 | `main/alarm.c` | The alarms and the timers of CLOCK |
-| `watch` | 0 | 1 | `main/tfn_watch.c` | The background checks of the app packages |
+| `watch` | 1 | 1 | `main/tfn_watch.c` | The background checks and the background services of the app packages |
 | `store` | 1 | 2 | `main/app_store.c` | The network work of STORE (only while STORE is open) |
 | `iconpre` | 0 | 1 | `main/tfn_app.c` | The read of all menu icons at the start (only with 32 MB of PSRAM) |
 | `hid_tx` | any | 5 | `main/bt_pad.c` | The Bluetooth gamepad and keyboard reports |
@@ -277,6 +276,14 @@ An app package can have a second small part, `watch.elf`. The board keeps it in 
 background rounds of the `watch` task (one wake of the radio for all the apps that are due). A check cannot draw,
 play a sound or read the touch. It has about 8 s; after three faults in a row the board turns it off.
 `main/tfn_watch.c` has this code and the secret store of the apps (`tfn_secret_get()`, `tfn_secret_set()`).
+
+A watcher can also ask for a **background service** (`watch_service()`, the permission class `service`): a tick each
+2 s or more on the same task, also in another app and with the screen off. `main/watch_svc.c` has the rules (2
+services at most, a budget of 5 s for a tick, 5 slow ticks in a row stop it, the switch of the user in SETUP >
+NOTIFICATIONS). From a tick, `tfn_notify_alert()` (`main/notify.c`) posts a notice; the main loop
+(`notify_alert_tick()`) then wakes the screen, plays the alert sound and opens the app. A running service keeps the
+WiFi on (`watch_busy()`) and the board from the automatic POWER OFF. The app HOME FRONT uses it
+(`apps/home_front/hf_svc.c`).
 
 ## 5. The store client
 

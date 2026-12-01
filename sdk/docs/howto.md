@@ -616,16 +616,25 @@ static void render(int64_t now)
 - The permission classes: `background`, `notify`, `secret`.
 - The account apps (GMAIL, TELEGRAM, REDDIT) run on the board: they do not need a computer or a server.
 
-### 4.5 A service of the system (it must work while another app is open)
+### 4.5 A service (it must work while another app is open)
 
-Some work must go on when the app is closed: an alarm that rings, a timer of the kitchen. An app file cannot do it: its
-code goes when it closes. Then the work goes into a small service in the firmware, and the app only edits it.
+Some work must go on when the app is closed: a watch of a public alert, an alarm that rings. Its code goes when the
+app closes, so there are two ways:
+
+- **A background service of the app file** (the first choice; ABI rev 35): the watcher of the app (`watch.elf`, 4.4)
+  asks for a short tick with `watch_service(period_ms, tick)` in its `init()`. The tick runs each 2 s or more, also
+  in another app and with the screen off. From it, `tfn_notify_alert(title, text, link, TFN_NOTIFY_WAKE |
+  TFN_NOTIFY_SOUND | TFN_NOTIFY_OPEN)` wakes the screen, plays the alert sound and opens the app with the link as its
+  argument. **Read:** [notify.md](notify.md) section 4. **Copy:** `apps/home_front/hf_svc.c` with
+  `apps/home_front/app_homefront.c`.
+- **A service in the firmware**, when the work needs a name that a watcher cannot have, or must work with no app at
+  all. The app only edits it.
 
 **Copy:** `main/alarm.c` with `apps/clock`. The service keeps the alarms in the NVS, finds the next ring, rings also
 when the board is muted, wakes the screen and opens CLOCK with the argument `"ring"` (`app_launch_arg()`). The app
 edits the list (`alarm_set()`) and stops or snoozes the ring (`alarm_stop()`, `alarm_snooze()`).
 
-**The cost:** a new service is firmware: its names go into the ABI (a new revision, `abi_gen.py`), and the boards get
+**The cost of a firmware service:** it is firmware: its names go into the ABI (a new revision, `abi_gen.py`), and the boards get
 it only with the next firmware release. Write the service, its ABI names, its PC stubs (`tests/host/stubs.c`) and
 the app in one branch. With no alarm, the service must do nothing (no task wake): an optional feature has ZERO effect
 when it is not in use (AGENTS.md section 7.3).

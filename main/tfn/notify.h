@@ -20,3 +20,16 @@
 
 // A store app (the ABI name, the permission class "notify"): a notice of the app that runs now.
 uint32_t tfn_notify(const char *title, const char *text, const char *link);
+
+// AN ALERT (the permission class "sound.alert"): a notice, and what the flags ask. The flags act only when the user
+// keeps the notices of the app ON (SETUP > NOTIFICATIONS; LIST ONLY and OFF stop them), also in DO NOT DISTURB:
+// - TFN_NOTIFY_WAKE: the screen comes on (also from off);
+// - TFN_NOTIFY_SOUND: the alert sound of the system, also with the sound off (not when the user turns SOUND of the
+//   app off);
+// - TFN_NOTIFY_OPEN: the app opens with the link as its argument (app_launch_arg()); only from a watcher or its
+//   service (watch.h), and not when the app is open already.
+// An app can send 30 alerts in an hour. Returns the id of the notice, or 0.
+#define TFN_NOTIFY_WAKE  0x1u
+#define TFN_NOTIFY_SOUND 0x2u
+#define TFN_NOTIFY_OPEN  0x4u
+uint32_t tfn_notify_alert(const char *title, const char *text, const char *link, uint32_t flags);

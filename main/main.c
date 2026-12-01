@@ -436,7 +436,6 @@ void app_main(void)
     imu_gravity_phys(&mai_ref_g[0], &mai_ref_g[1], &mai_ref_g[2]);
     power_init();
     alarm_init();  // the alarms of CLOCK and the clock chip (alarm.h)
-    oref_init();   // HOME FRONT ALERTS (oref.h; off by default)
 
     s_fps_t0 = tfn_now_ms();
     for (;;) {
@@ -780,8 +779,8 @@ static void main_frame(void)
         mai_saver_update(t);
         ota_tick(t);
         layout_tick(t);
-        bt_pad_tick(t);  // (the BLE stack stops after the app that started it: its RAM comes back)
-        oref_tick(t);    // HOME FRONT ALERTS: the settings, an alert, the siren (also with the screen off)
+        bt_pad_tick(t);        // (the BLE stack stops after the app that started it: its RAM comes back)
+        notify_alert_tick(t);  // an alert of a service (tfn_notify_alert): the wake, the sound, the open of its app
         standby_tick(t,
                      mai_saver == SAVER_ON    ? 2
                      : mai_saver == SAVER_DIM ? 1

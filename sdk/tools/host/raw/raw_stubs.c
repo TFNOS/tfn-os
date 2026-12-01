@@ -30,6 +30,9 @@ int32_t wifi_capture_deauth(const uint8_t client[6]) { (void)client; return ESP_
 #include <stdint.h>
 #include <stdio.h>
 __attribute__((weak)) uint32_t tfn_notify(const char *title, const char *text, const char *link) { (void)title; (void)text; (void)link; return 0; }
+__attribute__((weak)) uint32_t tfn_notify_alert(const char *title, const char *text, const char *link, uint32_t flags) { (void)title; (void)text; (void)link; (void)flags; return 0; }
+__attribute__((weak)) bool watch_service(uint32_t period_ms, void (*tick)(void)) { (void)period_ms; (void)tick; return false; }
+__attribute__((weak)) int watch_service_state(void) { return 0; }
 __attribute__((weak)) const char *app_launch_arg(void) { return ""; }
 __attribute__((weak)) void export_path(const char *sub, const char *name, bool rd, char *out, int len) { (void)rd; snprintf(out, len, "/data/%s/%s", sub, name); }
 __attribute__((weak)) bool export_place_ask(void) { return false; }

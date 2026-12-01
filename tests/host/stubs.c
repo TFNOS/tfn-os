@@ -163,6 +163,8 @@ bool notify_banner_on(void) { return false; }
 int watch_every(void) { uint32_t v = store_get("wt_every", 5); return (int)v; }
 void watch_set_every(int min) { store_set("wt_every", (uint32_t)min); }
 uint32_t tfn_notify(const char *title, const char *text, const char *link) { (void)title; (void)text; (void)link; return 1; }
+uint32_t tfn_notify_alert(const char *title, const char *text, const char *link, uint32_t flags) { (void)title; (void)text; (void)link; (void)flags; return 1; }
+void notify_alert_tick(int64_t now) { (void)now; }
 const app_t *app_current(void) { return sim_opened; }
 void app_saver_now(bool off) { (void)off; }
 uint8_t sim_caps = APP_NEEDS_BAR | APP_NEEDS_IMU;
@@ -962,13 +964,9 @@ __attribute__((weak)) int clock_source(void) { return 2; }
 __attribute__((weak)) void alarm_init(void) {}
 __attribute__((weak)) bool alarm_voice_on(void) { return false; }
 __attribute__((weak)) void alarm_voice_set(bool on) { (void)on; }
-#include "oref.h"
-#if CONFIG_TFN_EXTRA_OREF  // (with the extra off, oref.h has the empty inline hooks)
-__attribute__((weak)) void oref_init(void) {}
-__attribute__((weak)) void oref_tick(int64_t now) { (void)now; }
-__attribute__((weak)) void oref_log(void) {}
-#endif
-__attribute__((weak)) void power_oref_hold(bool on) { (void)on; }
+// the background services (watch.h; tfn_watch.c is not in the host build: no watchers on the PC)
+__attribute__((weak)) bool watch_service(uint32_t period_ms, void (*tick)(void)) { (void)period_ms; (void)tick; return false; }
+__attribute__((weak)) int watch_service_state(void) { return 0; }
 
 // the names that main.c calls (the simulator compiles main.c): no native radio, no match, no link use on the PC.
 // They are weak, because an app set with duel.c has the real duel_state.

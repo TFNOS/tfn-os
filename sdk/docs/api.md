@@ -2,7 +2,7 @@
 
 > A tool makes this file. Do not change it by hand. To make it again: `python sdk/tools/gen_api_doc.py`.
 
-**ABI version 1 rev 35: 1540 names.** An app file can call only these names. `sdk/tools/mk_app.py` stops when an app needs another name and writes a request for it ([raw.md](raw.md)). Inside one ABI version, the list only gets new names; each addition gives the next revision.
+**ABI version 1 rev 35: 1543 names.** An app file can call only these names. `sdk/tools/mk_app.py` stops when an app needs another name and writes a request for it ([raw.md](raw.md)). Inside one ABI version, the list only gets new names; each addition gives the next revision.
 
 The source of each entry is the public header in `main/tfn/` and the comment above the declaration. A name that only some board kinds have shows the kinds. All 5 kinds have each other name (lcd349, cores3, am18, watcher, tab5).
 
@@ -3587,6 +3587,14 @@ uint32_t tfn_notify(const char *title, const char *text, const char *link);
 
 A store app (the ABI name, the permission class "notify"): a notice of the app that runs now.
 
+#### `tfn_notify_alert`
+
+```c
+uint32_t tfn_notify_alert(const char *title, const char *text, const char *link, uint32_t flags);
+```
+
+AN ALERT (the permission class "sound.alert"): a notice, and what the flags ask. The flags act only when the user keeps the notices of the app ON (SETUP > NOTIFICATIONS; LIST ONLY and OFF stop them), also in DO NOT DISTURB: - TFN_NOTIFY_WAKE: the screen comes on (also from off); - TFN_NOTIFY_SOUND: the alert sound of the system, also with the sound off (not when the user turns SOUND of the app off); - TFN_NOTIFY_OPEN: the app opens with the link as its argument (app_launch_arg()); only from a watcher or its service (watch.h), and not when the app is open already. An app can send 30 alerts in an hour. Returns the id of the notice, or 0.
+
 ## Other: rf_native.h
 
 ### `rf_native.h`
@@ -4716,6 +4724,22 @@ true: the mode is 1 (a computer)
 ## Other: watch.h
 
 ### `watch.h`
+
+#### `watch_service`
+
+```c
+bool watch_service(uint32_t period_ms, void (*tick)(void));
+```
+
+THE BACKGROUND SERVICE (the permission class "service", RUNS A SERVICE IN THE BACKGROUND): a watcher can ask for a short tick, also while another app runs and with the screen off. Call it in init() of the watcher (or in a check). The tick runs on the watch task (the same rules as a check: no screen, no sound, no touch), each period_ms (WATCH_SVC_MIN_MS or more). From the tick, tfn_notify_alert() (notify.h) can wake the screen, play the alert sound and open the app. The limits: WATCH_SVC_MAX services on a board; a tick of more than WATCH_SVC_BUDGET_MS is a fault, and WATCH_SVC_FAULTS faults in a row stop the service (until a new version of the app); a crash stops the watcher. The user can stop the service (SETUP > NOTIFICATIONS). A service keeps the WiFi on and the board from the automatic POWER OFF. Returns false when the board has no place for it, or the service is off after a fault.
+
+#### `watch_service_state`
+
+```c
+int watch_service_state(void);
+```
+
+The state of the service of this app (the app or its watcher): WATCH_SVC_NONE, WATCH_SVC_RUNS, WATCH_SVC_USER_OFF (stopped in SETUP), WATCH_SVC_FAULT (off after a fault, until a new version of the app).
 
 #### `tfn_secret_get`
 

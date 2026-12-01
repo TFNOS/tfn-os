@@ -53,7 +53,6 @@
 #include "tunes.h"
 #include "power.h"
 #include "alarm.h"
-#include "oref.h"
 #include "rf_native.h"
 
 #define PWR_HOLD_MS    2000
