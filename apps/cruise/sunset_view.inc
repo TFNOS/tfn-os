@@ -82,7 +82,7 @@ static const sv_tune_t SV_TUNES[] = {
         SVS(11),
         SVS(12),
         SVS(13),
-        SVT(SV_FRAME_TRACKS, SV_FRAME_TRACK_COUNT, 0),      // THE LAST FRAME: the piano piece (the desk)
+        SVT(SV_FRAME_TRACKS, SV_FRAME_TRACK_COUNT, 0),  // THE LAST FRAME: the piano piece (the desk)
         SVT(SV_TM_TRACKS, SV_TM_TRACK_COUNT, 0),
         SVT(SV_TM_TRACKS, SV_TM_TRACK_COUNT, 1),  // THE MODEL: the loops of the
         SVT(SV_TM_TRACKS, SV_TM_TRACK_COUNT, 2),  // piano file
