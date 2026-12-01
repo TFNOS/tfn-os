@@ -733,6 +733,30 @@ for (const chip of document.querySelectorAll('.chip')) {
   });
 }
 
+// The store index and its signature, checked. The caches between the page and the store (the proxy of the site and the
+// servers of GitHub Pages) keep each file for a short time. Just after a new store, the page can get a new index with
+// the old signature. The page then asks for the two files again, at a new address that no cache has, and checks again.
+async function loadIndex() {
+  let fault = null;
+  for (let pass = 0; pass < 2; pass++) {
+    const fresh = pass ? '?r=' + Date.now() : '';
+    const [data, sig] = await Promise.all([fetchBytes(STORE + 'index.json' + fresh),
+      fetchBytes(STORE + 'index.sig' + fresh)]);
+    const index = JSON.parse(new TextDecoder().decode(data));
+    const faults = checkIndex(index);
+    if (faults.length) {
+      fault = 'The store index is not good: ' + faults.slice(0, 3).join('; ') + '.';
+    } else if (!trustedKey(index.pubkey)) {
+      fault = 'The store index has a key that this page does not trust. Do not use these files.';
+    } else if (!(await verifySig(data, sig, index.pubkey))) {
+      fault = 'The signature of the store index is not good. Do not use these files.';
+    } else {
+      return index;
+    }
+  }
+  throw new Error(fault);
+}
+
 async function init() {
   if (!('serial' in navigator)) {
     $('connect').hidden = true;
@@ -742,19 +766,8 @@ async function init() {
   $('disconnect').addEventListener('click', () => disconnect());
   requestAnimationFrame(tick);
   try {
-    const [data, sig, media, small] = await Promise.all([fetchBytes(STORE + 'index.json'),
-      fetchBytes(STORE + 'index.sig'), fetchJson(MEDIA + 'media.json'), fetchJson(MEDIA + 'icons.json')]);
-    const index = JSON.parse(new TextDecoder().decode(data));
-    const faults = checkIndex(index);
-    if (faults.length) {
-      throw new Error('The store index is not good: ' + faults.slice(0, 3).join('; ') + '.');
-    }
-    if (!trustedKey(index.pubkey)) {
-      throw new Error('The store index has a key that this page does not trust. Do not use these files.');
-    }
-    if (!(await verifySig(data, sig, index.pubkey))) {
-      throw new Error('The signature of the store index is not good. Do not use these files.');
-    }
+    const [media, small] = await Promise.all([fetchJson(MEDIA + 'media.json'), fetchJson(MEDIA + 'icons.json')]);
+    const index = await loadIndex();
     state.index = index;
     state.media = media || {};
     state.small = new Map();
