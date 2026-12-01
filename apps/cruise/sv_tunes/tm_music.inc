@@ -1,7 +1,7 @@
 // SUNSET VIEW: a copy of the music of THE MODEL, a game that is not in this tree (do not edit).
-// THE MODEL: the music (made by apps/the_model/tools/music/tm_music.py; do not edit).
+// THE MODEL: the music (made by a music tool that is not in this tree; do not edit).
 // 3 seamless loops and 5 play-once jingles, cut from a piano file (no new notes), as BGN data
-// (bgn.h), deflated (zlib). The order is the enum of tm_music.h. tools/music/MUSIC.md lists the tracks.
+// (bgn.h), deflated (zlib). The order is the enum of tm_music.h.
 // The loops play with hold = true: loop_s = 0, loop_e = the end, a seamless join.
 // The phase p (TM_PHASE_*) has one loop.
 // The jingles play once (hold = false); at their end the player starts them again, so the game must

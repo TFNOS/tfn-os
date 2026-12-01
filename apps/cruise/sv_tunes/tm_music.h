@@ -1,9 +1,9 @@
 // SUNSET VIEW: a copy of the music of THE MODEL, a game that is not in this tree (do not edit).
 #pragma once
 #include "midi_bg/midi_bg.h"
-// THE MODEL: the music (tm_music.c, made by apps/the_model/tools/music/tm_music.py; do not edit).
-// All the notes come from a hand-made piano file "Several_Things_(Need Handling).mid" (no new notes;
-// tools/music/MUSIC.md tells which parts of the file each track has, and each change). One piano part:
+// THE MODEL: the music (tm_music.c, made by a music tool that is not in this tree; do not edit).
+// All the notes come from a hand-made piano file "Several_Things_(Need Handling).mid" (no new
+// notes). One piano part:
 // General MIDI program 0 on channel 1 = the E-PIANO of libs/instr. 90 BPM, played free (not on a grid).
 // Start: midi_bg_init(TM_TRACKS, TM_TRACK_COUNT, TM_MUSIC_VOICES), then midi_bg_start(). Call
 // midi_bg_service() in each frame and midi_bg_end() before the app goes.
