@@ -39,6 +39,7 @@ static inline float rr_sqrtf(float x)
 #include "tfn/audio.h"
 #include "tfn/board.h"
 #include "tfn/gfx.h"
+#include "tfn/haptic.h"
 #include "tfn/imu.h"
 #include "tfn/input.h"
 #include "tfn/kfont.h"
@@ -53,14 +54,6 @@ static inline float rr_sqrtf(float x)
 #include "tfsfx/tfsfx.h"
 #include "rr_music.h"
 #include "rr_sfx.h"
-// The vibration (tfn/haptic.h) is in a firmware with the vibration service. With an older SDK, the app has no
-// vibration.
-#if __has_include("tfn/haptic.h")
-#include "tfn/haptic.h"
-#define RR_HAPTIC 1
-#else
-#define RR_HAPTIC 0
-#endif
 
 // ---------------------------------------------------------------- the numbers of the play (design px)
 #define RIM       155.0f  // the radius of the rim in design px (the hero is 24 px high)
@@ -284,21 +277,17 @@ static bool s_sfx_on;
 static int s_music_track = -1;
 static float s_jingle_t;
 // The vibration of each effect: -1 = none (a hop, a charge and a flip come often).
-#if RR_HAPTIC
 static const int8_t FX_HAP[FX_N] = {-1,          HAPTIC_TAP, HAPTIC_BUMP,    HAPTIC_TICK, HAPTIC_TAP,  HAPTIC_HIT,
                                     HAPTIC_FAIL, -1,         HAPTIC_SUCCESS, -1,          HAPTIC_TICK, HAPTIC_TICK};
-#endif
 static void sfx(int id, int vol, float rate)
 {
     if (s_sim) {
         return;
     }
     // a soft landing (a low volume) does not vibrate
-#if RR_HAPTIC
     if (id >= 0 && id < FX_N && FX_HAP[id] >= 0 && (id != FX_LAND || vol >= 50)) {
         haptic_play((haptic_t)FX_HAP[id]);
     }
-#endif
     if (!s_sfx_on) {
         return;
     }
