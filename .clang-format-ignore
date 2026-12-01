@@ -10,6 +10,7 @@ main/tjpgd_rom.h
 main/tfn/tjpgd_rom.h
 # 2. The files that a tool makes (their header names the tool, or says "do not edit"). Make them again with
 #    their tool; do not format them by hand.
+apps/ai_limits/al_roots.inc
 apps/backgammon/bg_art.c
 apps/backgammon/bg_art_round.inc
 apps/backgammon/bg_art_tab5.inc
@@ -55,10 +56,12 @@ apps/glasshouse/gl_music.c
 apps/glasshouse/gl_music.h
 apps/glasshouse/gl_sfx.c
 apps/glasshouse/gl_sfx.h
+apps/gmail/gm_roots.inc
 apps/gummy_siege/gs_data.c
 apps/gummy_siege/gs_data.h
 apps/gummy_siege/gs_music.c
 apps/gummy_siege/gs_music.h
+apps/home_front/hf_places.inc
 apps/i2c_scanner/i2c_fonts.inc
 apps/integral/ig_data.c
 apps/integral/ig_font.c
@@ -85,6 +88,7 @@ apps/orbital/orb_music.c
 apps/orbital/orb_music.h
 apps/orbital/orb_sfx.c
 apps/orbital/orb_sfx.h
+apps/reddit/rd_roots.inc
 apps/rf_decoder/rfd_fonts.inc
 apps/sdr/sdr_fonts.inc
 apps/sea_battle/sea_art.c
@@ -93,6 +97,9 @@ apps/summer/sc_music.c
 apps/summer/sc_music.h
 apps/summer/sc_sfx.c
 apps/summer/sc_sfx.h
+apps/telegram/tg_ids.h
+apps/telegram/tg_keys.inc
+apps/telegram/tg_schema.inc
 apps/trivia/tv_art.c
 apps/trivia/tv_art.h
 apps/trivia/tv_bank.c

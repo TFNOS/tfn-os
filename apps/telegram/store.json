@@ -1,0 +1,6 @@
+{
+ "telegram": {
+  "en": "Your own Telegram account on the board: choose up to 8 chats or channels, read their messages, get a notice for each new one. Needs WiFi and your own Telegram API ID (core.telegram.org/api/obtaining_api_id). Log in on the board page /app/telegram.",
+  "he": "חשבון הטלגרם שלך על הלוח: בוחרים עד 8 צ'אטים או ערוצים, קוראים את ההודעות ומקבלים התראה על כל הודעה חדשה. צריך WiFi ו-API ID משלכם של טלגרם (core.telegram.org/api/obtaining_api_id). מתחברים בדף של הלוח /app/telegram."
+ }
+}

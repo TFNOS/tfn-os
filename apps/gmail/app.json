@@ -1,0 +1,27 @@
+{
+ "tfn_app": 1,
+ "name": "GMAIL",
+ "sym": "app_gmail",
+ "group": "UTIL",
+ "emoji": "✉️",
+ "icon": "icon.png",
+ "new": true,
+ "form": "email|Gmail address;pass|App password (16 letters)|s;show|Show|c:INBOX,PRIMARY",
+ "form_help": "Gmail needs an app password: turn on 2-Step Verification, then make one at https://myaccount.google.com/apppasswords (any name, for example TFN OS). The board keeps it and reads your inbox, read only (Show: the whole inbox, or only Primary).",
+ "srcs": [
+  "app_gmail.c",
+  "gm_imap.c"
+ ],
+ "watch": {
+  "srcs": [
+   "gm_watch.c",
+   "gm_imap.c"
+  ],
+  "sym": "watch_gmail",
+  "every": 15
+ },
+ "store": {
+  "en": "Your Gmail Primary inbox on the board, read only: the newest mails, the whole text, a notice for each new mail. Needs WiFi and a Google app password (with 2-Step Verification): type it on the board page /app/gmail.",
+  "he": "תיבת הדואר הראשית של Gmail על הלוח, לקריאה בלבד: המיילים החדשים, הטקסט המלא והתראה על כל מייל חדש. צריך WiFi וסיסמת אפליקציה של Google (עם אימות דו-שלבי): מקלידים אותה בדף של הלוח /app/gmail."
+ }
+}

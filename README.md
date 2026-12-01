@@ -46,6 +46,8 @@ One source tree builds TFN OS for seven board kinds of the release. `boards/<kin
 - **The voice:** TALKIE (push to talk from board to board), from the store.
 - **The tools:** CLOCK (alarms, timers, a stopwatch), LEVEL, TOUCH LAB, I2C SCANNER, SERIAL MONITOR, MQTT, WEATHER,
   MIDI, GAMEPAD.
+- **Your accounts and services** (store apps; each user signs in with his own account on the board): GMAIL,
+  TELEGRAM, REDDIT, AI LIMITS, HOME FRONT.
 - **The games:** DICE, STACK, SIMON.
 
 `main/apps.json` is the one list of the apps. Each app has its folder in `apps/<app>/`, with a `store.json` (the
