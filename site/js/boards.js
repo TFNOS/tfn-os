@@ -13,7 +13,7 @@ export const BOARDS = [
     flashMB: 16,
     usb: [{ vid: ESPRESSIF_VID, pid: 0x1001 }],
     screen: '640 x 172 bar',
-    shot: 'img/screens/board_lcd349.webp',
+    shot: 'img/screens/cyc_lcd349_1.webp',
     web: true,
   },
   {
@@ -24,7 +24,7 @@ export const BOARDS = [
     flashMB: 16,
     usb: [{ vid: ESPRESSIF_VID, pid: 0x1001 }],
     screen: '320 x 240',
-    shot: 'img/screens/board_cores3.webp',
+    shot: 'img/screens/cyc_cores3_1.webp',
     web: true,
   },
   {
@@ -35,7 +35,7 @@ export const BOARDS = [
     flashMB: 16,
     usb: [{ vid: ESPRESSIF_VID, pid: 0x1001 }],
     screen: '368 x 448 AMOLED',
-    shot: 'img/screens/board_am18.webp',
+    shot: 'img/screens/cyc_am18_1.webp',
     web: true,
   },
   {
@@ -46,7 +46,7 @@ export const BOARDS = [
     flashMB: 32,
     usb: [{ vid: ESPRESSIF_VID, pid: 0x1001 }],
     screen: '466 x 466 round AMOLED',
-    shot: 'img/screens/board_am175.webp',
+    shot: 'img/screens/cyc_am175_1.webp',
     web: true,
   },
   {
@@ -57,7 +57,7 @@ export const BOARDS = [
     flashMB: 32,
     usb: [{ vid: WCH_VID, pid: 0x55d2 }],
     screen: '412 x 412 round',
-    shot: 'img/screens/board_watcher.webp',
+    shot: 'img/screens/cyc_watcher_1.webp',
     web: true,
   },
   {
@@ -68,7 +68,7 @@ export const BOARDS = [
     flashMB: 16,
     usb: [{ vid: ESPRESSIF_VID, pid: 0x1001 }],
     screen: '1280 x 720',
-    shot: 'img/screens/board_tab5.webp',
+    shot: 'img/screens/cyc_tab5_1.webp',
     web: true,
     // (the table of the Tab5 keeps the first slot for a boot menu: TFN OS is in ota_0, after the otadata)
     appOffset: 0x120000,
@@ -82,7 +82,7 @@ export const BOARDS = [
     flashMB: 16,
     usb: [{ vid: WCH_VID, pid: 0x7523 }],
     screen: '800 x 480 RGB',
-    shot: 'img/screens/board_cores3.webp',
+    shot: 'img/screens/cyc_cores3_1.webp',
     web: false,
   },
   {
