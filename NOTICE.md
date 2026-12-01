@@ -305,6 +305,18 @@ The code of other projects is in `third_party/<name>/`, each folder with its lic
 - **Use:** they are in this repo only so that the firmware can play them. Do not use them outside this project
   without permission.
 
+## The music of SUNSET VIEW
+
+- **Files:** `apps/cruise/sv_music.c` and the copies in `apps/cruise/sv_tunes/` (the BGN track data of the music of
+  KEEPER, QUEST, SCENES, THE LAST FRAME and THE MODEL; only KEEPER is in this tree). SUNSET VIEW
+  (`apps/cruise/sunset_view.inc`) plays them with the music of CRUISE and ONE MORE SUNSET.
+- **Owner:** the pieces that SUNSET VIEW plays are the own compositions of Omer Agmon.
+  (c) Omer Agmon. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): use, share and change them, and name Omer Agmon as the composer.
+  The four other pieces in the copy of THE LAST FRAME (`apps/cruise/sv_tunes/frame_music.inc`, tracks 1 to 4) are
+  own music of this project, under the licence of this repo (`LICENSE`).
+- **Use:** they are in this repo only so that the firmware can play them. Do not use them outside this project
+  without permission.
+
 ## CRUISE, ONE MORE SUNSET and KEEPER: the art and the fonts
 
 - **The art:** the pixel art of `apps/cruise/` (`cruise_tlv.c`, `apps/cruise/cruise_b_tlv.inc`,

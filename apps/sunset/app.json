@@ -10,7 +10,8 @@
   "../cruise/app_cruise.c",
   "../cruise/cruise_tlv.c",
   "../cruise/cruise_music.c",
-  "../cruise/sunset_music.c"
+  "../cruise/sunset_music.c",
+  "../cruise/sv_music.c"
  ],
  "idf": "all",
  "store": {
