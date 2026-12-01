@@ -68,9 +68,11 @@ static void fire(int kind, int nm)
         p += snprintf(s_txt + p, sizeof s_txt - (size_t)p, "place %s\n", oref_place(&s_al, s_m[i]));
     }
     const uint32_t seq = store_get("oref_seq", 0) + 1;
+    static char b[sizeof s_txt + 64];
+    const int n = snprintf(b, sizeof b, "seq %lu\ntime %lld\n%s", (unsigned long)seq, (long long)time(NULL), s_txt);
     FILE *f = fopen(OREF_LAST, "wb");
     if (f) {
-        fprintf(f, "seq %lu\ntime %lld\n%s", (unsigned long)seq, (long long)time(NULL), s_txt);
+        fwrite(b, 1, (size_t)(n < (int)sizeof b ? n : (int)sizeof b - 1), f);
         fclose(f);
     }
     store_set("oref_seq", seq);
