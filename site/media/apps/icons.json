@@ -568,6 +568,15 @@
    "v": "64f729e3"
   },
   {
+   "app": "sunview",
+   "of": "b3c59ea5ed2777bbe14eb0cc9893992950ea6d4fb14d3e7052ce8ce9c1203c4c",
+   "file": "sunview-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "64f729e3"
+  },
+  {
    "app": "tiles",
    "of": "70fbbbac85cbb5312ed21c621dc97ae6e2dcbb24f2d22ee1d47a1f6e70496216",
    "file": "tiles-icon.webp",

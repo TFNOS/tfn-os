@@ -746,5 +746,15 @@
   "v": "73d013ef",
   "rot": 90,
   "extra": []
+ },
+ "sunview": {
+  "anim": "sunview.mp4",
+  "poster": "sunview.jpg",
+  "w": 640,
+  "h": 172,
+  "fps": 16,
+  "secs": 5.0,
+  "v": "21a0ca31",
+  "extra": []
  }
 }
