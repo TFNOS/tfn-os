@@ -1,6 +1,6 @@
 {
  "tfn_pack": 1,
- "about": "The data pack of AFTER HOURS 3D: the shots of the places (Blender renders with depth and tap maps), the documents and the icons of the objects. No music files.",
+ "about": "The data pack of AFTER HOURS 3D: the shots of the places (Blender renders with depth and tap maps), the documents, the icons of the objects and the music (MP3).",
  "name": "ah3d",
  "dir": "ah3d",
  "files": [{"from": "pack/ah3d", "to": ""}]

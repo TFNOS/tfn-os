@@ -321,7 +321,14 @@ The code of other projects is in `third_party/<name>/`, each folder with its lic
   `apps/ah3d/a3_hints.inc`, `apps/ah3d/a3_logic.inc`, `apps/ah3d/a3_pack.inc` and `apps/ah3d/a3_rules.inc` are own work
   of this project; tools that are not in this tree made the tables from own Blender scenes and own rule files.
 - **The data pack:** the pictures of `apps/ah3d/pack/ah3d/` (renders of own Blender scenes, the documents and the
-  icons of the objects) are own work of this project. The pack has no music.
+  icons of the objects) are own work of this project.
+- **The music:** `apps/ah3d/pack/ah3d/m_*.mp3` (on the card: `/sdcard/ah3d/m_*.mp3`): four MIDI pieces of the
+  owner as MP3 loops, made by a tool that is not in this tree. The instrument sounds come from the MuseScore General
+  sound bank (MIT: the entry of THE TURNING WOOD above; the copy of its notice is `apps/ah3d/pack/ah3d/m_licence.txt`).
+- **Owner:** the tracks are the own compositions of Omer Agmon.
+  (c) Omer Agmon. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): use, share and change them, and name Omer Agmon as the composer.
+- **Use:** they are in this repo only so that the firmware can play them. Do not use them outside this project
+  without permission.
 - **The sound effects:** `apps/ah3d/sfx/*.mp3` (in the app file: `apps/ah3d/a3_sfx.c`), CC0 (public domain): Kenney
   (kenney.nl) and OpenGameArt packs; `apps/ah3d/sfx/SOURCES.md` names the source of each.
 

@@ -2,7 +2,7 @@
 // a bake script from the Blender places): the picture, the depth of each pixel (the z-buffer value ZK / z
 // of the board), the tap map (the object index of each pixel), the camera and the light of the actors. The files of
 // AFTER HOURS (AH_DIR, in the same pack): the documents (AHP1 pictures), the icons of the objects (AHL1 sprites), the
-// music (m_*.mp3: not in the pack of the store; with no file, the game has no music). Included by app_ah3d.c.
+// music (m_*.mp3; with no file, the game has no music). Included by app_ah3d.c.
 #if BOARD_UI_TABLET
 // (the Tab5: one pack of its own for the 640 x 360 frame: the shots, the documents, the icons, the music)
 #define A3_DIR_K "/sdcard/ah3d5/"
