@@ -20,6 +20,7 @@
 #include <string.h>
 #include "tfn/app.h"
 #include "tfn/audio.h"
+#include "tfn/haptic.h"
 #include "jingle/jingle.h"
 // the opening of CHECKERS: a light march in C, staccato, a tuba under it
 static const tune_note_t CK_OPEN[] = {
@@ -647,8 +648,14 @@ static bool loud(void)
 {
     return s_snd && C.mode != MODE_DEMO;
 }
+// The vibration of each effect: -1 = none (the pick of a piece and the slide come often).
+static const int8_t FX_HAP[FX_N] = {-1,         HAPTIC_TAP,     HAPTIC_TAP,  HAPTIC_HIT, -1,
+                                    HAPTIC_TAP, HAPTIC_SUCCESS, HAPTIC_FAIL, HAPTIC_BUMP};
 static void fx(int id, int vol, float var)
 {
+    if (id >= 0 && id < FX_N && FX_HAP[id] >= 0 && C.mode != MODE_DEMO) {
+        haptic_play((haptic_t)FX_HAP[id]);
+    }
     if (loud()) {
         tfsfx_play_var(id, vol, var);
     }

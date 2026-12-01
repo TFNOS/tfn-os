@@ -16,6 +16,7 @@
 #include "miniz.h"
 #include "tfn/app.h"
 #include "tfn/audio.h"
+#include "tfn/haptic.h"
 #include "tfn/board.h"
 #include "tfn/gfx.h"
 #include "tfn/input.h"

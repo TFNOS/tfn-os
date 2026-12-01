@@ -25,6 +25,7 @@
 #include <string.h>
 #include "tfn/app.h"
 #include "tfn/audio.h"
+#include "tfn/haptic.h"
 #include "tfn/board.h"
 #include "tfn/duel.h"
 #include "esp_heap_caps.h"
@@ -887,11 +888,14 @@ static void play_move(cmove_t m, bool send)
     C.anim = m;
     C.anim_t = 0;
     if (in_check(&C.pos, C.pos.side)) {
+        haptic_play(HAPTIC_HIT);
         sfx_tone(1200, 1200, 60, W_SQUARE, 30);
         sfx_tone(1500, 1500, 80, W_SQUARE, 30);
     } else if (cap) {
+        haptic_play(HAPTIC_HIT);
         sfx_tone(420, 140, 90, W_NOISE, 44);
     } else {
+        haptic_play(HAPTIC_TAP);
         sfx_tone(900, 500, 35, W_NOISE, 34);
     }
     if (!C.vs_cpu && s_sg.state == 1 && s_sg.n < MAXGAME) {
@@ -966,8 +970,10 @@ static void game_end(int win, const char *result, const char *why)
         return;
     }
     if (win > 0) {
+        haptic_play(HAPTIC_SUCCESS);
         audio_tune(TUNE_CH_WIN, TN(TUNE_CH_WIN));
     } else if (win < 0) {
+        haptic_play(HAPTIC_FAIL);
         audio_tune(TUNE_CH_LOSE, TN(TUNE_CH_LOSE));
     }
 }

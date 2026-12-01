@@ -160,11 +160,22 @@ enum {
 static const char *const FX_NAMES[FX_N] = {"ignite", "puff",   "harpoon", "clank", "lock",    "winch",
                                            "creak",  "snap",   "bump",    "alarm", "beep",    "whoosh",
                                            "boom",   "splash", "debris",  "click", "confirm", "error"};
+// The vibration of each effect: -1 = none (the engine, the debris and the alarms are too long or too frequent).
+static const int8_t FX_HAP[FX_N] = {-1,          -1,          HAPTIC_TAP,  HAPTIC_BUMP, HAPTIC_TAP, -1,
+                                    -1,          HAPTIC_HIT,  HAPTIC_BUMP, -1,          -1,         -1,
+                                    HAPTIC_BOOM, HAPTIC_BUMP, -1,          HAPTIC_TICK, HAPTIC_TAP, HAPTIC_BUMP};
+static void hap_fx(int id)
+{
+    if (id >= 0 && id < FX_N && FX_HAP[id] >= 0) {
+        haptic_play((haptic_t)FX_HAP[id]);
+    }
+}
 static void fx(int id, int vol, float rate)
 {
     if (s_demo) {
         return;
     }
+    hap_fx(id);
     tfsfx_play(id, clampi(vol, 1, 100), rate);
 }
 static void fxv(int id, int vol, float var)
@@ -172,6 +183,7 @@ static void fxv(int id, int vol, float var)
     if (s_demo) {
         return;
     }
+    hap_fx(id);
     tfsfx_play_var(id, clampi(vol, 1, 100), var);
 }
 // the engine (a deep noise) and the air (a high roar): two drones

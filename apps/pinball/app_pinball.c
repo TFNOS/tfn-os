@@ -28,6 +28,7 @@
 #include "esp_random.h"
 #include "tfn/app.h"
 #include "tfn/audio.h"
+#include "tfn/haptic.h"
 #include "tfn/board.h"
 #include "tfn/gfx.h"
 #include "tfn/imu.h"
@@ -408,14 +409,24 @@ static void voice(uint32_t ms, float f0, float f1, uint8_t wave, uint8_t vol, ui
     audio_play(&v);
 }
 
+// The vibration: not in the title demo. The flipper and the bumpers come often: a light tick.
+static void hap(haptic_t h)
+{
+    if (!s_attract) {
+        haptic_play(h);
+    }
+}
+
 static void snd_flipper(void)
 {
+    hap(HAPTIC_TICK);
     voice(40, 140, 60, W_TRI, 70, 0);
     voice(25, 900, 300, W_NOISE, 14, 120);
 }
 
 static void snd_bumper(int i)
 {
+    hap(HAPTIC_TICK);
     static const float F[3] = {1250, 1050, 1450};
     voice(60, F[i % 3], F[i % 3] * 0.45f, W_SQUARE, 20, 0);
     voice(30, 3000, 800, W_NOISE, 16, 0);
@@ -423,6 +434,7 @@ static void snd_bumper(int i)
 
 static void snd_sling(void)
 {
+    hap(HAPTIC_TICK);
     voice(45, 600, 220, W_SQUARE, 18, 0);
     voice(40, 2500, 500, W_NOISE, 18, 0);
 }
@@ -435,12 +447,14 @@ static void snd_bell(float f, uint8_t vol)
 
 static void snd_target(void)
 {
+    hap(HAPTIC_BUMP);
     voice(50, 300, 120, W_TRI, 70, 0);
     voice(30, 1800, 600, W_NOISE, 18, 0);
 }
 
 static void snd_arp(float base, int n, int step_ms, uint8_t vol)
 {
+    hap(n >= 5 ? HAPTIC_SUCCESS : HAPTIC_TAP);  // a mission, a jackpot, a multiball: more than a lock or a save
     static const float R[6] = {1.0f, 1.26f, 1.5f, 2.0f, 2.52f, 3.0f};
     for (int i = 0; i < n && i < 6; i++) {
         audio_voice_t v = {
@@ -1463,6 +1477,7 @@ static void ball_lost(ball_t *b)
         return;
     }
     voice(500, 400, 90, W_SQUARE, 18, 0);
+    hap(HAPTIC_FAIL);
     if (ball_count() + s_queue == 1 && s_multiball) {
         s_multiball = false;
         message("MULTIBALL OVER", NULL, rgb(200, 200, 255), 1.4f);

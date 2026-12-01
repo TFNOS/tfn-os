@@ -15,6 +15,7 @@
 #include <string.h>
 #include "tfn/app.h"
 #include "tfn/audio.h"
+#include "tfn/haptic.h"
 #include "jingle/jingle.h"
 // the opening of BACKGAMMON: a tavern of the Levant: an oud-like plucked line in D (a raised third), a darbuka
 static const tune_note_t BG_OPEN[] = {
@@ -291,18 +292,22 @@ static void fx(int id, int vol, float var)
 }
 static void snd_place(bool stack)
 {
+    haptic_play(HAPTIC_TAP);
     fx(stack ? FX_STACK : FX_PLACE, 80, 0.06f);
 }
 static void snd_hit(void)
 {
+    haptic_play(HAPTIC_HIT);
     fx(FX_HIT, 90, 0.05f);
 }
 static void snd_off(void)
 {
+    haptic_play(HAPTIC_TAP);
     fx(FX_OFF, 80, 0.05f);
 }
 static void snd_land(void)
 {
+    haptic_play(HAPTIC_BUMP);
     fx(FX_THROW1, 85, 0.08f);
 }
 static void snd_bad(void)
@@ -311,6 +316,7 @@ static void snd_bad(void)
 }
 static void snd_end(bool won)
 {
+    haptic_play(won ? HAPTIC_SUCCESS : HAPTIC_FAIL);
     static const float UP[4] = {523, 659, 784, 1046}, DN[4] = {392, 349, 311, 262};
     for (int i = 0; i < 4; i++) {
         voice(i * 130, 260, won ? UP[i] : DN[i], won ? UP[i] : DN[i], W_TRI, 24);

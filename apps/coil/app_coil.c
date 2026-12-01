@@ -29,6 +29,7 @@
 #define APP_ROUND_HI 2
 #endif
 #include "tfn/audio.h"
+#include "tfn/haptic.h"
 #include "jingle/jingle.h"
 #include "tfn/board.h"
 #include "tfn/gfx.h"

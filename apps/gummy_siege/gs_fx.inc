@@ -37,10 +37,18 @@ static const char *const FX_FILE[FX_N] = {
 };
 static bool s_sound = true;  // the effects (the panel item SOUND)
 static int s_fx_step;        // the hit sounds of this step (at most 4)
+// The vibration of each effect: -1 = none. The hits come from the physics: only a strong one vibrates.
+static const int8_t FX_HAP[FX_N] = {-1,          HAPTIC_BUMP, HAPTIC_BUMP,    HAPTIC_HIT,  HAPTIC_HIT,  HAPTIC_TICK,
+                                    HAPTIC_BUMP, HAPTIC_BUMP, HAPTIC_BUMP,    HAPTIC_HIT,  -1,          HAPTIC_BUMP,
+                                    HAPTIC_TICK, HAPTIC_HIT,  HAPTIC_TICK,    -1,          -1,          -1,
+                                    -1,          -1,          HAPTIC_SUCCESS, HAPTIC_FAIL, HAPTIC_TICK, HAPTIC_TICK};
 static void snd(int id, int vol, float var)
 {
     if (!s_sound || vol <= 0) {
         return;
+    }
+    if (id >= 0 && id < FX_N && FX_HAP[id] >= 0 && (vol >= 40 || id >= FX_WIN)) {
+        haptic_play((haptic_t)FX_HAP[id]);
     }
     tfsfx_play_var(id, clampi(vol, 1, 100), var);
 }
