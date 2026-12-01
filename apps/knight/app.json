@@ -1,0 +1,16 @@
+{
+ "tfn_app": 1,
+ "name": "KNIGHT",
+ "sym": "app_knight",
+ "group": "GAMES",
+ "emoji": "⚔️",
+ "icon": "icon.png",
+ "new": true,
+ "srcs": [
+  "app_knight.c"
+ ],
+ "store": {
+  "en": "A sideways pixel-art platform game on the upright board. Tilt to run, and touch to jump (hold for a higher jump). Touch in the air to swing the sword at slimes and bats. Castle halls, a boss every third level, 3 hearts.",
+  "he": "משחק פלטפורמה צדדי באמנות פיקסלים, כשהלוח זקוף. הטו כדי לרוץ וגעו כדי לקפוץ (החזיקו לקפיצה גבוהה). געו באוויר כדי לנופף בחרב על יצורי רפש ועטלפים. אולמות טירה, בוס בכל שלב שלישי ו-3 לבבות."
+ }
+}
