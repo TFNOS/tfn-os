@@ -105,6 +105,7 @@ export async function runScenario(name, fx, log = () => {}) {
     const esp = await writeWith(sc, fx, kind0, 'install', log);
     check(same(addrs(esp.writes), ex.install), 'INSTALL writes ' + ex.install.join(' '));
     check(esp.eraseAll === true && esp.resets === 1, 'INSTALL erases the flash and resets the board');
+    check((esp.watchdogResets || 0) === (ex.watchdog ? 1 : 0), 'the reset with the watchdog: ' + !!ex.watchdog);
   }
   if (ex.update) {
     const esp = await writeWith(sc, fx, kind0, 'update', log);

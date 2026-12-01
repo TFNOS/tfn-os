@@ -43,7 +43,10 @@ concurrency:
   cancel-in-progress: false
 env:
   # the kinds of a public release: the boards with a web install (site/js/boards.js "web: true")
-  KINDS: lcd349,cores3,am18,am175,watcher,tab5
+  KINDS: lcd349,cores3,am18,am175,watcher,tab5,stopwatch
+  # the kinds of the app files of the store: the release kinds with no "app_kind" in boards.json (the M5Stack
+  # StopWatch takes the apps of the am175)
+  APP_KINDS: lcd349,cores3,am18,am175,watcher,tab5
   DRY: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
 
 jobs:
@@ -149,7 +152,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        kind: [lcd349, cores3, am18, am175, watcher, tab5]
+        kind: [lcd349, cores3, am18, am175, watcher, tab5, stopwatch]
     defaults:
       run:
         shell: bash
@@ -292,7 +295,7 @@ jobs:
           . "$IDF_PATH/export.sh" > /dev/null
           for j in apps/*/app.json; do
             d=$(dirname "$j")
-            kinds=$(python3 -c "import json, sys; a = json.load(open(sys.argv[1])); want = sys.argv[2].split(','); print(','.join(k for k in want if k in a.get('kinds', want)))" "$j" "$KINDS")
+            kinds=$(python3 -c "import json, sys; a = json.load(open(sys.argv[1])); want = sys.argv[2].split(','); print(','.join(k for k in want if k in a.get('kinds', want)))" "$j" "$APP_KINDS")
             [ -n "$kinds" ] || { echo "$d: no kind of the release"; continue; }
             echo "::group::$d ($kinds)"
             python3 sdk_out/tfn-sdk/tools/tfn_app.py build "$d" --sdk sdk_out/tfn-sdk --kinds "$kinds" --out store_pkgs
@@ -312,7 +315,7 @@ jobs:
           . "$IDF_PATH/export.sh" > /dev/null
           python -c "import cryptography" || python -m pip install --quiet cryptography
           python sdk/tools/store_index.py make store_pkgs --out store_out --key "$RUNNER_TEMP/keys/store.pem" \
-            --release "$VERSION" --kinds "$KINDS" --packs packs_out | tee -a "$GITHUB_STEP_SUMMARY"
+            --release "$VERSION" --kinds "$APP_KINDS" --packs packs_out | tee -a "$GITHUB_STEP_SUMMARY"
           echo "- the store (the apps, their zips and the data packs): $(du -sm store_out | cut -f1) MB of the 1 GB of a Pages site" \
             >> "$GITHUB_STEP_SUMMARY"
           python sdk/tools/store_index.py verify store_out --pub "${{ needs.keys.outputs.store_pub }}"

@@ -2,7 +2,7 @@
 
 > A tool makes this file. Do not change it by hand. To make it again: `python sdk/tools/gen_api_doc.py`.
 
-**ABI version 1 rev 35: 1533 names.** An app file can call only these names. `sdk/tools/mk_app.py` stops when an app needs another name and writes a request for it ([raw.md](raw.md)). Inside one ABI version, the list only gets new names; each addition gives the next revision.
+**ABI version 1 rev 35: 1540 names.** An app file can call only these names. `sdk/tools/mk_app.py` stops when an app needs another name and writes a request for it ([raw.md](raw.md)). Inside one ABI version, the list only gets new names; each addition gives the next revision.
 
 The source of each entry is the public header in `main/tfn/` and the comment above the declaration. A name that only some board kinds have shows the kinds. All 5 kinds have each other name (lcd349, cores3, am18, watcher, tab5).
 
@@ -31,6 +31,7 @@ The header helpers at the end (`static inline`, for example `rgb()` and `icon_ti
 - [Other: alarm.h](#other-alarmh)
 - [Other: companion.h](#other-companionh)
 - [Other: device_guard.h](#other-device_guardh)
+- [Other: haptic.h](#other-haptich)
 - [Other: irdecode.h](#other-irdecodeh)
 - [Other: kbd.h](#other-kbdh)
 - [Other: listen.h](#other-listenh)
@@ -161,6 +162,22 @@ bool app_key_down(void);
 ```
 
 (The comment of the declarations above applies.)
+
+#### `app_keys_read`
+
+```c
+int app_keys_read(int *presses_a, int *presses_b);
+```
+
+THE TWO KEYS (an app with app_t.key = APP_KEY_TWO): the keys down now (bit 0 = KEY A / BOOT, bit 1 = KEY B) and the presses of each key since the last call (each pointer can be NULL). A board with one key: bit 1 is never set (the 1.75C: use the two halves of the screen).
+
+#### `app_keys_count`
+
+```c
+int app_keys_count(void);
+```
+
+The keys that this board gives to an app with APP_KEY_TWO: 2 = KEY A and KEY B (the StopWatch), 1 = KEY A only (the BOOT key of the 3.49), 0 = none (use the screen). An app can show the keys on the screen only when they exist.
 
 ## Graphics
 
@@ -393,6 +410,14 @@ bool input_multitouch(void);
 ```
 
 True after the panel reported two fingers at the same time. If it is false, the panel may see only one finger: a thumb that rests on the other button can hide a press.
+
+#### `input_touch_max`
+
+```c
+int input_touch_max(void);
+```
+
+The most fingers that the touch chip of this board reports at one time: 1 = one finger only (a second finger moves or hides the first point: give the second action to a key or to a later tap), 2 or more = two thumbs work.
 
 #### `input_points`
 
@@ -3230,6 +3255,42 @@ static inline int device_guard_accounts_write(const char *text, size_t len);
 
 (The comment of the declarations above applies.)
 
+## Other: haptic.h
+
+### `haptic.h`
+
+#### `haptic_play`
+
+```c
+void haptic_play(haptic_t h);
+```
+
+Play a pattern. A weaker pattern does not cut a stronger one that plays now.
+
+#### `haptic_pulse`
+
+```c
+void haptic_pulse(int ms, int strength);
+```
+
+One pulse: ms 1..2000, strength 1..100 (a part of the strength that the user set)
+
+#### `haptic_stop`
+
+```c
+void haptic_stop(void);
+```
+
+Stop the motor now.
+
+#### `haptic_ready`
+
+```c
+bool haptic_ready(void);
+```
+
+true = the board has a motor and VIBRATION is not OFF
+
 ## Other: irdecode.h
 
 ### `irdecode.h`
@@ -5768,8 +5829,11 @@ typedef struct app {
                                                 // 1:1 inside the circle (not the zoom that cuts its corners)
     bool wheel;                                 // it reads the wheel itself (input_wheel*); else the wheel
                                                 // is a left/right tilt and its button a tap in the middle
-    bool key;                                   // it reads the BOOT key of the 3.49 itself (app_key_*: a jump in
-                                                // a platform game); the key opens no CHAT in it
+    uint8_t key;                                // APP_KEY_*: it reads the keys itself. APP_KEY_BOOT: the BOOT key
+                                                // of the 3.49 (app_key_*: a jump in a platform game; the key opens no
+                                                // CHAT in it). APP_KEY_TWO: also the second key of the board (the
+                                                // StopWatch: KEY A at 10 o'clock, KEY B at 2 o'clock; app_keys_read):
+                                                // KEY B is no BACK then (BACK = the power key)
     bool run;                                   // the settings panel (sysui.h): the app runs on under the panel
                                                 // (a timer, a music tool, a call); false = it stops there, and its
                                                 // clock stops too (also true while a radio link is on: main.c)
@@ -5781,6 +5845,8 @@ typedef struct app {
 #define strlcpy tfn_host_strlcpy
 #define APP_ROUND    1
 #define APP_ROUND_HI 2
+#define APP_KEY_BOOT 1
+#define APP_KEY_TWO  3    // (the BOOT key and the second key)
 #define APP_NEEDS_BAR 0x01    // the 172 x 640 bar screen (its layout is for that shape only)
 #define APP_NEEDS_IMU 0x02    // the motion sensor (no use without it)
 ```

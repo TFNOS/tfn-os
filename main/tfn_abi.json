@@ -394,6 +394,8 @@
 "alarm_tz_get": 16,
 "alarm_tz_set": 16,
 "app_find": 26,
+"app_keys_count": 35,
+"app_keys_read": 35,
 "app_launch_arg": 4,
 "app_open_arg": 26,
 "app_screen_pocket": 10,
@@ -624,6 +626,10 @@
 "gpio_set_intr_type": 2,
 "gpio_set_level": 2,
 "gpio_set_pull_mode": 2,
+"haptic_play": 35,
+"haptic_pulse": 35,
+"haptic_ready": 35,
+"haptic_stop": 35,
 "heap_caps_get_allocated_size": 2,
 "heap_caps_get_info": 2,
 "heap_caps_get_minimum_free_size": 2,
@@ -641,6 +647,7 @@
 "i2c_new_master_bus": 2,
 "imu_linacc_phys": 35,
 "imu_velocity_phys": 35,
+"input_touch_max": 35,
 "ird_binary": 13,
 "ird_bit": 13,
 "ird_decode": 13,
@@ -2056,6 +2063,24 @@
 "watcher"
 ],
 "app_key_presses": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"app_keys_count": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"app_keys_read": [
 "am175",
 "am18",
 "cores3",
@@ -5497,6 +5522,42 @@
 "tab5",
 "watcher"
 ],
+"haptic_play": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"haptic_pulse": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"haptic_ready": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"haptic_stop": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
 "heap_caps_calloc": [
 "am175",
 "am18",
@@ -5972,6 +6033,15 @@
 "watcher"
 ],
 "input_tap_cancel": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"input_touch_max": [
 "am175",
 "am18",
 "cores3",

@@ -11,20 +11,26 @@
 
 // (the menu has APP_ROUND_HI: the frame is 466 x 466 on the AMOLED-1.75C, 412 x 412 on the Watcher; the
 // sizes below are for 412 and RS() scales them to the frame)
-#define RS(v)     ((v) * gfx_w / 412)
-#define R_SPAN    RS(150)  // px between two neighbours (at the middle)
-#define R_BIG     RS(150)  // the size of the middle tile
-#define R_SMALL   RS(72)   // the size of the tiles at one step and more
-#define R_CY      RS(200)  // the centre line of the middle tile
-#define R_TIME_Y  RS(76)   // the baseline of the time (KF_TITLE), like a watch face
-#define R_TITLE_Y RS(100)  // the baseline of the title (the name of the level, KF_LABEL)
-#define R_UP_BASE 49       // (not used: the path of the parents goes before the title)
+#define RS(v)  ((v) * gfx_w / 412)
+#define R_SPAN RS(150)  // px between two neighbours (at the middle)
+// the glide after a swipe: the speed of the finger at the release (items/s) goes on and slows down
+#define R_GLIDE_MIN   2.5f     // a slower release: no glide (the row stops at the nearest item)
+#define R_GLIDE_MAX   40.0f    // the fastest glide
+#define R_GLIDE_FRICT 1.8f     // the part of the speed that goes in each second (a glide goes about v / 1.8 items)
+#define R_GLIDE_END   1.2f     // below this speed the row goes to the nearest item
+#define R_BIG         RS(150)  // the size of the middle tile
+#define R_SMALL       RS(72)   // the size of the tiles at one step and more
+#define R_CY          RS(200)  // the centre line of the middle tile
+#define R_TIME_Y      RS(76)   // the baseline of the time (KF_TITLE), like a watch face
+#define R_TITLE_Y     RS(100)  // the baseline of the title (the name of the level, KF_LABEL)
+#define R_UP_BASE     49       // (not used: the path of the parents goes before the title)
 
 #include "mfont.h"  // (the small lines: the Rubik face is easier to read than the 8 px letters)
 #include <time.h>
 #include "alarm.h"
 #include "tz.h"
 #include "tfn/theme.h"
+#include "haptic.h"
 // the path of the parents fits in the circle at R_UP_BASE
 static bool r_up_fits(const char *s)
 {
@@ -39,6 +45,40 @@ static int s_rx0, s_rpress;  // the press: x, and the item under it (-1 = none)
 static float s_rpos0;
 static int64_t s_rdown_t;
 bool men_rhold_done;
+static float s_rvel;  // the speed of the glide (items/s; 0 = no glide)
+// the last places of the finger in a drag (a ring of R_HIST), for its speed at the release
+#define R_HIST 32
+static float s_rh_pos[R_HIST];
+static int64_t s_rh_t[R_HIST];
+static int s_rh_n;      // the samples in the ring (all of them; the index = s_rh_n % R_HIST)
+static int64_t s_rv_t;  // the time of the last sample that moved (ms)
+
+static void r_hist_add(int64_t t, float pos)
+{
+    if (s_rh_n == 0 || fabsf(pos - s_rh_pos[(s_rh_n - 1) % R_HIST]) > 0.001f) {
+        s_rv_t = t;
+    }
+    s_rh_pos[s_rh_n % R_HIST] = pos;
+    s_rh_t[s_rh_n % R_HIST] = t;
+    s_rh_n++;
+}
+
+// The speed of the finger (items/s): the move in the 100 ms before its last move (the samples after it, when the
+// finger rested at the end, do not count; a touch read and a finger step can have other rhythms).
+static float r_hist_speed(void)
+{
+    int last = s_rh_n - 1;
+    while (last > 0 && last > s_rh_n - R_HIST && s_rh_t[last % R_HIST] > s_rv_t) {
+        last--;
+    }
+    int old = last;
+    while (old > 0 && old > s_rh_n - R_HIST && s_rh_t[last % R_HIST] - s_rh_t[(old - 1) % R_HIST] <= 100) {
+        old--;
+    }
+    const int64_t dt = s_rh_t[last % R_HIST] - s_rh_t[old % R_HIST];
+    return dt >= 20 ? (s_rh_pos[last % R_HIST] - s_rh_pos[old % R_HIST]) * 1000.0f / (float)dt : 0;
+}
+static bool s_rcaught;  // this touch stopped a glide: its tap opens nothing
 
 static int rlevel_slot(void)
 {
@@ -78,6 +118,7 @@ void men_r_level_changed(int from_level)
     men_r_clamp();
     men_rpos = (float)men_rsel;
     men_rtouch = men_rdrag = false;
+    s_rvel = 0;
 }
 
 // The menu opens again (from an app): the item stays, the animation starts there.
@@ -86,6 +127,7 @@ void men_r_enter(void)
     men_r_clamp();
     men_rpos = (float)men_rsel;
     men_rtouch = men_rdrag = false;
+    s_rvel = 0;
 }
 
 static void r_select(int i)
@@ -98,6 +140,7 @@ static void r_select(int i)
     }
     if (i != men_rsel) {
         sfx_tone(2400, 2400, 6, W_SQUARE, 18);
+        haptic_ui();  // (a tick of the motor at each step: TOUCH VIBRATION)
     }
     men_rsel = i;
     s_rsel_of[rlevel_slot()] = i;
@@ -150,6 +193,10 @@ void men_round_input(const input_event_t *ev)
         s_rpos0 = men_rpos;
         s_rdown_t = ev->t_ms;
         s_rpress = r_item_at(ev->x, ev->y);
+        s_rcaught = fabsf(s_rvel) > R_GLIDE_END;  // (a touch stops the glide)
+        s_rvel = 0;
+        s_rh_n = 0;
+        r_hist_add(ev->t_ms, men_rpos);
         break;
     case IN_MOVE:
         if (!men_rtouch) {
@@ -167,14 +214,23 @@ void men_round_input(const input_event_t *ev)
                 men_rpos = men_n_items - 0.6f;
             }
             r_select((int)roundf(men_rpos));
+            r_hist_add(ev->t_ms, men_rpos);
         }
         break;
     case IN_UP:
         men_rtouch = false;
+        // a fast release (the finger moved in the last 120 ms; the release comes 40 ms after the last contact): the
+        // row glides on
+        if (men_rdrag && ev->t_ms - s_rv_t < 120) {
+            const float v = r_hist_speed();
+            if (fabsf(v) >= R_GLIDE_MIN) {
+                s_rvel = v > R_GLIDE_MAX ? R_GLIDE_MAX : v < -R_GLIDE_MAX ? -R_GLIDE_MAX : v;
+            }
+        }
         break;
     case IN_TAP: {
         // the tile under the mean point of the touch (the edge of a thumb touches first: not the point of IN_DOWN)
-        if (men_rdrag || men_rhold_done) {
+        if (men_rdrag || men_rhold_done || s_rcaught) {
             break;
         }
         int i = r_item_at(ev->x, ev->y);
@@ -194,6 +250,7 @@ void men_round_update(int64_t now, float dt)
 {
     int d = input_wheel();
     if (d && men_n_items) {
+        s_rvel = 0;
         r_select(men_rsel + d);
     }
     if (input_wheel_presses() && men_n_items) {
@@ -214,7 +271,20 @@ void men_round_update(int64_t now, float dt)
             return;
         }
     }
-    if (!men_rtouch) {
+    if (!men_rtouch && s_rvel != 0) {
+        // the glide: the row rolls on, each item gives its tick, the speed goes down; at the ends it stops
+        men_rpos += s_rvel * dt;
+        const float f = R_GLIDE_FRICT * dt;
+        s_rvel *= 1.0f - (f > 0.9f ? 0.9f : f);
+        if (men_rpos <= 0 || men_rpos >= men_n_items - 1) {
+            men_rpos = men_rpos <= 0 ? 0 : (float)(men_n_items - 1);
+            s_rvel = 0;
+        }
+        if (fabsf(s_rvel) < R_GLIDE_END) {
+            s_rvel = 0;  // (the next frames go to the nearest item)
+        }
+        r_select((int)roundf(men_rpos));
+    } else if (!men_rtouch) {
         float k = 14.0f * dt;
         men_rpos += (men_rsel - men_rpos) * (k > 1 ? 1 : k);
     }

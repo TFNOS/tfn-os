@@ -88,15 +88,16 @@ void con_key(char *cmd)
 {
     // tests: the BOOT key of the 3.49 down for ms ("key 80"; main.c: a press for an app with app_t.key, else a
     // hold of 700 ms opens CHAT); "key pwr 80": the PWR key (main_keys.c)
-    extern int64_t g_vkey_until_ms, g_vpwr_until_ms;
+    // "key b 80": KEY B of an app with APP_KEY_TWO (main_keys.c)
+    extern int64_t g_vkey_until_ms, g_vpwr_until_ms, g_vkeyb_until_ms;
     char *a = strtok(NULL, " \t\r\n");
-    const bool pwr = a && !strcmp(a, "pwr");
-    if (pwr) {
+    const bool pwr = a && !strcmp(a, "pwr"), kb = a && !strcmp(a, "b");
+    if (pwr || kb) {
         a = strtok(NULL, " \t\r\n");
     }
     const int ms = a ? atoi(a) : 80;
-    *(pwr ? &g_vpwr_until_ms : &g_vkey_until_ms) = esp_timer_get_time() / 1000 + ms;
-    ESP_LOGI(TAG, "%s key down for %d ms", pwr ? "PWR" : "BOOT", ms);
+    *(pwr ? &g_vpwr_until_ms : kb ? &g_vkeyb_until_ms : &g_vkey_until_ms) = esp_timer_get_time() / 1000 + ms;
+    ESP_LOGI(TAG, "%s key down for %d ms", pwr ? "PWR" : kb ? "KEY B" : "BOOT", ms);
 }
 
 // "finger2", "fmove2"

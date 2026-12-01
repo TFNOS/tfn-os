@@ -193,11 +193,16 @@ def check_lists(kinds):
     walk(apps)
     for k in sorted(used - names):
         fault('main/apps.json: the kind %s is not in boards.json' % k)
-    # the full lists: the same set as boards.json
+    # the full lists of the APP kinds: the set of boards.json with no kind that takes the apps of another kind
+    # ("app_kind": the M5Stack StopWatch takes the apps of the am175)
+    app_names = {k for k in names if not kinds[k].get('app_kind')}
+    for k in sorted(names - app_names):
+        if kinds[k]['app_kind'] not in app_names:
+            fault('boards.json %s: app_kind %s is not an app kind' % (k, kinds[k]['app_kind']))
     for rel, name in (('sdk/tools/abi_gen.py', 'KINDS'), ('sdk/tools/mk_app.py', 'KINDS')):
         v = py_assign(rel, name)
-        if v is not None and set(v) != names:
-            fault('%s %s %s is not the set of boards.json %s' % (rel, name, sorted(v), sorted(names)))
+        if v is not None and set(v) != app_names:
+            fault('%s %s %s is not the set of boards.json %s' % (rel, name, sorted(v), sorted(app_names)))
     check_os_lists(kinds, names)
 
 
@@ -262,7 +267,7 @@ def check_release(kinds):
 def check_os_lists(kinds, names):
     """The kinds of main/CMakeLists.txt, main/tfn/board.h and site/js/boards.js."""
     cm = set(re.findall(r'set\(arcade_kind (\w+)\)', text('main/CMakeLists.txt')))
-    if cm != names:
+    if cm != {k for k in names if not kinds[k].get('app_kind')}:  # (a kind with app_kind builds the app list of it)
         fault('main/CMakeLists.txt arcade_kind %s is not the set of boards.json' % sorted(cm))
     bh = set(re.findall(r'boards/(\w+)/board_caps\.h', text('main/tfn/board.h')))
     if bh != names:

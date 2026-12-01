@@ -33,6 +33,12 @@ export const SCENARIOS = {
     console: otaLine('am175', '1.0.79'), usb: NATIVE, rom: S3_32, table: 'same',
     expect: { kind: 'am175', candidates: ['am175'], canUpdate: true, update: UPDATE2, install: INSTALL4 },
   },
+  'tfn-stopwatch': {
+    label: 'TFN OS on a StopWatch (console answers; the watchdog starts it again)',
+    console: otaLine('stopwatch', '1.0.79'), usb: NATIVE, rom: S3_16, table: 'same',
+    expect: { kind: 'stopwatch', candidates: ['stopwatch'], canUpdate: true, update: UPDATE2, install: INSTALL4,
+      watchdog: true },
+  },
   'tfn-other-table': {
     label: 'TFN OS on a CoreS3 with an old partition table',
     console: otaLine('cores3', '1.0.40'), usb: NATIVE, rom: S3_16, table: 'other',
@@ -46,12 +52,12 @@ export const SCENARIOS = {
   'protected': {
     label: 'A board in the protected mode',
     console: 'ADMIN REQUIRED\r\n', usb: NATIVE, rom: S3_16, table: null,
-    expect: { candidates: ['lcd349', 'cores3', 'am18'], canUpdate: false, install: INSTALL4 },
+    expect: { candidates: ['lcd349', 'cores3', 'am18', 'stopwatch'], canUpdate: false, install: INSTALL4 },
   },
   'rom-s3-16': {
     label: 'No TFN OS: ESP32-S3, 16 MB, native USB',
     console: null, usb: NATIVE, rom: S3_16, table: null,
-    expect: { candidates: ['lcd349', 'cores3', 'am18'], canUpdate: false, install: INSTALL4 },
+    expect: { candidates: ['lcd349', 'cores3', 'am18', 'stopwatch'], canUpdate: false, install: INSTALL4 },
   },
   'rom-s3-32-native': {
     label: 'No TFN OS: ESP32-S3, 32 MB, native USB',

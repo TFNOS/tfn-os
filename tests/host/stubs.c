@@ -35,6 +35,10 @@ int sim_key_presses;
 bool sim_key_down;
 int app_key_presses(void) { int n = sim_key_presses; sim_key_presses = 0; return n; }
 bool app_key_down(void) { return sim_key_down; }
+int sim_keys_count = 1, sim_touch_max = 2;  // (a test sets them: the StopWatch = 2 keys, 1 finger)
+int app_keys_count(void) { return sim_keys_count; }
+int input_touch_max(void) { return sim_touch_max; }
+int app_keys_read(int *pa, int *pb) { if (pa) *pa = app_key_presses(); if (pb) *pb = 0; return sim_key_down ? 1 : 0; }
 void sfx_tone(uint16_t a, uint16_t b, uint16_t d, wave_t w, uint8_t v) { n_sfx++; }
 void audio_set_mute(bool m) {}
 bool audio_muted(void) { return false; }
@@ -980,3 +984,10 @@ __attribute__((weak)) bool link_in_use(void) { return false; }
 __attribute__((weak)) void board_touch_log(bool on) { (void)on; }
 __attribute__((weak)) int board_touch_reports(touch_rep_t *out, int max) { (void)out; (void)max; return 0; }
 __attribute__((weak)) int board_touch_read_len_get(void) { return 0; }
+
+// the vibration (tfn/haptic.h): the PC has no motor (weak: a test can give its own)
+#include "tfn/haptic.h"
+__attribute__((weak)) void haptic_play(haptic_t h) { (void)h; }
+__attribute__((weak)) void haptic_pulse(int ms, int strength) { (void)ms; (void)strength; }
+__attribute__((weak)) void haptic_stop(void) {}
+__attribute__((weak)) bool haptic_ready(void) { return false; }

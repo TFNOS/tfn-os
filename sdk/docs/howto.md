@@ -719,6 +719,26 @@ file thus needs a new ABI name (raw.md section 6) and a firmware release first.
   The MIDI source folders are READ ONLY: copy what you need into the work folder.
 - A test of the music: no late music blocks in the board log (the music task logs a late block).
 
+### 5.1 The vibration (tfn/haptic.h, ABI rev 35)
+
+A board with a vibration motor (`BOARD_HAPTIC`: the M5Stack StopWatch) vibrates; on the other boards each call does
+nothing, so a game calls the same names on all boards. The user sets the strength in SETUP (VIBRATION: OFF, LIGHT,
+NORMAL, STRONG) and the ticks of the UI (TOUCH VIBRATION).
+
+- The system vibrates by itself for the effects of `sfx_play(SFX_*)` (a bump, a crash, a win, a loss ...), the clicks
+  of `sfx_ui()`, the alerts of `audio_alert()` (the notices, the alarms, the timers) and the keys of the board. A game
+  that uses only `sfx_play` needs no more work.
+- A game with its own effects (`libs/tfsfx`, samples) calls `haptic_play(HAPTIC_*)` at the same place as the sound of
+  an event: `HAPTIC_TICK` (a coin, a small step), `HAPTIC_TAP` (a placed piece, a shot), `HAPTIC_BUMP` (a landing, a
+  wall), `HAPTIC_HIT` (a hit on the player), `HAPTIC_BOOM` (an explosion, a crash), `HAPTIC_SUCCESS` (a goal, a level
+  done), `HAPTIC_FAIL` (the end of a life or of the game). Put the map in the one sound function of the game (an
+  effect id -> a pattern), not at each call.
+- `haptic_pulse(ms, strength)` gives one pulse (a rumble that follows the speed of a car: a short pulse each 100 ms).
+- Do not vibrate on frequent events (each frame, each step of a walk, a tick of a clock): a vibration must mean
+  something. A weaker pattern does not cut a stronger one that plays.
+- The console: `hap <0..9>` plays a pattern, `hap p <ms> <strength>` a pulse, `hap lvl <0..3>` the level; `quiet 1`
+  stops the motor too.
+
 ---
 
 ## 6. The data pack on the SD card

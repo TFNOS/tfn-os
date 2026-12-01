@@ -71,6 +71,9 @@ void input_ends(input_end_t out[2]);
 // True after the panel reported two fingers at the same time. If it is false, the
 // panel may see only one finger: a thumb that rests on the other button can hide a press.
 bool input_multitouch(void);
+// The most fingers that the touch chip of this board reports at one time: 1 = one finger only (a second finger moves
+// or hides the first point: give the second action to a key or to a later tap), 2 or more = two thumbs work.
+int input_touch_max(void);
 
 // The touch points now (physical coordinates, up to max, the panel gives 2 at most).
 // For screens with many buttons at once (the gamepad). Returns the count.

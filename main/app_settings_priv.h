@@ -11,6 +11,7 @@
 #include "esp_timer.h"
 #include "app.h"
 #include "audio.h"
+#include "haptic.h"
 #include "board.h"
 #include "bt_pad.h"
 #include "gfx.h"
@@ -218,6 +219,8 @@ enum {
     R_BRIGHT,
     R_SOUND,
     R_UISND,
+    R_HAPTIC,  // VIBRATION: OFF / LIGHT / NORMAL / STRONG (haptic.h; only a board with a motor)
+    R_HAPUI,   // TOUCH VIBRATION: the ticks of the UI
     R_USBSND,
     R_ROTATE,
     R_LANG,
@@ -290,7 +293,9 @@ enum {
     CTRL_PUB,
     CTRL_POOL,
     CTRL_STORE,
-    CTRL_STANDBY
+    CTRL_STANDBY,
+    CTRL_HAPTIC,
+    CTRL_HAPUI
 };
 
 // pages

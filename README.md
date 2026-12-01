@@ -25,7 +25,7 @@ build.
 
 ## The boards
 
-One source tree builds TFN OS for six board kinds. `boards/<kind>/board_caps.h` tells what each board has.
+One source tree builds TFN OS for seven board kinds of the release. `boards/<kind>/board_caps.h` tells what each board has.
 
 | Kind | Board | Chip | Screen |
 |---|---|---|---|
@@ -35,6 +35,7 @@ One source tree builds TFN OS for six board kinds. `boards/<kind>/board_caps.h` 
 | `am175` | Waveshare ESP32-S3-Touch-AMOLED-1.75C | ESP32-S3 | 466 x 466 round AMOLED |
 | `watcher` | Seeed SenseCAP Watcher | ESP32-S3 | 412 x 412 round, a wheel |
 | `tab5` | M5Stack Tab5 | ESP32-P4 | 720 x 1280 |
+| `stopwatch` | M5Stack StopWatch | ESP32-S3 | 466 x 466 round AMOLED (it takes the apps of `am175`) |
 
 [docs/headers.md](docs/headers.md) gives the extension connectors of each board. To add a board kind, read
 [docs/board_guide.md](docs/board_guide.md).

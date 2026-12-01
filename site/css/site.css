@@ -470,6 +470,40 @@ code {
   background: repeating-linear-gradient(180deg, #8b90a6 0 calc(0.6 * var(--mm)), #5d6178 0 calc(1.2 * var(--mm)));
 }
 
+/* the M5Stack StopWatch: a round case of 52 mm, the 1.75 in panel of the AMOLED-1.75C, KEY A at 10 o'clock and KEY B
+   at 2 o'clock */
+.dev-stopwatch {
+  --bw: 52;
+  --bh: 52;
+  --br: 26;
+  --sw: 44.45;
+  --sh: 44.45;
+  --sx: 3.78;
+  --sy: 3.78;
+  --sr: 22.3;
+}
+
+.dev-stopwatch .dev-body::before,
+.dev-stopwatch .dev-body::after {
+  content: '';
+  position: absolute;
+  top: calc(9.5 * var(--mm));
+  width: calc(2.2 * var(--mm));
+  height: calc(6 * var(--mm));
+  border-radius: calc(0.9 * var(--mm));
+  background: #9aa0b5;
+}
+
+.dev-stopwatch .dev-body::before {
+  left: calc(2.2 * var(--mm));
+  rotate: -60deg;
+}
+
+.dev-stopwatch .dev-body::after {
+  right: calc(2.2 * var(--mm));
+  rotate: 60deg;
+}
+
 .dev-tab5 {
   --bw: 128;
   --bh: 83;

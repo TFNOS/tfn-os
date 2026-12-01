@@ -15,6 +15,8 @@
 #include "../../boards/am18/board_caps.h"
 #elif CONFIG_TFN_TARGET_WATCHER
 #include "../../boards/watcher/board_caps.h"
+#elif CONFIG_TFN_TARGET_STOPWATCH
+#include "../../boards/stopwatch/board_caps.h"
 #elif CONFIG_TFN_TARGET_AMOLED175
 #include "../../boards/am175/board_caps.h"
 #elif CONFIG_TFN_TARGET_CROW7

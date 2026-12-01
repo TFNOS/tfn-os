@@ -724,6 +724,7 @@ static void frame_end(int64_t t)
         s_backlight_on = true;
     }
 
+    mai_keys_two_poll(t);  // (first: an app with APP_KEY_TWO takes KEY B from the PWR key)
     mai_pwr_key_poll(t);
     mai_boot_key_poll(t);
     listen_tick(t);  // (the end of a talk-key turn: the command, the answer)

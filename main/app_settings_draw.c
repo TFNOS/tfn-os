@@ -447,9 +447,26 @@ static void row_about(int y, char *buf, size_t bsz)
     gfx_text(x2, y + 38, buf, 1, set_c_dim);
 }
 
+// VIBRATION (the level) and TOUCH VIBRATION (the ticks of the menus): the boards with a motor (BOARD_HAPTIC)
+static void row_haptic(int r, int y, int cy)
+{
+    static const char *const L[4] = {"OFF", "LIGHT", "NORMAL", "STRONG"};
+    if (r == R_HAPTIC) {
+        row_text(y, "VIBRATION", "GAMES, NOTICES, ALARMS, KEYS", set_c_dim, SUB_R);
+        button(RIGHT_X, cy, RIGHT_W, CTL_H, L[haptic_level()], 1, set_active == CTRL_HAPTIC, haptic_level() > 0);
+    } else {
+        row_text(y, "TOUCH VIBRATION", "A TICK AT EACH CLICK OF THE MENUS", set_c_dim, SUB_R);
+        toggle(cy, haptic_ui_on(), set_active == CTRL_HAPUI);
+    }
+}
+
 // the rows with a button at the right that opens a page or changes one setting
 static void row_open(int r, int y, int cy, char *buf, size_t bsz)
 {
+    if (r == R_HAPTIC || r == R_HAPUI) {
+        row_haptic(r, y, cy);
+        return;
+    }
     if (r == R_DEV) {
         row_dev(y, cy);
         return;
@@ -562,6 +579,8 @@ static void draw_row(int i, int64_t now)
     case R_FRIENDS:
         row_friends(y, cy, buf, sizeof(buf));
         break;
+    case R_HAPTIC:
+    case R_HAPUI:
     case R_DEV:
     case R_NOTIFY:
     case R_STANDBY:
@@ -830,9 +849,32 @@ static void row_about(int y, char *buf, size_t bsz)
     gfx_text(TEXT_X, y + a0 + 4 * ap, buf, 1, set_c_dim);
 }
 
+// VIBRATION (the level) and TOUCH VIBRATION (the ticks of the menus): the boards with a motor (BOARD_HAPTIC)
+static void row_haptic(int r, int y, int cy)
+{
+    static const char *const L[4] = {"OFF", "LIGHT", "NORMAL", "STRONG"};
+    const bool lv = r == R_HAPTIC;
+    gfx_text(TEXT_X, y + 6, lv ? "VIBRATION" : "TOUCH VIBRATION", 2, set_c_text);
+    gfx_text(TEXT_X, cy + 10, lv ? "GAMES, NOTICES," : "A TICK AT EACH", 1, set_c_dim);
+    gfx_text(TEXT_X, cy + 22, lv ? "ALARMS, KEYS" : "CLICK OF THE MENUS", 1, set_c_dim);
+    if (lv) {
+        button(RIGHT_X, cy, RIGHT_W, CTL_H, L[haptic_level()], 1, set_active == CTRL_HAPTIC, haptic_level() > 0);
+    } else {
+        toggle(cy, haptic_ui_on(), set_active == CTRL_HAPUI);
+    }
+}
+
 // the rows with a button at the right that opens a page or changes one setting
 static void row_open(int r, int y, int cy, char *buf, size_t bsz)
 {
+    if (r == R_HAPTIC || r == R_HAPUI) {
+        row_haptic(r, y, cy);
+        return;
+    }
+    if (r == R_TEMP || r == R_MEM) {
+        (r == R_TEMP ? row_temp : row_mem)(y, cy, buf, bsz);
+        return;
+    }
     (r == R_PUB       ? row_pub
      : r == R_POOL    ? row_pool
      : r == R_STORE   ? row_store
@@ -953,6 +995,10 @@ static void draw_row(int i, int64_t now)
     case R_FRIENDS:
         row_friends(y, cy, buf, sizeof(buf));
         break;
+    case R_HAPTIC:
+    case R_HAPUI:
+    case R_TEMP:
+    case R_MEM:
     case R_NOTIFY:
     case R_STANDBY:
     case R_PUB:
@@ -983,10 +1029,6 @@ static void draw_row(int i, int64_t now)
         snprintf(buf, sizeof(buf), "SENSOR %.2f G", (double)imu_raw_g());
         note(y, buf, set_c_dim);
         ascale_ctl(y, cy);
-        break;
-    case R_TEMP:
-    case R_MEM:
-        (r == R_TEMP ? row_temp : row_mem)(y, cy, buf, sizeof(buf));
         break;
     default:
         row_about(y, buf, sizeof(buf));
