@@ -72,7 +72,7 @@ The core has these groups of files:
 | The console | `main/console.c` (the command table) and `main/console_*.c` (the commands) |
 | The update | `main/ota.c` |
 | The runtime of the app packages | `main/tfn_app.c`, `main/tfn_load.c`, `main/tfn_install.c`, `main/tfn_scan.c`, `main/tfn_icons.c`, `main/tfn_watch.c`, `main/tfn_store.c`, `main/tfn_web.c` |
-| The system apps | `main/app_menu.c` (with `main/menu_*.c`), `main/app_settings.c` (SETUP), `main/app_files.c` (FILES), `main/app_store.c` (STORE), `main/app_gamepad.c`, `main/app_walkie.c` |
+| The system apps | `main/app_menu.c` (with `main/menu_*.c`), `main/app_settings.c` (SETUP), `main/app_files.c` (FILES), `main/app_store.c` (STORE) |
 
 `main/apps.json` is the one list of the apps and of the core files. `main/apps_gen.py` reads it at each CMake
 configure and writes the lists of the build into the build folder. Do not edit the made lists by hand.
@@ -90,7 +90,9 @@ The colours of the system screens have names in `main/tfn/theme.h`.
 
 - `libs/<module>/` holds the code that more than one app uses: for example `libs/tfsfx` (the MP3 effects),
   `libs/tfnet` (HTTP and JSON for the apps), `libs/tfphys` (the physics), `libs/zimread` and `third_party/zstd` (the offline
-  ZIM reader), `libs/kscroll` (the momentum scroll).
+  ZIM reader), `libs/kscroll` (the momentum scroll). A module is in the firmware (its names are ABI names), or it is an
+  app module (`"app": true` in `main/apps.json`: `tfphys`, `zimread`, `zstd` ...): each app file that uses it has
+  its code.
 - `apps/<app>/` holds one app: its sources, its `store.json` (the text of the store) and its tools.
 
 An app is built in (it is in the firmware) or it is an app package (the board installs it from the store or from a

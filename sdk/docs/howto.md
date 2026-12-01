@@ -72,9 +72,11 @@ ask for an ABI name ([raw.md](raw.md)).
 - `new`: `true` puts the app at the front of its group with the NEW pill. New games and games in progress go
   first. Keep it until the game is done.
 - `srcs`: the own files of the app (the `.c` files only; the `.inc` files come in by `#include`).
-- `uses`: the shared modules of `libs/` (the `modules` part of the file lists them). The firmware build and the host
-  tests compile them, but `mk_app.py` does NOT compile them into an app file. A module whose names are in the ABI
-  (`midi_bg`, `duo`, `instr`, `drumkit`, `tfsfx`, `tfphys`, `tfnet`, `tfmqtt`, `zimread`, `zstd`) needs nothing more:
+- `uses`: the shared modules of `libs/` (the `modules` part of the file lists them). The host tests compile them. A
+  firmware module is in the firmware build, and `mk_app.py` does NOT compile it into an app file. An app module
+  (`"app": true`: `tfphys`, `tfmqtt`, `zimread`, `zstd`, `sdrdsp`, `strokefont`, `toon`, `scn`) is not in the
+  firmware: `mk_app.py` compiles its sources into the app file (`"libs"` of `app.json`). A module whose names are in
+  the ABI (`midi_bg`, `duo`, `instr`, `drumkit`, `tfsfx`, `tfnet`) needs nothing more:
   include its `.h` file in the SDK form (`#include "midi_bg/midi_bg.h"`, not `"../../libs/midi_bg/midi_bg.h"` and
   not `"midi_bg.h"`: CI checks it). A lib whose names are not in the ABI (for example `kscroll`) is a header or a source that the app
   compiles itself, only for the app file build:
@@ -342,7 +344,8 @@ glows, soft shadows, a light that changes.
 
 `libs/toon` draws puppets (a big head, noodle arms, gloves, squash and stretch) into a low-resolution buffer, with
 a stage and a VHS filter. A new puppet is a set of shapes and a pose table in C. Use it for a cartoon fighter or a
-cartoon cast. The camera check `cam_check.c` (FIGHT) proves that the zoom never hides the action.
+cartoon cast. It is an app module, not a part of the firmware: write `"uses": ["toon"]` in `main/apps.json`, and the
+app file gets its code (`"libs"` in `app.json`). The camera check `cam_check.c` (FIGHT) proves that the zoom never hides the action.
 
 ### 3.3 Class C: code-drawn quest scenes
 
@@ -658,7 +661,7 @@ a pin (`libs/rfpulse`) and the decoders (`libs/rfdecode`, `libs/irdecode`, pure 
 
 ### 4.9 Two boards
 
-**Copy:** `apps/pong` (`NET_*` code), `apps/rally`, `main/app_walkie.c` (a firmware app).
+**Copy:** `apps/pong` (`NET_*` code), `apps/talkie` (the voice between two boards).
 
 - `net2.h`: the lobby (each board sends HELLO; the faster board is the HOST), the state packets of the HOST, the
   inputs of the CLIENT in the time of the HOST, the effect events. Only friends pair (SETTINGS > FRIENDS).

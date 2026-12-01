@@ -94,3 +94,6 @@ void app_standby_hold(bool on);
 // false on a board without the key, and in an app without app_t.key)
 int app_key_presses(void);
 bool app_key_down(void);
+
+// The app that is open now.
+const app_t *app_current(void);

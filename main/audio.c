@@ -744,7 +744,7 @@ void audio_drone(int ch, float hz, int vol, wave_t wave)
     s_drone[ch].wave = (uint8_t)wave;
 }
 
-// ---------------------------------------------------------------- the voice stream (WALKIE)
+// ---------------------------------------------------------------- the voice stream (TALKIE)
 #define STREAM_N 12288  // about 0.5 s
 static int16_t *s_stream;
 static volatile uint32_t s_st_w, s_st_r;  // write and read counts (the ring: modulo STREAM_N)

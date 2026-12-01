@@ -1,7 +1,7 @@
 # The pool manager `poolmgr`
 
 `poolmgr` keeps a POOL of TFN OS boards from one computer (Windows, macOS, Linux or a Raspberry Pi). A pool is a group
-of up to 16 boards that trust each other: the members find each other on the LAN, the games for 2 boards and WALKIE
+of up to 16 boards that trust each other: the members find each other on the LAN, the games for 2 boards and TALKIE
 work between them, and the packets of other boards do not get in. [pools.md](pools.md) tells how a pool works on the
 boards.
 
@@ -194,7 +194,7 @@ because it has the only copy of the old request keys of the boards that did not 
    poolmgr service install
    ```
 
-Now the members are friends: the games for 2 boards and WALKIE pair at once. Each board that had no web password has
+Now the members are friends: the games for 2 boards and TALKIE pair at once. Each board that had no web password has
 a new random one: `poolmgr webpass show <member>` prints it. A board with a web password of its own keeps it.
 
 ## 4. The commands
@@ -474,7 +474,7 @@ not open the board, do `poolmgr webpass new <name>` again.
 
 ## 6. The friends
 
-The games for 2 boards and WALKIE pair only with friends ([user_guide.md](user_guide.md), section 8.1). The members of
+The games for 2 boards and TALKIE pair only with friends ([user_guide.md](user_guide.md), section 8.1). The members of
 a pool are not friends by themselves. `poolmgr` makes them friends:
 - `adopt` makes the new member a friend of each other member, and each other member a friend of it.
 - `poolmgr friends` makes each member a friend of each other member (all pairs).
@@ -902,7 +902,7 @@ The folder `pool/` has the form of the pool tool ([pools.md](pools.md), section 
 - The channel in `config.json` is a copy that `init` makes. `poolmgr channel <channel.json>` changes it (section
   2.3).
 - No command sets `"auto_update"`: edit `config.json` of the data folder.
-- The program is not a link peer: it sends no beacon, and it has no WALKIE, no TALKIE and no inbox.
-- Not in this version: WALKIE, TALKIE and the inbox through the program; the screen picture of a board; a web page;
+- The program is not a link peer: it sends no beacon, and it has no TALKIE and no inbox.
+- Not in this version: TALKIE and the inbox through the program; the screen picture of a board; a web page;
   Docker; profiles and required apps; a VPN for a far board; friends across two pools; a pool with no computer (one
   board as the admin); the store of one pool for other pools.

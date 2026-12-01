@@ -516,7 +516,7 @@ void audio_mic_record(int16_t *buf, uint32_t max) { rec_buf = buf; rec_max = max
 void audio_mic_record_stop(void) { rec_buf = NULL; }
 bool audio_mic_recording(void) { return rec_buf != NULL; }
 uint32_t audio_mic_recorded(void) { return rec_n; }
-// the microphone tap and the voice stream (WALKIE): a test calls sim_mic_tap; the stream counts
+// the microphone tap and the voice stream (TALKIE): a test calls sim_mic_tap; the stream counts
 void (*sim_mic_tap)(const int16_t *s, int n);
 int sim_stream_fill, sim_stream_total, sim_stream_peak;
 void audio_mic_tap(void (*cb)(const int16_t *s, int n)) { sim_mic_tap = cb; }
@@ -524,7 +524,7 @@ void audio_mic_web(void (*cb)(const int16_t *s, int n)) { (void)cb; }
 void audio_out_tap(void (*cb)(const int16_t *s, int n)) { (void)cb; }
 void audio_speaker_off(bool off) { (void)off; }
 bool web_audio_active(void) { return false; }
-// WALKIE: the LAN and the system layer (weak: a test can give its own)
+// TALKIE: the LAN and the system layer (weak: a test can give its own)
 #include "lan.h"
 __attribute__((weak)) int lan_peers(lan_peer_t *out, int max) { (void)out; (void)max; return 0; }
 __attribute__((weak)) bool lan_send_call(const uint8_t to[6], uint8_t op) { (void)to; (void)op; return false; }

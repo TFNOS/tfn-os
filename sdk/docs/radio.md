@@ -22,8 +22,8 @@ libs/sdrdsp/sdr_fft the FFT and the windows (a leaf of the math: the demo source
 
 - The app writes only the model. The engine task reads the model, makes a new plan when the model changes, and writes
   the traces and the history under one lock. The views only read.
-- The modules `rfsrc`, `sdrdsp` and `sdrfft` are in each firmware (all modules are). Their public names are free ABI
-  names, except the names that reach the radio: `rfsrc_enum`, `rfsrc_find`, `rfsrc_native` and the `rfn_*` names that
+- The modules `rfsrc` and `sdrfft` are in each firmware. `sdrdsp` is an app module: the app file has its code
+  (`"libs"` of `app.json`). The public names of `rfsrc` and `sdrfft` are free ABI names, except the names that reach the radio: `rfsrc_enum`, `rfsrc_find`, `rfsrc_native` and the `rfn_*` names that
   change the radio have the permission class `radio.rx` ("LISTENS TO THE RADIO (THE BOARD RESTARTS WITH NO WIFI)").
 
 ## 2. The contract of a source (`rfsrc.h`)

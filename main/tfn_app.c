@@ -583,10 +583,9 @@ static int32_t tfn_wifi_capture_end(void)
     tfa_capture_owner = -1;
     return err;
 }
-// The modules tfsfx and tfphys are in the firmware (ABI names): what they hold is not in the set of the app. So the
-// loader notes the app of the last tfsfx_load (its unload calls tfsfx_free: the loader task of tfsfx must not read the
-// names or the data of an app that went), and the memory that tp_init gets goes into the set of the app (the unload
-// frees it when the app did not call tp_free).
+// The module tfsfx is in the firmware (ABI names): what it holds is not in the set of the app. So the loader notes the
+// app of the last tfsfx_load (its unload calls tfsfx_free: the loader task of tfsfx must not read the names or the
+// data of an app that went).
 int tfa_sfx_owner;  // (the slot of that app + 1; 0 = none: no .data, the variable is in PSRAM)
 static void tfn_tfsfx_load(const char *dir, const char *const *names, int n, uint8_t group)
 {
@@ -604,21 +603,6 @@ static void tfn_tfsfx_load_mem(const uint8_t *const *data, const uint32_t *len, 
     }
     tfsfx_load_mem(data, len, names, n, group);
     tfa_sfx_owner = tfa_owner + 1;
-}
-static tp_world_t *tfn_tp_init(const tp_world_def_t *d)
-{
-    tp_world_t *w = tp_init(d);
-    if (w && w->own_mem) {
-        own_add(w->mem);
-    }
-    return w;
-}
-static void tfn_tp_free(tp_world_t *w)
-{
-    if (w && w->own_mem) {
-        own_del(w->mem);
-    }
-    tp_free(w);
 }
 static const struct {
     const char *name;
@@ -645,8 +629,6 @@ static const struct {
         {"vTaskDeleteWithCaps", tfn_vTaskDeleteWithCaps},
         {"tfsfx_load", tfn_tfsfx_load},
         {"tfsfx_load_mem", tfn_tfsfx_load_mem},
-        {"tp_init", tfn_tp_init},
-        {"tp_free", tfn_tp_free},
 };
 
 // true when a task of the app in slot j still runs

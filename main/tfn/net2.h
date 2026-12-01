@@ -79,3 +79,9 @@ bool net2_lobby_tap(int x, int y);
 bool net2_lobby_accept(const uint8_t mac[6]);
 bool net2_lobby_choosing(void);
 void net2_draw_lost(int64_t now);
+
+bool net2_failed(void);  // the radio did not start
+// The last N2_EV_LOST came from a BYE (the other board ended the link), not from a time out.
+bool net2_last_bye(void);
+// The MAC of the other board (while paired).
+const uint8_t *net2_peer(void);

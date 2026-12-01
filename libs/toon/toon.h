@@ -65,6 +65,9 @@ void t_srect(int x, int y, int w, int h, tcol_t c);
 void t_mask_begin(void);
 void t_mask_poly(const float *xy, int n);
 void t_mask_ellipse(float cx, float cy, float rx, float ry);
+// Free the clip mask (the next t_mask_begin() gets it again). The app calls it when it leaves (the loader also frees the
+// memory of an app file at its unload).
+void t_release(void);
 static inline void t_clip(bool on)
 {
     T.clip = on;

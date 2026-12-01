@@ -21,20 +21,20 @@
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
-#include "uikit.h"
-#include "tfn_util.h"
-#include "app.h"
-#include "audio.h"
-#include "board.h"
-#include "bt_pad.h"
-#include "gfx.h"
-#include "imu.h"
-#include "input.h"
-#include "pad_config.h"
-#include "pad_move.h"
-#include "settings.h"
-#include "wifi.h"
 #include "esp_log.h"
+#include "tfn/app.h"
+#include "tfn/audio.h"
+#include "tfn/board.h"
+#include "tfn/bt_pad.h"
+#include "tfn/gfx.h"
+#include "tfn/imu.h"
+#include "tfn/input.h"
+#include "tfn/pad_config.h"
+#include "tfn/settings.h"
+#include "tfn/tfn_util.h"
+#include "tfn/uikit.h"
+#include "tfn/wifi.h"
+#include "pad_move.h"
 
 static const char *TAG = "pad";
 
@@ -605,8 +605,6 @@ static float s_jv[3];       // the short speed (m/s, physical frame): the direct
 #define J_CALM_MS 120
 #define J_VSTOP   0.04f  // m/s: a speed against the jolt over this = the jolt is a stop
 static int s_jcalm_ms;
-volatile int g_pad_cal_req;        // the console: "padcal" starts a calibration
-volatile int64_t g_pad_log_until;  // the console: "padlog N": the live values for N s
 
 static void norm3(float *v)
 {
@@ -850,7 +848,7 @@ static void cal_step(void)
             s_mv_tilt = tilt;
         }
         jolt_sum(la, dt);
-        if (s_now <= g_pad_log_until) {
+        if (s_now <= pad_log_until()) {
             ESP_LOGI(TAG, "PC %lld jolt %.2f up %.2f tilt %.3f top %.2f on %d", (long long)s_now, ah, ad, tilt,
                      s_mv_top, s_mv_on);
         }
@@ -906,7 +904,7 @@ static void cal_step(void)
 // the console "padlog": the live values (10 lines a second)
 static void pad_log(float tx, float ty)
 {
-    if (s_now > g_pad_log_until) {
+    if (s_now > pad_log_until()) {
         return;
     }
     static int64_t last;
@@ -1110,7 +1108,7 @@ static void mode_move(pad_report_t *r)
         r->x = (int8_t)(DX[s_dir] * 127);
         r->y = (int8_t)(DY[s_dir] * 127);
     }
-    if (s_now <= g_pad_log_until) {
+    if (s_now <= pad_log_until()) {
         static int64_t lastm;
         if (s_now - lastm >= 20) {
             lastm = s_now;
@@ -1476,8 +1474,7 @@ static void gp_update(int64_t now)
         if (mode_now() != PAD_MODE_BUTTONS && !s_cal_ok && s_cal == CAL_OFF && !s_calerr && imu_ok()) {
             cal_start();
         }
-        if (g_pad_cal_req) {
-            g_pad_cal_req = 0;
+        if (pad_cal_take()) {
             if (mode_now() != PAD_MODE_BUTTONS) {
                 cal_start();
             }
@@ -2417,7 +2414,7 @@ static void gp_render(int64_t now)
     }
 }
 
-#include "../libs/tficon/tficon.h"
+#include "tficon/tficon.h"
 // the menu icon: a game pad; its four buttons light one after another, the cross presses with them
 static void gp_icon(int x, int y, int s)
 {

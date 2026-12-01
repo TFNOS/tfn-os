@@ -38,8 +38,9 @@ GROUPS = [
     ('System layer', ['sysui.h']),
     ('Music engine', ['music.h', 'midi_bg.h', 'midifile.h', 'drumkit.h', 'instr.h']),
     ('MIDI ports', ['usb_midi.h', 'ble_midi.h']),
-    ('Network and radio', ['wifi.h', 'link.h', 'friends.h', 'net2.h', 'duo.h', 'duel.h', 'ha.h']),
-    ('Drawing modules', ['toon.h', 'scn.h', 'qr.h']),
+    ('Bluetooth gamepad', ['bt_pad.h', 'pad_config.h']),
+    ('Network and radio', ['wifi.h', 'link.h', 'friends.h', 'net2.h', 'duo.h', 'duel.h', 'ha.h', 'lan.h', 'walkie.h']),
+    ('Drawing modules', ['qr.h']),
     ('Network and data modules', ['tfnet.h', 'tfmqtt.h', 'zimread.h']),
 ]
 HEADER_TITLE = {h: t for t, hs in GROUPS for h in hs}

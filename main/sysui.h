@@ -30,7 +30,7 @@ bool sysui_ask_back(void);
 // After sysui_ask: the circle shows radio waves in place of the first letter of the title (a question of the radio).
 void sysui_ask_radio(void);
 // The question that shows now is the question of done (its callback): a part that closes its own question with
-// sysui_ask_close() does not close another question (a WALKIE call) that came after it.
+// sysui_ask_close() does not close another question (a TALKIE call) that came after it.
 bool sysui_ask_is(void (*done)(int));
 // Each frame (the app task).
 void sysui_update(int64_t now_ms);

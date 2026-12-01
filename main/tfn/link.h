@@ -59,3 +59,8 @@ void link_raw_close(void);
 bool link_raw_send(const uint8_t *mac, const void *data, int len);
 // The next raw frame (no wait). False: none.
 bool link_raw_recv(link_raw_t *m);
+
+// QUIET (TALKIE with the screen off, no voice, the friend on the LAN / VPN): the WiFi power save comes back while the
+// link is on; the LAN copy of each packet carries the link (an ESP-NOW packet can come late or not at all).
+// link_start() and link_stop() end it.
+void link_quiet(bool quiet);

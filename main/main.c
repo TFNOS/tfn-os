@@ -368,7 +368,7 @@ void app_main(void)
     settings_load();
     web_auth_init();  // the web password (before the WiFi starts the web server)
     friends_init();
-    walkie_call_init();  // WALKIE calls over the LAN and the VPN
+    walkie_call_init();  // TALKIE calls over the LAN and the VPN
     vpn_init();
     ha_init();
     stocks_init();
@@ -475,9 +475,9 @@ static bool frame_saver(int64_t t)
         mai_pwr_key_poll(t);
         mai_boot_key_poll(t);
         listen_tick(t);         // (a talk-key turn also ends with the screen off: its command runs)
-        walkie_call_update(t);  // (a call or a WAKE: it wakes the screen, opens WALKIE / TALKIE)
+        walkie_call_update(t);  // (a call or a WAKE: it wakes the screen, opens TALKIE)
         radio_play_update(t, mai_app == &app_menu);  // (a radio invite also while the screen is off)
-        if (s_next_app) {                            // (the web page opens WALKIE with the screen off)
+        if (s_next_app) {                            // (an app opens with the screen off)
             const app_t *a = s_next_app;
             s_next_app = NULL;
             switch_app(a, t);

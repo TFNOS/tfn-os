@@ -1,10 +1,14 @@
 // TOON: the rasterizer, the camera, the cartoon puppets and the VHS filter.
 
 #include <math.h>
+#include <stdlib.h>
 #include <string.h>
 #include "tfn/tfn_util.h"
 #include "toon.h"
 #include "tfn/gfx.h"
+#ifdef ESP_PLATFORM
+#include "esp_heap_caps.h"
+#endif
 
 tcanvas_t T;
 
@@ -12,7 +16,9 @@ tcanvas_t T;
 #define STACK_N 10
 static tmat_t s_stack[STACK_N];
 static int s_sp;
-static uint8_t s_mask[T_MAX_W * T_MAX_H];
+// The clip mask (T_MAX_W x T_MAX_H bytes, 150 KB): it is in PSRAM only while an app uses it. t_mask_begin() gets it,
+// and the app calls t_release() when it leaves.
+static uint8_t *s_mask;
 static uint8_t s_mark = 1;
 static bool s_to_mask;
 
@@ -105,7 +111,10 @@ static void span(int y, int x0, int x1, tcol_t c)
         }
         return;
     }
-    const uint8_t *mk = &s_mask[y * T.w];
+    if (T.clip && !s_mask) {
+        return;  // (no mask: nothing is inside it)
+    }
+    const uint8_t *mk = s_mask ? &s_mask[y * T.w] : NULL;
     for (int x = x0; x <= x1; x++) {
         if (T.clip && mk[x] != s_mark) {
             continue;
@@ -296,22 +305,51 @@ void t_arc(float cx, float cy, float r, float a0, float a1, float w, tcol_t c)
 }
 void t_mask_begin(void)
 {
+    if (!s_mask) {
+#ifdef ESP_PLATFORM
+        s_mask = heap_caps_calloc(1, T_MAX_W * T_MAX_H, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+#else
+        s_mask = calloc(1, T_MAX_W * T_MAX_H);
+#endif
+        s_mark = 1;
+        return;  // (a new mask has only zeros: no pixel has the mark 1)
+    }
     if (++s_mark == 0) {
-        memset(s_mask, 0, sizeof s_mask);
+        memset(s_mask, 0, T_MAX_W * T_MAX_H);
         s_mark = 1;
     }
 }
 void t_mask_poly(const float *xy, int n)
 {
+    if (!s_mask) {
+        return;  // (no memory for the mask: a clipped draw shows nothing)
+    }
     s_to_mask = true;
     t_poly(xy, n, 0);
     s_to_mask = false;
 }
 void t_mask_ellipse(float cx, float cy, float rx, float ry)
 {
+    if (!s_mask) {
+        return;
+    }
     s_to_mask = true;
     t_ellipse(cx, cy, rx, ry, 0);
     s_to_mask = false;
+}
+void t_release(void)
+{
+    if (!s_mask) {
+        return;
+    }
+#ifdef ESP_PLATFORM
+    heap_caps_free(s_mask);
+#else
+    free(s_mask);
+#endif
+    s_mask = NULL;
+    s_to_mask = false;
+    T.clip = false;
 }
 
 // ================================================================ text

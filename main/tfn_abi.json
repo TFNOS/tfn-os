@@ -1,6 +1,6 @@
 {
 "version": 1,
-"rev": 34,
+"rev": 35,
 "about": "TFN OS: the firmware names that app packages can call (made by sdk/tools/abi_gen.py from the built-in apps and main/tfn_abi_extra.json; add-only inside one version). symbols: name -> the board kinds whose firmware has it. revs: the revision that added a name (none = 0). perms: the permission classes. need: name -> the class that an app needs for it.",
 "perms": {
 "adc": {
@@ -375,23 +375,6 @@
 "wifi_capture_end": "wifi.radio"
 },
 "revs": {
-"ZSTD_DCtx_reset": 22,
-"ZSTD_DCtx_setParameter": 22,
-"ZSTD_DStreamInSize": 22,
-"ZSTD_DStreamOutSize": 22,
-"ZSTD_createDCtx": 22,
-"ZSTD_createDStream": 22,
-"ZSTD_decompress": 22,
-"ZSTD_decompressDCtx": 22,
-"ZSTD_decompressStream": 22,
-"ZSTD_findFrameCompressedSize": 22,
-"ZSTD_freeDCtx": 22,
-"ZSTD_freeDStream": 22,
-"ZSTD_getErrorName": 22,
-"ZSTD_getFrameContentSize": 22,
-"ZSTD_initDStream": 22,
-"ZSTD_isError": 22,
-"ZSTD_versionNumber": 22,
 "__ledf2": 11,
 "_uart_set_pin6": 14,
 "adc_cali_create_scheme_curve_fitting": 2,
@@ -417,6 +400,10 @@
 "app_standby_hold": 9,
 "audio_alert": 9,
 "audio_stop_mem": 24,
+"audio_stream_clear": 35,
+"audio_stream_fill": 35,
+"audio_stream_gain": 35,
+"audio_stream_write": 35,
 "ble_gap_adv_active": 2,
 "ble_gap_adv_rsp_set_data": 2,
 "ble_gap_adv_rsp_set_fields": 2,
@@ -455,6 +442,7 @@
 "bt_pad_boot": 7,
 "bt_pad_forget": 7,
 "bt_pad_name": 7,
+"bt_pad_send": 35,
 "bt_pad_sent": 7,
 "bt_pad_set_name": 7,
 "bt_pad_start": 7,
@@ -606,6 +594,10 @@
 "export_place_ask": 4,
 "export_place_set": 4,
 "fabs": 11,
+"friends_choose": 35,
+"friends_chosen": 35,
+"friends_count": 35,
+"friends_get": 35,
 "friends_invite": 8,
 "gfx_hi": 21,
 "gfx_hi_want": 21,
@@ -647,6 +639,8 @@
 "i2c_master_transmit": 2,
 "i2c_master_transmit_receive": 2,
 "i2c_new_master_bus": 2,
+"imu_linacc_phys": 35,
+"imu_velocity_phys": 35,
 "ird_binary": 13,
 "ird_bit": 13,
 "ird_decode": 13,
@@ -669,6 +663,7 @@
 "kbd_set_ok_question": 11,
 "kbd_state": 11,
 "kbd_wheel": 11,
+"lan_peers": 35,
 "ledc_bind_channel_timer": 2,
 "ledc_channel_config": 2,
 "ledc_set_duty": 2,
@@ -677,6 +672,7 @@
 "ledc_timer_resume": 2,
 "ledc_timer_rst": 2,
 "ledc_update_duty": 2,
+"link_quiet": 35,
 "link_raw_close": 25,
 "link_raw_open": 25,
 "link_raw_recv": 25,
@@ -1172,46 +1168,9 @@
 "mbedtls_x509_oid_get_x509_ext_type": 2,
 "mbedtls_x509_parse_subject_alt_name": 2,
 "mbedtls_zeroize_and_free": 2,
-"mq_brk_closed": 22,
-"mq_brk_free": 22,
-"mq_brk_in": 22,
-"mq_brk_info": 22,
-"mq_brk_new": 22,
-"mq_brk_open": 22,
-"mq_brk_publish": 22,
-"mq_brk_retained": 22,
-"mq_brk_sub_at": 22,
-"mq_brk_tick": 22,
-"mq_cli_free": 22,
-"mq_cli_in": 22,
-"mq_cli_init": 22,
-"mq_cli_publish": 22,
-"mq_cli_start": 22,
-"mq_cli_stop": 22,
-"mq_cli_subscribe": 22,
-"mq_cli_tick": 22,
-"mq_cli_unsubscribe": 22,
-"mq_enc_ack": 22,
-"mq_enc_connack": 22,
-"mq_enc_connect": 22,
-"mq_enc_publish": 22,
-"mq_enc_simple": 22,
-"mq_enc_suback": 22,
-"mq_enc_subscribe": 22,
-"mq_enc_unsubscribe": 22,
-"mq_filter_ok": 22,
-"mq_get_str": 22,
-"mq_get_u16": 22,
-"mq_gone_text": 22,
-"mq_lost_text": 22,
-"mq_match": 22,
-"mq_rc_text": 22,
-"mq_rx_feed": 22,
-"mq_rx_init": 22,
-"mq_rx_next": 22,
-"mq_topic_ok": 22,
-"mq_type_name": 22,
 "multi_heap_get_info": 2,
+"net2_failed": 35,
+"net2_peer": 35,
 "net2_peer_info": 33,
 "nvs_close": 2,
 "nvs_commit": 2,
@@ -1232,6 +1191,14 @@
 "nvs_set_u16": 2,
 "nvs_set_u32": 2,
 "nvs_set_u8": 2,
+"pad_active": 35,
+"pad_cal_take": 35,
+"pad_config_load": 35,
+"pad_config_version": 35,
+"pad_log_until": 35,
+"pad_profile": 35,
+"pad_set_active": 35,
+"pad_set_move_style": 35,
 "pcTaskGetName": 2,
 "pow": 11,
 "psa_aead_decrypt": 2,
@@ -1322,33 +1289,10 @@
 "rfsrc_find": 11,
 "rfsrc_native": 11,
 "sdr_alloc": 11,
-"sdr_band_power": 11,
-"sdr_chplans": 11,
-"sdr_engine_frame": 11,
-"sdr_engine_start": 11,
-"sdr_engine_stop": 11,
 "sdr_fft": 11,
 "sdr_fft_free": 11,
 "sdr_fft_init": 11,
-"sdr_floor": 11,
 "sdr_free": 11,
-"sdr_peaks": 11,
-"sdr_persist_free": 11,
-"sdr_persist_init": 11,
-"sdr_persist_push": 11,
-"sdr_persist_scale": 11,
-"sdr_plan_make": 11,
-"sdr_plan_same_axis": 11,
-"sdr_traces_axis": 11,
-"sdr_traces_free": 11,
-"sdr_traces_init": 11,
-"sdr_traces_push": 11,
-"sdr_traces_reset": 11,
-"sdr_wf_clear": 11,
-"sdr_wf_free": 11,
-"sdr_wf_init": 11,
-"sdr_wf_push": 11,
-"sdr_wf_row": 11,
 "sdr_window": 11,
 "sfx_ui": 10,
 "sntp_enabled": 2,
@@ -1459,45 +1403,6 @@
 "tn_tr_write": 22,
 "tn_url_parse": 22,
 "tn_write": 22,
-"tp_add_box": 22,
-"tp_add_circle": 22,
-"tp_add_joint": 22,
-"tp_add_poly": 22,
-"tp_angle": 22,
-"tp_body": 22,
-"tp_body_def": 22,
-"tp_body_id": 22,
-"tp_break": 22,
-"tp_clear": 22,
-"tp_distance_def": 22,
-"tp_emit": 22,
-"tp_force": 22,
-"tp_free": 22,
-"tp_impulse": 22,
-"tp_init": 22,
-"tp_joint": 22,
-"tp_joint_anchors": 22,
-"tp_joint_remove": 22,
-"tp_local_point": 22,
-"tp_mem_size": 22,
-"tp_motor": 22,
-"tp_move_to": 22,
-"tp_point": 22,
-"tp_point_vel": 22,
-"tp_query_box": 22,
-"tp_ray": 22,
-"tp_remove": 22,
-"tp_revolute_def": 22,
-"tp_rope_def": 22,
-"tp_set_place": 22,
-"tp_set_vel": 22,
-"tp_spill": 22,
-"tp_step": 22,
-"tp_verts": 22,
-"tp_wake": 22,
-"tp_weld_def": 22,
-"tp_world_defaults": 22,
-"tp_world_point": 22,
 "tz_offset": 21,
 "tz_parse": 21,
 "tz_split": 21,
@@ -1519,6 +1424,7 @@
 "uart_wait_tx_done": 14,
 "uart_write_bytes": 14,
 "ui_text": 33,
+"ui_text_fit": 35,
 "ulTaskGenericNotifyTake": 2,
 "ulTaskGetIdleRunTimeCounterForCore": 2,
 "usb_audio_close": 6,
@@ -1546,6 +1452,10 @@
 "vSemaphoreDeleteWithCaps": 2,
 "vTaskGetInfo": 20,
 "vTaskSetTimeOutState": 2,
+"walkie_call_take_answer": 35,
+"walkie_state_set": 35,
+"walkie_web_take": 35,
+"web_audio_active": 35,
 "wifi_capture_begin": 3,
 "wifi_capture_deauth": 3,
 "wifi_capture_end": 3,
@@ -1580,23 +1490,7 @@
 "xTaskGetTickCount": 2,
 "xTimerCreate": 10,
 "xTimerGenericCommand": 10,
-"xTimerIsTimerActive": 10,
-"zim_blob": 22,
-"zim_close": 22,
-"zim_drop_cache": 22,
-"zim_entry": 22,
-"zim_entry_count": 22,
-"zim_find_url": 22,
-"zim_follow": 22,
-"zim_main_page": 22,
-"zim_mime": 22,
-"zim_open": 22,
-"zim_parts": 22,
-"zim_size": 22,
-"zim_stats": 22,
-"zim_title_count": 22,
-"zim_title_entry": 22,
-"zim_title_lower_bound": 22
+"xTimerIsTimerActive": 10
 },
 "symbols": {
 "DRUM_NAMES": [
@@ -1762,177 +1656,6 @@
 "watcher"
 ],
 "MUSIC_ROMAN": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"SCN_VW": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"T": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_DCtx_reset": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_DCtx_setParameter": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_DStreamInSize": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_DStreamOutSize": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_createDCtx": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_createDStream": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_decompress": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_decompressDCtx": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_decompressStream": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_findFrameCompressedSize": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_freeDCtx": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_freeDStream": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_getErrorName": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_getFrameContentSize": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_initDStream": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_isError": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"ZSTD_versionNumber": [
 "am175",
 "am18",
 "cores3",
@@ -2656,6 +2379,42 @@
 "tab5",
 "watcher"
 ],
+"audio_stream_clear": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"audio_stream_fill": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"audio_stream_gain": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"audio_stream_write": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
 "audio_tia_loop": [
 "am175",
 "am18",
@@ -3223,6 +2982,15 @@
 "watcher"
 ],
 "bt_pad_name": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"bt_pad_send": [
 "am175",
 "am18",
 "cores3",
@@ -5132,7 +4900,43 @@
 "tab5",
 "watcher"
 ],
+"friends_choose": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"friends_chosen": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"friends_count": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
 "friends_find": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"friends_get": [
 "am175",
 "am18",
 "cores3",
@@ -6014,6 +5818,15 @@
 "tab5",
 "watcher"
 ],
+"imu_linacc_phys": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
 "imu_linear_logical": [
 "am175",
 "am18",
@@ -6114,6 +5927,15 @@
 "watcher"
 ],
 "imu_upright_any": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"imu_velocity_phys": [
 "am175",
 "am18",
 "cores3",
@@ -6437,6 +6259,15 @@
 "tab5",
 "watcher"
 ],
+"lan_peers": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
 "ledc_bind_channel_timer": [
 "lcd349",
 "tab5",
@@ -6487,6 +6318,15 @@
 "watcher"
 ],
 "link_my_mac": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"link_quiet": [
 "am175",
 "am18",
 "cores3",
@@ -11355,357 +11195,6 @@
 "tab5",
 "watcher"
 ],
-"mq_brk_closed": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_brk_free": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_brk_in": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_brk_info": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_brk_new": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_brk_open": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_brk_publish": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_brk_retained": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_brk_sub_at": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_brk_tick": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_cli_free": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_cli_in": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_cli_init": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_cli_publish": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_cli_start": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_cli_stop": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_cli_subscribe": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_cli_tick": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_cli_unsubscribe": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_enc_ack": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_enc_connack": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_enc_connect": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_enc_publish": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_enc_simple": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_enc_suback": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_enc_subscribe": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_enc_unsubscribe": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_filter_ok": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_get_str": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_get_u16": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_gone_text": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_lost_text": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_match": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_rc_text": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_rx_feed": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_rx_init": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_rx_next": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_topic_ok": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"mq_type_name": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
 "multi_heap_get_info": [
 "am175",
 "am18",
@@ -11850,6 +11339,15 @@
 "tab5",
 "watcher"
 ],
+"net2_failed": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
 "net2_lobby_accept": [
 "am175",
 "am18",
@@ -11887,6 +11385,15 @@
 "watcher"
 ],
 "net2_open": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"net2_peer": [
 "am175",
 "am18",
 "cores3",
@@ -12124,6 +11631,78 @@
 "watcher"
 ],
 "opendir": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"pad_active": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"pad_cal_take": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"pad_config_load": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"pad_config_version": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"pad_log_until": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"pad_profile": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"pad_set_active": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"pad_set_move_style": [
 "am175",
 "am18",
 "cores3",
@@ -13014,281 +12593,7 @@
 "tab5",
 "watcher"
 ],
-"sc_bay": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sc_h2u": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sc_mix": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sc_pack": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_alloc": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_blit": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_ell": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_free": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_halo": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_hl": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_line": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_oom": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_outline": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_poly": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_pool_bytes": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_pool_free": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_prof_name": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_prof_us": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_rect": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_render": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_render15": [
-"lcd349",
-"tab5"
-],
-"scn_ring": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_surf_new": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_text3": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_vl": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"scn_yield": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
 "sdr_alloc": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_band_power": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_chplans": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_engine_frame": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_engine_start": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_engine_stop": [
 "am175",
 "am18",
 "cores3",
@@ -13324,169 +12629,7 @@
 "tab5",
 "watcher"
 ],
-"sdr_floor": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
 "sdr_free": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_peaks": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_persist_free": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_persist_init": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_persist_push": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_persist_scale": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_plan_make": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_plan_same_axis": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_traces_axis": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_traces_free": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_traces_init": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_traces_push": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_traces_reset": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_wf_clear": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_wf_free": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_wf_init": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_wf_push": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"sdr_wf_row": [
 "am175",
 "am18",
 "cores3",
@@ -13964,42 +13107,6 @@
 "tab5",
 "watcher"
 ],
-"stroke_char": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"stroke_line": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"stroke_text": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"stroke_width": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
 "strpbrk": [
 "am175",
 "am18",
@@ -14100,330 +13207,6 @@
 "watcher"
 ],
 "sysui_panel_open": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_arc": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_begin": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_cam_clamp": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_capsule": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_ellipse": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_identity": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_layer": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_line": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_poly": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_pop": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_pose_blend": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_pose_hip": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_post_clean": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_post_fx": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_post_ink": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_proj": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_puppet_draw": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_puppet_joint": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_puppet_solve": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_push": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_rect": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_rotate": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_scale": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_shadow": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_srect": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_stage_draw": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_text": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_text_w": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_text_xf": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_translate": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_tri": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_two_cores": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_vhs": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_vhs_begin": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_vhs_end": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"t_view_init": [
 "am175",
 "am18",
 "cores3",
@@ -15233,357 +14016,6 @@
 "tab5",
 "watcher"
 ],
-"tp_add_box": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_add_circle": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_add_joint": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_add_poly": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_angle": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_body": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_body_def": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_body_id": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_break": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_clear": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_distance_def": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_emit": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_force": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_free": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_impulse": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_init": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_joint": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_joint_anchors": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_joint_remove": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_local_point": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_mem_size": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_motor": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_move_to": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_point": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_point_vel": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_query_box": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_ray": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_remove": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_revolute_def": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_rope_def": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_set_place": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_set_vel": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_spill": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_step": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_verts": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_wake": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_weld_def": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_world_defaults": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"tp_world_point": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
 "tune_ms": [
 "am175",
 "am18",
@@ -15837,6 +14269,15 @@
 "watcher"
 ],
 "ui_text_c": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"ui_text_fit": [
 "am175",
 "am18",
 "cores3",
@@ -16216,6 +14657,42 @@
 ],
 "vsnprintf": [
 "tab5"
+],
+"walkie_call_take_answer": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"walkie_state_set": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"walkie_web_take": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
+],
+"web_audio_active": [
+"am175",
+"am18",
+"cores3",
+"crow7",
+"lcd349",
+"tab5",
+"watcher"
 ],
 "wifi_capture_begin": [
 "am175",
@@ -16643,150 +15120,6 @@
 "xTimerIsTimerActive": [
 "cores3",
 "crow7"
-],
-"zim_blob": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"zim_close": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"zim_drop_cache": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"zim_entry": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"zim_entry_count": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"zim_find_url": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"zim_follow": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"zim_main_page": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"zim_mime": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"zim_open": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"zim_parts": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"zim_size": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"zim_stats": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"zim_title_count": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"zim_title_entry": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
-],
-"zim_title_lower_bound": [
-"am175",
-"am18",
-"cores3",
-"crow7",
-"lcd349",
-"tab5",
-"watcher"
 ]
 },
 "conditions": {

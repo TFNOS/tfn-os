@@ -49,8 +49,10 @@ The steps for each kind:
    tool stops if the file has a section that the loader cannot place. The compiler also gets the include folders of
    each component of the firmware build (`sdk/out/_includes_<kind>.rsp`, a response file: about 380 folders), so an app
    can include any ESP-IDF header. The `uses` modules are NOT compiled into the app file: an app that
-   uses a lib whose names are not in the ABI (`kscroll`) includes it itself. The modules `tfsfx`, `tfphys`, `tfnet`,
-   `tfmqtt`, `zimread` and `zstd` are in the firmware: their names are ABI names ([sound.md](sound.md) section 3).
+   uses a lib whose names are not in the ABI (`kscroll`) includes it itself. The modules `tfsfx` and `tfnet` are in
+   the firmware: their names are ABI names ([sound.md](sound.md) section 3). The sources of an app module (`"app":
+   true` in `main/apps.json`: `tfphys`, `tfmqtt`, `zimread`, `zstd`, `sdrdsp`, `strokefont` ...) are compiled into
+   the app file.
 2. The ABI check: each name that `app.elf` needs must be in `main/tfn_abi.json` for this kind. Else the tool stops,
    gives the names, and writes the request for them: `sdk/out/<id>/abi_request.json` (see [raw.md](raw.md)).
 3. `icon.bin` and the `app_t` flags: `iconshot_<kind>.exe` draws the icon with the `draw_icon()` of the app.
