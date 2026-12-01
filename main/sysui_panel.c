@@ -76,6 +76,13 @@ static bool app_hebrew(const app_t *a)
             return store_get(L[i].key, 1) == 1;
         }
     }
+    // the same apps as app files of the store (no pointer to compare: the menu name)
+    static const char *const N[][2] = {{"SUNSET", "sun_lang"}, {"KEEPER", "k_lang"}};
+    for (unsigned i = 0; a && a->name && i < sizeof N / sizeof N[0]; i++) {
+        if (!strcmp(a->name, N[i][0])) {
+            return store_get(N[i][1], 1) == 1;
+        }
+    }
     // another app (a store app too): its own LANGUAGE item of the panel (a PI_PICK with a store key) tells it
     if (s_items) {
         for (int i = 0; i < s_items->n; i++) {
@@ -113,8 +120,10 @@ static bool app_two_step(const app_t *a)
     }
 #endif
     // the board games of the store (app files: no pointer to compare; a drag of a piece from the top middle
-    // of the CHECKERS board must not open the panel)
-    if (a && a->name && (!strcmp(a->name, "CHECKERS") || !strcmp(a->name, "CHESS"))) {
+    // of the CHECKERS board must not open the panel), and DRUMS and PADS as app files of the store
+    if (a && a->name &&
+        (!strcmp(a->name, "CHECKERS") || !strcmp(a->name, "CHESS") || !strcmp(a->name, "DRUMS") ||
+         !strcmp(a->name, "PADS"))) {
         return true;
     }
     // GUMMY SIEGE: a finger down anywhere starts the pull of the sling (and in the flight a touch anywhere is the
