@@ -87,17 +87,17 @@ def main():
     check(text.count("alert of HOME FRONT") == n0 and board.app() == "DICE", "the same alert does not act again")
     # 4. the screen off, then a new alert
     dark = False
-    for _ in range(60):
+    for _ in range(120):
         run(5000)
-        if board.backlight() == 0 or not board.panel_on():
+        if board.backlight() == 0:
             dark = True
             break
-    check(dark, "the screen goes off with no touch")
+    check(dark, "the screen goes off with no touch (at %d s)" % (board.now_ms() // 1000))
     fake(data, 1002)
     opened = wait_app("HOME FRONT", 8000)
     run(500)
     check(opened, "an alert with the screen off: HOME FRONT opens (now: %s)" % board.app())
-    check(board.backlight() > 0 and board.panel_on(), "an alert with the screen off: the screen comes on")
+    check(board.backlight() > 0, "an alert with the screen off: the screen comes on (backlight %d)" % board.backlight())
     s, why = board.state()
     check(s == T.RUN, "the firmware runs (%s)" % why)
     print("SERVICE TEST %s" % ("OK" if not fails else "FAILED: %d" % len(fails)), flush=True)

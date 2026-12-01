@@ -248,15 +248,14 @@ def watch_sources(srcs, bdir):
         first = apps_gen.locate(str(MAIN), a["srcs"][0]) if w and a.get("srcs") else None
         if not first or Path(first).resolve() not in have:
             continue
-        for f in w["srcs"]:
-            p = apps_gen.locate(str(MAIN), f)
-            if p:
-                out.append(Path(p))
+        paths = [Path(p) for p in (apps_gen.locate(str(MAIN), f) for f in w["srcs"]) if p]
+        # (only a watcher with a background service: the simulator runs no rounds of the checks)
+        if not any("watch_service(" in p.read_text(encoding="utf-8", errors="replace") for p in paths):
+            continue
+        out += [p for p in paths if p.resolve() not in have and p not in out]
         decl.append("extern const watch_t %s;" % w["sym"])
         lst.append('SIM_WATCH("%s", %s)' % (a["name"], w["sym"]))
-    text = "
-".join(decl + ["#define SIM_WATCH_LIST " + " ".join(lst)]) + "
-"
+    text = "\n".join(decl + ["#define SIM_WATCH_LIST " + " ".join(lst)]) + "\n"
     path = bdir / "apps" / "sim_watch.inc"
     try:
         old = path.read_text()
