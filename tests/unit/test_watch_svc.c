@@ -94,7 +94,7 @@ int main(void)
     CHECK(watch_svc_state("appb", 2) == WATCH_SVC_NONE);
     b = watch_svc_add(3, "appb", "APP B", 2, 4000, tick_b, 1000);  // (a new version)
     CHECK(b >= 0);
-    // the switch of the user: no tick, not active, the state; the key stays for the next load
+    // the switch of SETUP: no tick, not active, the state; the key stays for the next load
     watch_svc_user_set(a, false);
     watch_svc_user_set(b, false);
     CHECK(!watch_service_active());
