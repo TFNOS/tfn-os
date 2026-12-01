@@ -131,9 +131,19 @@ static void tmr_cb(void *arg)
     }
 }
 
-// the browser listens: the board sends its microphone from any app (no app opens)
+// the browser listens or talks: TALKIE opens on the board when it is installed (an app file of the store; from any
+// app; not during a match with another board: that would end the match on both boards. The browser then hears the
+// board, but TALKIE does not open). With no TALKIE, nothing opens: the browser still hears the board.
+static void open_talkie(void)
+{
+    if (!app_in_match()) {
+        walkie_open();
+    }
+}
+
 static void listen_start(int fd)
 {
+    open_talkie();
     s_r = s_w;
     s_acc = s_cnt = 0;
     s_listen_fd = fd;
@@ -168,6 +178,7 @@ static void talk_pcm(const int16_t *x, int n)
 {
     int64_t t = tfn_now_ms();
     if (!s_talk_at || t - s_talk_at > 400) {
+        open_talkie();
         // a new talk: the start buffer
         static const int16_t zero[PKT_N] = {0};
         audio_stream_clear();
