@@ -1,0 +1,7 @@
+{
+ "tfn_pack": 1,
+ "about": "The data pack of WINE HELPER: the photos (Wikimedia Commons, free licences; the list with the author and the licence of each photo is in the pack).",
+ "name": "wine",
+ "dir": "wine",
+ "files": [{"from": "pack/wine", "to": ""}]
+}

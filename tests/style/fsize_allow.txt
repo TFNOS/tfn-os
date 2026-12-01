@@ -38,3 +38,13 @@ apps/summer/sc_bowl.inc bowl_render 206
 apps/summer/sc_peak.inc peak_render 161
 apps/summer/sc_peak.inc peak_step 318
 apps/summer/sc_skim.inc skim_step 179
+apps/ah3d/a3_cu.inc cu_tap 196
+apps/cruise/app_cruise.c director 174
+apps/cruise/app_cruise.c update_people 264
+apps/cruise/app_cruise.c update_ride 179
+apps/cruise/sunset_quest.inc q_note_draw 165
+apps/cruise/sunset_quest.inc q_update_story 174
+apps/keeper/app_keeper.c cam_update 184
+apps/keeper/app_keeper.c k_render 195
+apps/keeper/keeper_story23.inc act23 170
+apps/keeper/keeper_world.inc draw_noga 157

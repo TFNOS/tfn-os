@@ -41,6 +41,11 @@ The fields of `main/apps.json` that are not here are for the firmware build (`on
 `tests3`, `core`, `guard`, `requires`, `private`, `host`). The `app_t` flags of the manifest (`landscape`, `native`,
 `round`, `round_fit`, `wheel`, `key`, `run`, `needs`) come from the `app_t` in `app.elf` of each kind.
 
+Two apps in one object (`"with"` in `main/apps.json`, for example SUNSET in the object of CRUISE): each app has its
+own folder and its own `app.json`. The `app.json` of the second app (`apps/sunset/app.json`) names the sources of the
+folder of the first app (`../cruise/app_cruise.c`), and its `sym` is the `app_t` of the second app. The store text of
+both apps is in `store.json` of the first folder. `sdk/tools/app_json.py <APP>` writes it so.
+
 ## Example
 
 ```json

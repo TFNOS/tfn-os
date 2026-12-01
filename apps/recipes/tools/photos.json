@@ -1,0 +1,930 @@
+{
+ "kubbeh_selek": {
+  "file": "src/kubbeh_selek.jpg",
+  "w": 1600,
+  "h": 905,
+  "title": "File:Red Kubbeh soup with pita, pickled cucumbers and hummus.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_Kubbeh_soup_with_pita,_pickled_cucumbers_and_hummus.jpg",
+  "artist": "Maor X",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.62,
+   0.55
+  ],
+  "note": "red kubbeh soup with pita and pickles",
+  "source": "wikimedia commons"
+ },
+ "kubbeh_hamus": {
+  "file": "src/kubbeh_hamus.jpg",
+  "w": 1600,
+  "h": 1067,
+  "title": "File:Kubbeh Hamusta soup with Mujaddara, Frena. Pickles and Tahini.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kubbeh_Hamusta_soup_with_Mujaddara,_Frena._Pickles_and_Tahini.jpg",
+  "artist": "Maor X",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.45,
+   0.55
+  ],
+  "note": "kubbeh hamusta soup with chard and potato",
+  "source": "wikimedia commons"
+ },
+ "gondi": {
+  "file": "src/gondi.jpg",
+  "w": 1600,
+  "h": 1268,
+  "title": "File:Gondi with chicken and carrots.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gondi_with_chicken_and_carrots.jpg",
+  "artist": "Nizzan Cohen",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "gondi with chicken and carrots",
+  "source": "wikimedia commons"
+ },
+ "kneidlach": {
+  "file": "src/kneidlach.jpg",
+  "w": 1600,
+  "h": 1200,
+  "title": "File:Max's of Burlingame - December 2024 - Sarah Stierch 08.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Max%27s_of_Burlingame_-_December_2024_-_Sarah_Stierch_08.jpg",
+  "artist": "Missvain",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "note": "matzo ball soup with noodles and carrots",
+  "source": "wikimedia commons"
+ },
+ "hraime": {
+  "file": "src/hraime.jpg",
+  "w": 1600,
+  "h": 2133,
+  "title": "File:Liat Portal for Foodie Disorder - Moroccan Fish with Paprika, Cumin, and Peppers.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Moroccan_Fish_with_Paprika,_Cumin,_and_Peppers.jpg",
+  "artist": "HaJunkiyada",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "Moroccan fish in red paprika sauce (portrait)",
+  "source": "wikimedia commons"
+ },
+ "dafina": {
+  "file": "src/dafina.jpg",
+  "w": 1600,
+  "h": 1600,
+  "title": "File:Cholent with egg.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cholent_with_egg.jpg",
+  "artist": "Newmila",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "cholent bowl with a brown egg (used for dafina)",
+  "source": "wikimedia commons"
+ },
+ "mamulaim": {
+  "file": "src/mamulaim.jpg",
+  "w": 1600,
+  "h": 1062,
+  "title": "File:Quinoa stuffed peppers.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Quinoa_stuffed_peppers.jpg",
+  "artist": "Mark Bonica",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "stuffed peppers",
+  "source": "wikimedia commons"
+ },
+ "shakshuka": {
+  "file": "src/shakshuka.jpg",
+  "w": 1016,
+  "h": 763,
+  "title": "File:Shakshuka Dish.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Shakshuka_Dish.jpg",
+  "artist": "Junbinhuang",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "focus": [
+   0.55,
+   0.5
+  ],
+  "note": "shakshuka in a cast iron pan",
+  "source": "wikimedia commons"
+ },
+ "couscous": {
+  "file": "src/couscous.jpg",
+  "w": 1280,
+  "h": 897,
+  "title": "File:Moroccan cuisine-Couscous with vegetables.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Moroccan_cuisine-Couscous_with_vegetables.jpg",
+  "artist": "gatos.rojos",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "Moroccan couscous with vegetables and chickpeas",
+  "source": "wikimedia commons"
+ },
+ "jachnun": {
+  "file": "src/jachnun.jpg",
+  "w": 1600,
+  "h": 1067,
+  "title": "File:Jachnun, grated tomato, skhug and a boiled egg.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jachnun,_grated_tomato,_skhug_and_a_boiled_egg.jpg",
+  "artist": "Maor X",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.4,
+   0.6
+  ],
+  "note": "jachnun with eggs and grated tomato",
+  "source": "wikimedia commons"
+ },
+ "challah": {
+  "file": "src/challah.jpg",
+  "w": 1600,
+  "h": 1200,
+  "title": "File:Challah Bread Six Braid 1.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Challah_Bread_Six_Braid_1.JPG",
+  "artist": "Aviv Hod",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "braided challah",
+  "source": "wikimedia commons"
+ },
+ "malabi": {
+  "file": "src/malabi.jpg",
+  "w": 1600,
+  "h": 1200,
+  "title": "File:Mhallabiyyeh (Arabic milk pudding).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mhallabiyyeh_(Arabic_milk_pudding).jpg",
+  "artist": "Jktab",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "malabi cups with pistachio and rose",
+  "source": "wikimedia commons"
+ },
+ "maqluba": {
+  "file": "src/maqluba.jpg",
+  "w": 1600,
+  "h": 1200,
+  "title": "File:طبخة المقلوبة Maqluba (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%D8%B7%D8%A8%D8%AE%D8%A9_%D8%A7%D9%84%D9%85%D9%82%D9%84%D9%88%D8%A8%D8%A9_Maqluba_(cropped).jpg",
+  "artist": "Ramadan9044",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "maqluba turned over on a tray",
+  "source": "wikimedia commons"
+ },
+ "ghormeh": {
+  "file": "src/ghormeh.jpg",
+  "w": 1600,
+  "h": 1067,
+  "title": "File:חורשט סבזי.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%97%D7%95%D7%A8%D7%A9%D7%98_%D7%A1%D7%91%D7%96%D7%99.jpg",
+  "artist": "Edsel Little",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "ghormeh sabzi with beans",
+  "source": "wikimedia commons"
+ },
+ "keftes": {
+  "file": "src/keftes.jpg",
+  "w": 1600,
+  "h": 1200,
+  "title": "File:Fritas de prasa ready a.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fritas_de_prasa_ready_a.jpg",
+  "artist": "w:he:משתמש:assayas",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "fried patties (leek keftes)",
+  "source": "wikimedia commons"
+ },
+ "gefilte": {
+  "file": "src/gefilte.jpg",
+  "w": 1600,
+  "h": 1064,
+  "title": "File:Gefilte fish topped with slices of carrot.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gefilte_fish_topped_with_slices_of_carrot.jpg",
+  "artist": "Mushki Brichta",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "gefilte fish with carrot slice",
+  "source": "wikimedia commons"
+ },
+ "majadra": {
+  "file": "src/majadra.jpg",
+  "w": 1600,
+  "h": 1067,
+  "title": "File:Mujaddara.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mujaddara.jpg",
+  "artist": "Bazel",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "mujaddara with fried onions",
+  "source": "wikimedia commons"
+ },
+ "sabich": {
+  "file": "src/sabich.jpg",
+  "w": 1600,
+  "h": 1200,
+  "title": "File:Sabich.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sabich.jpg",
+  "artist": "Gilabrand",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "sabich in pita",
+  "source": "wikimedia commons"
+ },
+ "hummus": {
+  "file": "src/hummus.jpg",
+  "w": 1600,
+  "h": 1200,
+  "title": "File:Hummus Dip (30863436677).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hummus_Dip_(30863436677).jpg",
+  "artist": "Ella Olsson from Stockholm, Sweden",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "hummus plate with chickpeas and olive oil",
+  "source": "wikimedia commons"
+ },
+ "tahdig": {
+  "file": "src/tahdig.jpg",
+  "w": 1600,
+  "h": 1067,
+  "title": "File:Ailin15VeganRiceWithTahdig.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Ailin15VeganRiceWithTahdig.JPG",
+  "artist": "AilinParsa",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "rice with a crisp tahdig top",
+  "source": "wikimedia commons"
+ },
+ "eggplant": {
+  "file": "src/eggplant.jpg",
+  "w": 1024,
+  "h": 726,
+  "title": "File:Baba Ganoush 05of05 (8735238183).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Baba_Ganoush_05of05_(8735238183).jpg",
+  "artist": "Breville USA",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.35,
+   0.75
+  ],
+  "note": "baba ghanoush bowl with pita",
+  "source": "wikimedia commons"
+ },
+ "kugel": {
+  "file": "src/kugel.jpg",
+  "w": 1357,
+  "h": 964,
+  "title": "File:Kugel-Yerushalmi03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kugel-Yerushalmi03.jpg",
+  "artist": "Peteravivangel",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.45,
+   0.55
+  ],
+  "note": "kugel yerushalmi, cut",
+  "source": "wikimedia commons"
+ },
+ "burekas": {
+  "file": "src/burekas.jpg",
+  "w": 1600,
+  "h": 1071,
+  "title": "File:Börek mit Käse.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:B%C3%B6rek_mit_K%C3%A4se.jpg",
+  "artist": "Alice Wiegand",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "note": "cheese borek / bourekas",
+  "source": "wikimedia commons"
+ },
+ "mufleta": {
+  "file": "src/mufleta.jpg",
+  "w": 1600,
+  "h": 1064,
+  "title": "File:Mufletta.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Mufletta.JPG",
+  "artist": "Gilabrand",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "focus": [
+   0.55,
+   0.5
+  ],
+  "note": "mufleta, folded",
+  "source": "wikimedia commons"
+ },
+ "babka": {
+  "file": "src/babka.jpg",
+  "w": 1600,
+  "h": 1200,
+  "title": "File:Chocolate Babka - 31706252800.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chocolate_Babka_-_31706252800.jpg",
+  "artist": "Joy",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "chocolate babka",
+  "source": "wikimedia commons"
+ },
+ "kanafeh": {
+  "file": "src/kanafeh.jpg",
+  "w": 1600,
+  "h": 1205,
+  "title": "File:Kunafa, Bangalore (2025) 06.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kunafa,_Bangalore_(2025)_06.jpg",
+  "artist": "Gpkp",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "knafeh in a dish",
+  "source": "wikimedia commons"
+ },
+ "basbousa": {
+  "file": "src/basbousa.jpg",
+  "w": 1600,
+  "h": 1218,
+  "title": "File:Basboosa.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Basboosa.jpg",
+  "artist": "stu_spivack",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "basbousa squares with walnut",
+  "source": "wikimedia commons"
+ },
+ "yemen_soup": {
+  "file": "src/yemen_soup.jpg",
+  "w": 1280,
+  "h": 960,
+  "title": "File:Yemenite beef leg soup.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Yemenite_beef_leg_soup.jpg",
+  "artist": "Eli Shany",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "focus": [
+   0.55,
+   0.6
+  ],
+  "note": "Yemenite beef leg soup with potato",
+  "source": "wikimedia commons"
+ },
+ "chop": {
+  "file": "src/chop.jpg",
+  "w": 1600,
+  "h": 1091,
+  "title": "File:Mirepoix on cutting board.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mirepoix_on_cutting_board.jpg",
+  "artist": "Pigup",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "diced vegetables on a board with knives",
+  "source": "wikimedia commons"
+ },
+ "saute": {
+  "file": "src/saute.jpg",
+  "w": 1600,
+  "h": 1200,
+  "title": "File:Fried onion.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fried_onion.jpg",
+  "artist": "GRAN",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "onions in a frying pan",
+  "source": "wikimedia commons"
+ },
+ "deepfry": {
+  "file": "src/deepfry.jpg",
+  "w": 1600,
+  "h": 1061,
+  "title": "File:Deep frying chicken upper wing.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Deep_frying_chicken_upper_wing.JPG",
+  "artist": "Takeaway",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "food in bubbling oil",
+  "source": "wikimedia commons"
+ },
+ "simmer": {
+  "file": "src/simmer.jpg",
+  "w": 1600,
+  "h": 1067,
+  "title": "File:Colorful vegetables simmering in a pot on a stove at home.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Colorful_vegetables_simmering_in_a_pot_on_a_stove_at_home.jpg",
+  "artist": "Shixart1985",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "stew in a pot with a spoon",
+  "source": "wikimedia commons"
+ },
+ "boil": {
+  "file": "src/boil.jpg",
+  "w": 1600,
+  "h": 1200,
+  "title": "File:Boiling water.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Boiling_water.jpg",
+  "artist": "GRAN",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "pot boiling on a stove",
+  "source": "wikimedia commons"
+ },
+ "bake": {
+  "file": "src/bake.jpg",
+  "w": 1600,
+  "h": 1064,
+  "title": "File:Baking a dish in the oven while taking it out using oven mitts in a cozy kitchen.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Baking_a_dish_in_the_oven_while_taking_it_out_using_oven_mitts_in_a_cozy_kitchen.jpg",
+  "artist": "Shixart1985",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.45,
+   0.55
+  ],
+  "note": "dish taken out of the oven with mitts",
+  "source": "wikimedia commons"
+ },
+ "knead": {
+  "file": "src/knead.jpg",
+  "w": 1600,
+  "h": 1068,
+  "title": "File:Baker woman's hands kneading bread dough.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Baker_woman%27s_hands_kneading_bread_dough.jpg",
+  "artist": "Shixart1985",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.5,
+   0.6
+  ],
+  "note": "hands kneading dough",
+  "source": "wikimedia commons"
+ },
+ "roll": {
+  "file": "src/roll.jpg",
+  "w": 1600,
+  "h": 1200,
+  "title": "File:2020-05-08_19_00_51_Dough and a rolling pin in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2020-05-08_19_00_51_Dough_and_a_rolling_pin_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg",
+  "artist": "Famartin",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.6,
+   0.5
+  ],
+  "note": "rolling pin and rolled dough",
+  "source": "wikimedia commons"
+ },
+ "mix": {
+  "file": "src/mix.jpg",
+  "w": 1600,
+  "h": 1067,
+  "title": "File:Mixing batter with kitchen mixer while preparing for baking session.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mixing_batter_with_kitchen_mixer_while_preparing_for_baking_session.jpg",
+  "artist": "Shixart1985",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.6,
+   0.5
+  ],
+  "note": "stand mixer whisk in a bowl",
+  "source": "wikimedia commons"
+ },
+ "blend": {
+  "file": "src/blend.jpg",
+  "w": 1600,
+  "h": 899,
+  "title": "File:Red bell pepper in food processor.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_bell_pepper_in_food_processor.jpg",
+  "artist": "Teemeah",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "red peppers in a food processor bowl",
+  "source": "wikimedia commons"
+ },
+ "grill": {
+  "file": "src/grill.jpg",
+  "w": 1600,
+  "h": 1032,
+  "title": "File:Grilled vegetables (2).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Grilled_vegetables_(2).jpg",
+  "artist": "liz west from Boxborough, MA",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "charred vegetables on a grill",
+  "source": "wikimedia commons"
+ },
+ "rice": {
+  "file": "src/rice.jpg",
+  "w": 1600,
+  "h": 1205,
+  "title": "File:Basmati rice in pot.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Basmati_rice_in_pot.jpg",
+  "artist": "Anselm Schüler",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "cooked rice in a pot",
+  "source": "wikimedia commons"
+ },
+ "rest": {
+  "file": "src/rest.jpg",
+  "w": 1600,
+  "h": 1172,
+  "title": "File:Craisin bread dough.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Craisin_bread_dough.jpg",
+  "artist": "Ruth Hartnup",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "note": "risen dough in a glass bowl",
+  "source": "wikimedia commons"
+ },
+ "cauliflower": {
+  "file": "src/cauliflower.jpg",
+  "w": 1600,
+  "h": 2133,
+  "title": "File:Liat Portal for Foodie Disorder – Whole roasted cauliflower.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_%E2%80%93_Whole_roasted_cauliflower.jpg",
+  "artist": "HaJunkiyada",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "whole roasted cauliflower (portrait)",
+  "source": "wikimedia commons"
+ },
+ "mafrum": {
+  "file": "src/mafrum.jpg",
+  "w": 1600,
+  "h": 905,
+  "title": "File:מפרום ביתי מסורתי.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%A4%D7%A8%D7%95%D7%9D_%D7%91%D7%99%D7%AA%D7%99_%D7%9E%D7%A1%D7%95%D7%A8%D7%AA%D7%99.jpg",
+  "artist": "אריק",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "focus": [
+   0.6,
+   0.45
+  ],
+  "note": "homemade mafrum on couscous (weak photo: one piece on a plain white plate)",
+  "source": "wikimedia commons"
+ },
+ "matbucha": {
+  "file": "src/matbucha.jpg",
+  "w": 1600,
+  "h": 1432,
+  "title": "File:2008 04 23 - Laurel - Sauce.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:2008_04_23_-_Laurel_-_Sauce.JPG",
+  "artist": "Andrew Bossi",
+  "license": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "cooked tomato and pepper sauce in a pan (title: a sauce; looks like matbucha)",
+  "source": "wikimedia commons"
+ },
+ "fry": {
+  "file": "src/fry.jpg",
+  "w": 1000,
+  "h": 667,
+  "title": "Pan frying the crabcakes",
+  "page": "https://www.flickr.com/photos/49889671@N03/5906290022",
+  "artist": "Didriks",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "focus": [
+   0.4,
+   0.6
+  ],
+  "note": "crab cakes pan frying, spatula",
+  "source": "openverse/flickr"
+ },
+ "roast": {
+  "file": "src/roast.jpg",
+  "w": 1024,
+  "h": 768,
+  "title": "Roasted Vegetables",
+  "page": "https://www.flickr.com/photos/13083246@N03/4145260189",
+  "artist": "pdstahl",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "roasted vegetables in a roasting pan",
+  "source": "openverse/flickr"
+ },
+ "shape": {
+  "file": "src/shape.jpg",
+  "w": 1024,
+  "h": 845,
+  "title": "Meatballs.",
+  "page": "https://www.flickr.com/photos/79729522@N00/177153062",
+  "artist": "Bohman",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "shaped raw meatballs in rows (no hands)",
+  "source": "openverse/flickr"
+ },
+ "stuff": {
+  "file": "src/stuff.jpg",
+  "w": 1023,
+  "h": 772,
+  "title": "Stuffed Peppers",
+  "page": "https://www.flickr.com/photos/94513428@N00/3921374103",
+  "artist": "suavehouse113",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "stuffed peppers in a pot",
+  "source": "openverse/flickr"
+ },
+ "soak": {
+  "file": "src/soak.jpg",
+  "w": 1024,
+  "h": 765,
+  "title": "Soaked chickpeas",
+  "page": "https://www.flickr.com/photos/59269793@N08/5473530686",
+  "artist": "GetSelfSufficient",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "soaked chickpeas in a bowl",
+  "source": "openverse/flickr"
+ },
+ "serve": {
+  "file": "src/serve.jpg",
+  "w": 1024,
+  "h": 683,
+  "title": "Plated food",
+  "page": "https://www.flickr.com/photos/159273781@N04/30669335908",
+  "artist": "Park City Area Restaurant",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "plated seared tuna with garnish",
+  "source": "openverse/flickr"
+ },
+ "stir": {
+  "file": "src/stir.jpg",
+  "w": 1024,
+  "h": 768,
+  "title": "Day 98 - More Pie",
+  "page": "https://www.flickr.com/photos/33987777@N00/2131629044",
+  "artist": "Phil and Pam",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "focus": [
+   0.75,
+   0.6
+  ],
+  "note": "pot on a stove with a spoon",
+  "source": "openverse/flickr"
+ },
+ "syrup": {
+  "file": "src/syrup.jpg",
+  "w": 1024,
+  "h": 681,
+  "title": "Boiling Sugar Syrup",
+  "page": "https://www.flickr.com/photos/70757891@N00/3120628670",
+  "artist": "grongar",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "boiling sugar syrup, close-up",
+  "source": "openverse/flickr"
+ },
+ "spice": {
+  "file": "src/spice.jpg",
+  "w": 1024,
+  "h": 768,
+  "title": "Spice Bowls",
+  "page": "https://www.flickr.com/photos/10485077@N06/51731131430",
+  "artist": "edenpictures",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "note": "spices in bowls at a market",
+  "source": "openverse/flickr"
+ },
+ "season": {
+  "file": "src/season.jpg",
+  "w": 1024,
+  "h": 683,
+  "title": "Chef sprinkling salt",
+  "page": "https://www.rawpixel.com/image/5911940/image-aesthetic-public-domain-hand",
+  "artist": "",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "focus": [
+   0.55,
+   0.45
+  ],
+  "note": "hand sprinkling salt, dark background",
+  "source": "openverse/rawpixel"
+ },
+ "layer": {
+  "file": "src/layer.jpg",
+  "w": 1280,
+  "h": 1041,
+  "title": "File:Lasagna (1).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lasagna_(1).jpg",
+  "artist": "jeffreyw",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "note": "lasagna layers",
+  "source": "wikimedia commons"
+ },
+ "sofrito": {
+  "file": "src/sofrito.jpg",
+  "w": 1024,
+  "h": 768,
+  "title": "Chicken Stew",
+  "page": "https://www.flickr.com/photos/70522326@N00/1205814362",
+  "artist": "rovingI",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "focus": [
+   0.35,
+   0.45
+  ],
+  "note": "a similar dish: braised chicken with potatoes (no free photo of sofrito)",
+  "source": "openverse/flickr"
+ },
+ "tbit": {
+  "file": "src/tbit.jpg",
+  "w": 1024,
+  "h": 768,
+  "title": "Jerk Chicken, Saffron Rice and Vegetables",
+  "page": "https://www.flickr.com/photos/78428166@N00/6255541929",
+  "artist": "Tobyotter",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "note": "a similar dish: yellow rice with chicken (no free photo of tbit)",
+  "source": "openverse/flickr"
+ },
+ "pkaila": {
+  "file": "src/pkaila.jpg",
+  "w": 1023,
+  "h": 680,
+  "title": "Beef Stew with Tomatoes and Spinach",
+  "page": "https://www.flickr.com/photos/68117449@N08/8943958338",
+  "artist": "tsearcher2011",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "focus": [
+   0.6,
+   0.45
+  ],
+  "note": "a similar dish: beef in a dark green herb sauce (no free photo of pkaila)",
+  "source": "openverse/flickr"
+ }
+}

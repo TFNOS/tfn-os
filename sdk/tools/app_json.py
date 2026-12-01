@@ -119,6 +119,10 @@ def from_repo(name):
     paths = [mk_app.src_path(s) for s in srcs if s not in mod_srcs]
     lib_paths = [mk_app.src_path(s) for s in mod_srcs]
     folder = os.path.dirname(paths[0])
+    if a.get('with'):
+        # an app whose app_t is in the object of another app ("with": SUNSET in CRUISE): its app.json is in a folder
+        # of its own (apps/<id>/), with the sources of the folder of the other app
+        folder = os.path.join(ROOT, 'apps', a['sym'][4:])
     j = {'tfn_app': 1, 'name': a['name'], 'sym': a['sym'], 'group': a.get('group', 'GAMES')}
     for k in ('emoji', 'new', 'form', 'form_help', 'oauth', 'class'):
         if a.get(k):
@@ -159,7 +163,8 @@ def finish(j, folder, paths):
     if raw:
         j['idf'] = 'all'
     pid = j['sym'][4:]
-    st = os.path.join(folder, 'store.json')
+    # (the store text is in store.json of the folder of the first source: for a "with" app, the other app's folder)
+    st = os.path.join(os.path.dirname(paths[0]) if paths else folder, 'store.json')
     if os.path.exists(st):
         d = json.load(open(st, encoding='utf-8')).get(pid, {})
         if d:

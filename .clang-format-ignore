@@ -120,3 +120,32 @@ libs/interfont/sb_fonts.inc
 main/standby_roots.inc
 # the case tables of DETECTIVE (made by apps/detective/tools/mk_cases.py)
 # the app list of TALK (made by apps/talk/tools/mk_apps.py from main/apps.json)
+# the made files of CRUISE, KEEPER, AFTER HOURS 3D, RIM RUNNER, RECIPES and WINE HELPER
+apps/ah3d/a3_logic.inc
+apps/ah3d/a3_rules.h
+apps/ah3d/a3_rules.inc
+apps/ah3d/a3_scene.c
+apps/ah3d/a3_scene.h
+apps/ah3d/a3_scene_t5.inc
+apps/ah3d/a3_sfx.c
+apps/ah3d/a3_sfx.h
+apps/cruise/cruise_b_tlv.inc
+apps/cruise/cruise_music.c
+apps/cruise/cruise_tlv.c
+apps/cruise/cruise_tlv.h
+apps/cruise/sunset_font.inc
+apps/cruise/sunset_hd.inc
+apps/cruise/sunset_music.c
+apps/keeper/keeper_music.c
+apps/recipes/rc_data.c
+apps/recipes/rc_font.c
+apps/recipes/rc_sfx.c
+apps/recipes/rc_sfx.h
+apps/wine/wn_data.c
+apps/wine/wn_data.h
+apps/wine/wn_sfx.c
+apps/wine/wn_sfx.h
+apps/rim_runner/rr_music.c
+apps/rim_runner/rr_sfx.c
+apps/rim_runner/rr_sfx.h
+apps/rim_runner/rr_music.h
