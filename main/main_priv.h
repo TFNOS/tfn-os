@@ -53,7 +53,6 @@
 #include "tunes.h"
 #include "power.h"
 #include "alarm.h"
-#include "oref.h"
 #include "rf_native.h"
 
 #define PWR_HOLD_MS    2000
@@ -99,6 +98,7 @@ bool mai_app_runs(void);
 extern int mai_key_presses;
 void mai_pwr_key_poll(int64_t t);
 void mai_boot_key_poll(int64_t t);
+void mai_keys_two_poll(int64_t t);  // KEY B of an app with APP_KEY_TWO
 void mai_calm_wait(int ms);
 bool mai_pull_allow(void);
 bool tennis_two_players(void);

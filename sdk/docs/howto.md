@@ -72,9 +72,11 @@ ask for an ABI name ([raw.md](raw.md)).
 - `new`: `true` puts the app at the front of its group with the NEW pill. New games and games in progress go
   first. Keep it until the game is done.
 - `srcs`: the own files of the app (the `.c` files only; the `.inc` files come in by `#include`).
-- `uses`: the shared modules of `libs/` (the `modules` part of the file lists them). The firmware build and the host
-  tests compile them, but `mk_app.py` does NOT compile them into an app file. A module whose names are in the ABI
-  (`midi_bg`, `duo`, `instr`, `drumkit`, `tfsfx`, `tfphys`, `tfnet`, `tfmqtt`, `zimread`, `zstd`) needs nothing more:
+- `uses`: the shared modules of `libs/` (the `modules` part of the file lists them). The host tests compile them. A
+  firmware module is in the firmware build, and `mk_app.py` does NOT compile it into an app file. An app module
+  (`"app": true`: `tfphys`, `tfmqtt`, `zimread`, `zstd`, `sdrdsp`, `strokefont`, `toon`, `scn`) is not in the
+  firmware: `mk_app.py` compiles its sources into the app file (`"libs"` of `app.json`). A module whose names are in
+  the ABI (`midi_bg`, `duo`, `instr`, `drumkit`, `tfsfx`, `tfnet`) needs nothing more:
   include its `.h` file in the SDK form (`#include "midi_bg/midi_bg.h"`, not `"../../libs/midi_bg/midi_bg.h"` and
   not `"midi_bg.h"`: CI checks it). A lib whose names are not in the ABI (for example `kscroll`) is a header or a source that the app
   compiles itself, only for the app file build:
@@ -342,7 +344,8 @@ glows, soft shadows, a light that changes.
 
 `libs/toon` draws puppets (a big head, noodle arms, gloves, squash and stretch) into a low-resolution buffer, with
 a stage and a VHS filter. A new puppet is a set of shapes and a pose table in C. Use it for a cartoon fighter or a
-cartoon cast. The camera check `cam_check.c` (FIGHT) proves that the zoom never hides the action.
+cartoon cast. It is an app module, not a part of the firmware: write `"uses": ["toon"]` in `main/apps.json`, and the
+app file gets its code (`"libs"` in `app.json`). The camera check `cam_check.c` (FIGHT) proves that the zoom never hides the action.
 
 ### 3.3 Class C: code-drawn quest scenes
 
@@ -613,16 +616,25 @@ static void render(int64_t now)
 - The permission classes: `background`, `notify`, `secret`.
 - The account apps (GMAIL, TELEGRAM, REDDIT) run on the board: they do not need a computer or a server.
 
-### 4.5 A service of the system (it must work while another app is open)
+### 4.5 A service (it must work while another app is open)
 
-Some work must go on when the app is closed: an alarm that rings, a timer of the kitchen. An app file cannot do it: its
-code goes when it closes. Then the work goes into a small service in the firmware, and the app only edits it.
+Some work must go on when the app is closed: a watch of a public alert, an alarm that rings. Its code goes when the
+app closes, so there are two ways:
+
+- **A background service of the app file** (the first choice; ABI rev 35): the watcher of the app (`watch.elf`, 4.4)
+  asks for a short tick with `watch_service(period_ms, tick)` in its `init()`. The tick runs each 2 s or more, also
+  in another app and with the screen off. From it, `tfn_notify_alert(title, text, link, TFN_NOTIFY_WAKE |
+  TFN_NOTIFY_SOUND | TFN_NOTIFY_OPEN)` wakes the screen, plays the alert sound and opens the app with the link as its
+  argument. **Read:** [notify.md](notify.md) section 4. **Copy:** `apps/home_front/hf_svc.c` with
+  `apps/home_front/app_homefront.c`.
+- **A service in the firmware**, when the work needs a name that a watcher cannot have, or must work with no app at
+  all. The app only edits it.
 
 **Copy:** `main/alarm.c` with `apps/clock`. The service keeps the alarms in the NVS, finds the next ring, rings also
 when the board is muted, wakes the screen and opens CLOCK with the argument `"ring"` (`app_launch_arg()`). The app
 edits the list (`alarm_set()`) and stops or snoozes the ring (`alarm_stop()`, `alarm_snooze()`).
 
-**The cost:** a new service is firmware: its names go into the ABI (a new revision, `abi_gen.py`), and the boards get
+**The cost of a firmware service:** it is firmware: its names go into the ABI (a new revision, `abi_gen.py`), and the boards get
 it only with the next firmware release. Write the service, its ABI names, its PC stubs (`tests/host/stubs.c`) and
 the app in one branch. With no alarm, the service must do nothing (no task wake): an optional feature has ZERO effect
 when it is not in use (AGENTS.md section 7.3).
@@ -658,7 +670,7 @@ a pin (`libs/rfpulse`) and the decoders (`libs/rfdecode`, `libs/irdecode`, pure 
 
 ### 4.9 Two boards
 
-**Copy:** `apps/pong` (`NET_*` code), `apps/rally`, `main/app_walkie.c` (a firmware app).
+**Copy:** `apps/pong` (`NET_*` code), `apps/talkie` (the voice between two boards).
 
 - `net2.h`: the lobby (each board sends HELLO; the faster board is the HOST), the state packets of the HOST, the
   inputs of the CLIENT in the time of the HOST, the effect events. Only friends pair (SETTINGS > FRIENDS).
@@ -715,6 +727,26 @@ file thus needs a new ABI name (raw.md section 6) and a firmware release first.
 - Some games get MIDI music from a composer. Do not write new music for a game when its composer writes the MIDI.
   The MIDI source folders are READ ONLY: copy what you need into the work folder.
 - A test of the music: no late music blocks in the board log (the music task logs a late block).
+
+### 5.1 The vibration (tfn/haptic.h, ABI rev 35)
+
+A board with a vibration motor (`BOARD_HAPTIC`: the M5Stack StopWatch) vibrates; on the other boards each call does
+nothing, so a game calls the same names on all boards. The user sets the strength in SETUP (VIBRATION: OFF, LIGHT,
+NORMAL, STRONG) and the ticks of the UI (TOUCH VIBRATION).
+
+- The system vibrates by itself for the effects of `sfx_play(SFX_*)` (a bump, a crash, a win, a loss ...), the clicks
+  of `sfx_ui()`, the alerts of `audio_alert()` (the notices, the alarms, the timers) and the keys of the board. A game
+  that uses only `sfx_play` needs no more work.
+- A game with its own effects (`libs/tfsfx`, samples) calls `haptic_play(HAPTIC_*)` at the same place as the sound of
+  an event: `HAPTIC_TICK` (a coin, a small step), `HAPTIC_TAP` (a placed piece, a shot), `HAPTIC_BUMP` (a landing, a
+  wall), `HAPTIC_HIT` (a hit on the player), `HAPTIC_BOOM` (an explosion, a crash), `HAPTIC_SUCCESS` (a goal, a level
+  done), `HAPTIC_FAIL` (the end of a life or of the game). Put the map in the one sound function of the game (an
+  effect id -> a pattern), not at each call.
+- `haptic_pulse(ms, strength)` gives one pulse (a rumble that follows the speed of a car: a short pulse each 100 ms).
+- Do not vibrate on frequent events (each frame, each step of a walk, a tick of a clock): a vibration must mean
+  something. A weaker pattern does not cut a stronger one that plays.
+- The console: `hap <0..9>` plays a pattern, `hap p <ms> <strength>` a pulse, `hap lvl <0..3>` the level; `quiet 1`
+  stops the motor too.
 
 ---
 

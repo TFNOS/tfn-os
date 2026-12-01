@@ -1,0 +1,19 @@
+{
+ "tfn_app": 1,
+ "name": "CRUISE",
+ "sym": "app_cruise",
+ "group": "GAMES",
+ "emoji": "🚲",
+ "icon": "icon.png",
+ "srcs": [
+  "app_cruise.c",
+  "cruise_tlv.c",
+  "cruise_music.c",
+  "sunset_music.c"
+ ],
+ "idf": "all",
+ "store": {
+  "en": "A pixel-art bike ride along the Tel Aviv promenade through one sunset. There are no coins, no timer and no score. Turn the board like a steering wheel. Tilt to change speed, and tap to ring the bell. Stop for 11 short missions. With music.",
+  "he": "רכיבה באמנות פיקסלים על אופניים בטיילת של תל אביב, לאורך שקיעה אחת. אין מטבעות, אין שעון ואין ניקוד. סובבו את הלוח כמו הגה. הטו כדי לשנות מהירות, וגעו כדי לצלצל בפעמון. עצרו ל-11 משימות קצרות. עם מוזיקה."
+ }
+}

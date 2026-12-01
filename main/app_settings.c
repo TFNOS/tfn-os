@@ -77,6 +77,10 @@ static int ctrl_right(int r)
         return CTRL_SOUND;
     case R_UISND:
         return CTRL_UISND;
+    case R_HAPTIC:
+        return CTRL_HAPTIC;
+    case R_HAPUI:
+        return CTRL_HAPUI;
     case R_USBSND:
         return CTRL_USBSND;
     case R_ROTATE:
@@ -429,6 +433,14 @@ static void do_ctrl(int c)
         audio_set_ui_sounds(!audio_ui_sounds());
         sfx_ui(SFX_CLICK);
         break;
+    case CTRL_HAPTIC:  // VIBRATION: the next strength; the motor shows it
+        haptic_set_level((haptic_level() + 1) % 4);
+        haptic_play(HAPTIC_SUCCESS);
+        break;
+    case CTRL_HAPUI:  // TOUCH VIBRATION: the ticks of the UI
+        haptic_set_ui(!haptic_ui_on());
+        sfx_ui(SFX_CLICK);
+        break;
     case CTRL_USBSND:  // SOUND TO USB: the board as a USB sound input for a computer
         usb_audio_set_mode(usb_phones_supported() ? (usb_audio_mode() + 1) % 3 : usb_audio_mode() ? 0 : 1);
         sfx_ui(SFX_CLICK);
@@ -625,6 +637,9 @@ static void set_init(void)
         }
         if (GUARD_BUILD && r == R_PUB) {
             continue;  // (a protected build: its own app key, device_guard.h)
+        }
+        if (!BOARD_HAPTIC && (r == R_HAPTIC || r == R_HAPUI)) {
+            continue;  // (no motor)
         }
         if (BOARD_WHEEL && (r == R_USBSND || r == R_SKEY)) {
             continue;  // (the Watcher: its USB-C goes to a USB-UART

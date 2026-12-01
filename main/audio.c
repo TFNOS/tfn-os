@@ -32,6 +32,7 @@
 #include "board.h"
 #include "audio.h"
 #include "settings.h"
+#include "haptic.h"
 
 static const char *TAG = "audio";
 
@@ -744,7 +745,7 @@ void audio_drone(int ch, float hz, int vol, wave_t wave)
     s_drone[ch].wave = (uint8_t)wave;
 }
 
-// ---------------------------------------------------------------- the voice stream (WALKIE)
+// ---------------------------------------------------------------- the voice stream (TALKIE)
 #define STREAM_N 12288  // about 0.5 s
 static int16_t *s_stream;
 static volatile uint32_t s_st_w, s_st_r;  // write and read counts (the ring: modulo STREAM_N)
@@ -1717,6 +1718,7 @@ void audio_alert(const tune_note_t *notes, int n, int vol)
     }
     s_muted = false;
     audio_set_volume(vol);
+    haptic_alert(ms);
     s_alert_end = esp_timer_get_time() / 1000 + ms + 400;
     sfx_msg_t m = {.id = SFX_COUNT + 2, .tune = notes, .tune_n = (uint16_t)n};
     msg_send(&m);
@@ -2006,6 +2008,7 @@ void audio_init(void)
 
 void sfx_play(sfx_t sfx)
 {
+    haptic_sfx(sfx);
     if (s_queue && !s_muted) {
         sfx_msg_t m = {.id = (uint8_t)sfx};
         xQueueSend(s_queue, &m, 0);
@@ -2027,6 +2030,7 @@ void audio_set_ui_sounds(bool on)
 }
 void sfx_ui(sfx_t sfx)
 {
+    haptic_ui();
     if (s_queue && !s_muted && audio_ui_sounds()) {
         sfx_msg_t m = {.id = SFX_COUNT + 5};
         m.tune_n = (uint16_t)sfx;

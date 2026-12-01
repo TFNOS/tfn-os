@@ -42,7 +42,8 @@ The board layer has one driver file for each kind (it compiles only for its own 
 | `main/board.c` | The driver of the Waveshare ESP32-S3-Touch-LCD-3.49 (kind `lcd349`) |
 | `main/board_cores3.c` | The driver of the M5Stack CoreS3 and CoreS3 SE (kind `cores3`) |
 | `main/board_amoled.c` | The driver of the Waveshare ESP32-S3-Touch-AMOLED-1.8 (kind `am18`) |
-| `main/board_am175.c` | The driver of the Waveshare ESP32-S3-Touch-AMOLED-1.75C (kind `am175`) |
+| `main/board_am175.c` | The driver of the Waveshare ESP32-S3-Touch-AMOLED-1.75C (kind `am175`) and of the M5Stack StopWatch (kind `stopwatch`: the same panel; `BOARD_KIND_STOPWATCH`) |
+| `main/haptic.c` | The vibration (tfn/haptic.h): the patterns and the settings; a board with a motor gives `board_haptic()` |
 | `main/board_watcher.c` | The driver of the Seeed SenseCAP Watcher (kind `watcher`) |
 | `main/board_tab5.c` | The driver of the M5Stack Tab5, ESP32-P4 (kind `tab5`) |
 | `main/board_common.c` | The weak default functions for the parts that a board does not have |
@@ -72,7 +73,7 @@ The core has these groups of files:
 | The console | `main/console.c` (the command table) and `main/console_*.c` (the commands) |
 | The update | `main/ota.c` |
 | The runtime of the app packages | `main/tfn_app.c`, `main/tfn_load.c`, `main/tfn_install.c`, `main/tfn_scan.c`, `main/tfn_icons.c`, `main/tfn_watch.c`, `main/tfn_store.c`, `main/tfn_web.c` |
-| The system apps | `main/app_menu.c` (with `main/menu_*.c`), `main/app_settings.c` (SETUP), `main/app_files.c` (FILES), `main/app_store.c` (STORE), `main/app_gamepad.c`, `main/app_walkie.c` |
+| The system apps | `main/app_menu.c` (with `main/menu_*.c`), `main/app_settings.c` (SETUP), `main/app_files.c` (FILES), `main/app_store.c` (STORE) |
 
 `main/apps.json` is the one list of the apps and of the core files. `main/apps_gen.py` reads it at each CMake
 configure and writes the lists of the build into the build folder. Do not edit the made lists by hand.
@@ -90,7 +91,9 @@ The colours of the system screens have names in `main/tfn/theme.h`.
 
 - `libs/<module>/` holds the code that more than one app uses: for example `libs/tfsfx` (the MP3 effects),
   `libs/tfnet` (HTTP and JSON for the apps), `libs/tfphys` (the physics), `libs/zimread` and `third_party/zstd` (the offline
-  ZIM reader), `libs/kscroll` (the momentum scroll).
+  ZIM reader), `libs/kscroll` (the momentum scroll). A module is in the firmware (its names are ABI names), or it is an
+  app module (`"app": true` in `main/apps.json`: `tfphys`, `zimread`, `zstd` ...): each app file that uses it has
+  its code.
 - `apps/<app>/` holds one app: its sources, its `store.json` (the text of the store) and its tools.
 
 An app is built in (it is in the firmware) or it is an app package (the board installs it from the store or from a
@@ -104,7 +107,6 @@ The extras are optional features of the core. Each extra has a Kconfig option in
 
 | Option | The feature |
 | --- | --- |
-| `CONFIG_TFN_EXTRA_OREF` | HOME FRONT ALERTS: the alerts of Pikud HaOref in the background (`main/oref.c`) |
 | `CONFIG_TFN_EXTRA_HA` | The Home Assistant client and its board web page (`main/ha.c`, `main/web_ha.c`) |
 | `CONFIG_TFN_EXTRA_WEBCAM` | The web camera page (`main/webcam.c`) |
 | `CONFIG_TFN_EXTRA_RF_NATIVE` | The WiFi receiver as a receiver of I/Q samples (`main/rf_native.c`, `main/rf_test.c`) |
@@ -135,7 +137,7 @@ gives the tasks of the OS (the name, the core, the priority, the file):
 | `console` | 0 | 2 | `main/console.c` | The USB serial console |
 | `lan` | 0 | 6 | `main/lan.c` | The UDP beacons and the link packets on the WiFi network |
 | `alarm` | 1 | 2 | `main/alarm.c` | The alarms and the timers of CLOCK |
-| `watch` | 0 | 1 | `main/tfn_watch.c` | The background checks of the app packages |
+| `watch` | 1 | 1 | `main/tfn_watch.c` | The background checks and the background services of the app packages |
 | `store` | 1 | 2 | `main/app_store.c` | The network work of STORE (only while STORE is open) |
 | `iconpre` | 0 | 1 | `main/tfn_app.c` | The read of all menu icons at the start (only with 32 MB of PSRAM) |
 | `hid_tx` | any | 5 | `main/bt_pad.c` | The Bluetooth gamepad and keyboard reports |
@@ -274,6 +276,14 @@ An app package can have a second small part, `watch.elf`. The board keeps it in 
 background rounds of the `watch` task (one wake of the radio for all the apps that are due). A check cannot draw,
 play a sound or read the touch. It has about 8 s; after three faults in a row the board turns it off.
 `main/tfn_watch.c` has this code and the secret store of the apps (`tfn_secret_get()`, `tfn_secret_set()`).
+
+A watcher can also ask for a **background service** (`watch_service()`, the permission class `service`): a tick each
+2 s or more on the same task, also in another app and with the screen off. `main/watch_svc.c` has the rules (2
+services at most, a budget of 5 s for a tick, 5 slow ticks in a row stop it, the switch of the user in SETUP >
+NOTIFICATIONS). From a tick, `tfn_notify_alert()` (`main/notify.c`) posts a notice; the main loop
+(`notify_alert_tick()`) then wakes the screen, plays the alert sound and opens the app. A running service keeps the
+WiFi on (`watch_busy()`) and the board from the automatic POWER OFF. The app HOME FRONT uses it
+(`apps/home_front/hf_svc.c`).
 
 ## 5. The store client
 

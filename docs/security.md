@@ -157,7 +157,7 @@ this section are the target.
 | --- | --- | --- |
 | FRIENDS | MAC + name, learned with a tap | device key + name + MAC hint + flags (can call, can WAKE); a pairing with check digits |
 | Lobbies, 2-board games | the HELLO lists the MACs of the friends | the HELLO lists device IDs, with a tag of the pool key or the friend key |
-| WALKIE / TALKIE | plain voice; each friend can WAKE | encrypted voice; WAKE only from roles or friends with the WAKE flag |
+| TALKIE | plain voice; each friend can WAKE | encrypted voice; WAKE only from roles or friends with the WAKE flag |
 | Radio and LAN packets | no proof, a small replay window | link v4: a pool tag, a sender ID, a counter, a MAC tag; a board drops the packets of other pools |
 | LAN beacon | name + open app, on each WiFi network | only inside a pool, encrypted with the pool key; a single board sends none |
 | Manager | finds and claims each board | adopted on the board screen; one for each pool; its own key |
@@ -173,7 +173,7 @@ this section are the target.
 | 0 | The fixes of section 3 |
 | 1 | The device keys; signed OTA; the list of trusted publisher keys |
 | 2 | Pools, the signed pool profile, the pairing with check digits, link v4 |
-| 3 | Friends across pools, encrypted WALKIE, a signed hub directory |
+| 3 | Friends across pools, encrypted TALKIE, a signed hub directory |
 | 4 | The public pool manager `poolmgr` ([poolmgr.md](poolmgr.md)): a command line program on the computer of the pool. It has no web page and no admin route on the network: a change of the pool comes from a command on the computer, or from its background command after a LEAVE on a board. Each board joins with the 6 digits and a tap on ALLOW. Key R is only in an encrypted file. The program checks each firmware file before it sends it, and the board checks it again |
 
 ### 4.4 The store and the release keys

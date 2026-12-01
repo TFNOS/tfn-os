@@ -2,6 +2,7 @@
 #include "tfn_app_priv.h"
 #include "tfn_speech.h"
 #include "tfn_listen.h"
+#include "power.h"
 
 static const char *TAG = "tfn";
 
@@ -75,6 +76,7 @@ static void watch_unload(int w)
     }
     tfa_speech_slot_gone(w);  // (a voice module: it closes before its code goes)
     tfa_listen_slot_gone(w);  // (the ears of TALK: the same)
+    watch_svc_drop(w);        // (its service: watch_svc.c)
     esp_elf_deinit(&W->elf);
     size_t bytes = 0;
     int n = tfa_own_release_o(&W->own, &bytes);
@@ -228,15 +230,75 @@ static volatile bool s_wrun, s_wany;  // a round runs now; a watcher is on
 
 bool watch_busy(void)
 {
-    return s_wrun || (s_wany && watch_every() && esp_timer_get_time() / 1000 >= s_wnext);
+    return s_wrun || watch_service_active() || (s_wany && watch_every() && esp_timer_get_time() / 1000 >= s_wnext);
+}
+
+// ---------------------------------------------------------------- the background services (watch.h)
+bool watch_service(uint32_t period_ms, void (*tick)(void))
+{
+    // (only a watcher: its init() or a check, on the watch task)
+    if (tfa_wcur < 0 || !tfa_on_watch_task()) {
+        return false;
+    }
+    const wslot_t *W = &tfa_w[tfa_wcur];
+    const int i = watch_svc_add(tfa_wcur, W->id, W->name, W->code, period_ms, tick, esp_timer_get_time() / 1000);
+    if (i < 0) {
+        ESP_LOGW(TAG, "%s: no background service (no place for more than %d, or off after a fault)", W->id,
+                 WATCH_SVC_MAX);
+        return false;
+    }
+    ESP_LOGI(TAG, "%s: a background service, a tick each %lu ms%s", W->id, (unsigned long)watch_svc_tab[i].period,
+             watch_svc_tab[i].user_off ? " (the user stopped it)" : "");
+    return true;
+}
+int watch_service_state(void)
+{
+    const char *id = tfa_secret_owner();
+    const tfn_entry_t *e = id ? tfn_entry_by_id(id) : NULL;
+    return watch_svc_state(id, e ? e->code : 0);
+}
+// the due ticks (the watch task, with the lock of the watchers): each one as a check (the crash guard, the faults)
+static void svc_run_due(void)
+{
+    for (int k = 0; k < WATCH_SVC_MAX; k++) {
+        const int64_t now = esp_timer_get_time() / 1000;
+        const int i = watch_svc_due(now);
+        if (i < 0) {
+            return;
+        }
+        watch_svc_t *S = &watch_svc_tab[i];
+        s_wguard.code = S->code;
+        memcpy(s_wguard.id, S->id, sizeof s_wguard.id);  // (both 24 bytes)
+        s_wguard.id[sizeof s_wguard.id - 1] = 0;
+        s_wguard.magic = WGUARD_MAGIC;
+        tfa_wcur = S->slot;
+        S->tick();
+        tfa_wcur = -1;
+        s_wguard.magic = 0;
+        const int64_t end = esp_timer_get_time() / 1000;
+        const char *why = NULL;
+        if (!watch_svc_done(i, end, (int)(end - now), &why)) {
+            char t[64];
+            snprintf(t, sizeof t, "%s: THE BACKGROUND SERVICE IS OFF", S->name);
+            notify_post(NT_SYSTEM, t, why, "");
+            ESP_LOGE(TAG, "the service of %s is off: %s", S->id, why);
+        } else if ((int)(end - now) > WATCH_SVC_BUDGET_MS) {
+            ESP_LOGW(TAG, "the service tick of %s took %d ms", S->id, (int)(end - now));
+        }
+    }
 }
 
 static void watch_task(void *arg)
 {
     (void)arg;
     int64_t wait_from = 0;
+    int64_t round_at = esp_timer_get_time() / 1000;  // (the rounds: each 5 s; the services wake the task between)
     for (;;) {
-        vTaskDelay(pdMS_TO_TICKS(5000));
+        const int64_t t = esp_timer_get_time() / 1000;
+        const int64_t wait = watch_svc_wait(t, round_at + 5000 - t);
+        if (wait > 0) {
+            vTaskDelay(pdMS_TO_TICKS(wait < 10 ? 10 : wait));
+        }
         const int64_t now = esp_timer_get_time() / 1000;
         if (s_wgen != tfa_gen) {
             xSemaphoreTake(s_wlock, portMAX_DELAY);
@@ -244,6 +306,17 @@ static void watch_task(void *arg)
             watch_sync();
             xSemaphoreGive(s_wlock);
         }
+        if (watch_svc_due(now) >= 0) {
+            xSemaphoreTake(s_wlock, portMAX_DELAY);
+            power_idle1_hold(true);  // (core 1: a TLS start can hold the CPU for a second)
+            svc_run_due();
+            power_idle1_hold(false);
+            xSemaphoreGive(s_wlock);
+        }
+        if (now - round_at < 5000) {
+            continue;
+        }
+        round_at = now;
         const int every = watch_every();
         bool any = false, force = s_wforce;
         for (int w = 0; w < WMAX; w++) {
@@ -268,6 +341,7 @@ static void watch_task(void *arg)
         s_wforce = false;
         xSemaphoreTake(s_wlock, portMAX_DELAY);
         s_wrun = true;
+        power_idle1_hold(true);
         int ran = 0;
         for (int w = 0; w < WMAX; w++) {
             wslot_t *W = &tfa_w[w];
@@ -275,6 +349,7 @@ static void watch_task(void *arg)
             if (!W->on || (!force && W->last && now - W->last < (int64_t)per * 60000 - 30000)) {
                 continue;
             }
+            svc_run_due();  // (a service tick does not wait for the whole round)
             s_wguard.code = W->code;
             memcpy(s_wguard.id, W->id, sizeof s_wguard.id);  // (both 24 bytes)
             s_wguard.id[sizeof s_wguard.id - 1] = 0;
@@ -297,6 +372,7 @@ static void watch_task(void *arg)
             }
         }
         s_wrun = false;
+        power_idle1_hold(false);
         xSemaphoreGive(s_wlock);
         if (ran) {
             ESP_LOGI(TAG, "a background round: %d checks (the stack of the task: %u bytes never used)", ran,
@@ -328,9 +404,10 @@ void watch_init(void)
     }
     s_wlock = xSemaphoreCreateMutex();
     // (an internal stack: a check writes files and uses TLS, and a task with its stack in PSRAM cannot run while the
-    // flash writes)
+    // flash writes. Core 1: a TLS start of a check or a service tick holds the CPU for up to 2 s, and the main loop of
+    // the apps is on core 0)
     if (s_wlock) {
-        xTaskCreatePinnedToCore(watch_task, "watch", 8192, NULL, 1, &tfa_wtask, 0);
+        xTaskCreatePinnedToCore(watch_task, "watch", 8192, NULL, 1, &tfa_wtask, 1);
     }
 }
 
@@ -348,7 +425,11 @@ int tfn_watch_json(char *o, int max)
                       n++ ? "," : "", W->id, W->every, W->last ? (long long)((now - W->last) / 1000) : -1LL, W->last_ms,
                       W->faults, (unsigned)W->own.live);
     }
-    k += snprintf(o + k, max - k, "]}");
+    k += snprintf(o + k, max - k, "],\"services\":");
+    if (k < max - 8) {
+        k += watch_svc_json(o + k, max - k - 2, now);
+    }
+    k += snprintf(o + k, max - k, "}");
     return k < max ? k : max - 1;
 }
 

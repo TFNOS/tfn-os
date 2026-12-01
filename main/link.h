@@ -20,10 +20,6 @@ bool link_in_use(void);
 // The state of the radio and the statistics of the WiFi driver in the log (a diagnosis: the console "wifistat"; link_send
 // calls it once when each send is refused for 1 s).
 void link_diag(const char *why);
-// QUIET (WALKIE with the screen off, no voice, the friend on the LAN / VPN): the WiFi power save comes back while the
-// link is on; the LAN copy of each packet carries the link (an ESP-NOW packet can come late or not at all).
-// link_start() and link_stop() end it.
-void link_quiet(bool quiet);
 bool link_quiet_on(void);
 // The sends since the start and the sends that the radio refused (the tests log them)
 void link_stats(uint32_t *sent, uint32_t *failed);

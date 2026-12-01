@@ -3,7 +3,7 @@
 import { BOARDS } from '../js/boards.js';
 import { sha256Hex } from '../js/flasher/core.js';
 import {
-  appsFor, checkIndex, crc32, decodeIcon, keyId, kindsOf, loadChecked, parseApps, parseCommit, parseStoreSource,
+  appKindOf, appsFor, checkIndex, crc32, decodeIcon, keyId, kindsOf, loadChecked, parseApps, parseCommit, parseStoreSource,
   parseUsbfs, STORE_KEYS, trustedKey, usbTarget, verCmp, verifySig,
 } from '../js/store/core.js';
 import { BoardLink } from '../js/store/usb.js';
@@ -71,6 +71,13 @@ expect(JSON.stringify(appsFor(index, 'lcd349').map((r) => r.app.id)) === '["dice
   'the apps of the 3.49, sorted by name');
 expect(appsFor(index, 'cores3').length === 1, 'the apps of the CoreS3: only DICE');
 expect(JSON.stringify(kindsOf(index, BOARDS)) === '["lcd349","cores3"]', 'the kinds in the order of boards.js');
+expect(appKindOf('stopwatch', BOARDS) === 'am175' && appKindOf('lcd349', BOARDS) === 'lcd349',
+  'the StopWatch takes the apps of the am175; the other boards take their own');
+const round = JSON.parse(JSON.stringify(index));
+round.apps[1].kinds = { am175: round.apps[1].kinds.cores3 };
+expect(JSON.stringify(kindsOf(round, BOARDS)) === '["lcd349","am175","stopwatch"]',
+  'a board that takes the apps of the am175 is in the list when the index has am175 apps');
+expect(appsFor(round, appKindOf('stopwatch', BOARDS)).length === 1, 'the apps of the StopWatch = the am175 apps');
 
 const elf = new Uint8Array(500).fill(7);
 const fetchBytes = async () => elf;

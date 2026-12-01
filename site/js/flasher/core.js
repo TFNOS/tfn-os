@@ -133,6 +133,7 @@ export function buildPlan(manifest, mode, board) {
   const table = manifest.files.find((f) => f.name === 'partition-table');
   return {
     errors, writes, mode, eraseAll: mode === 'install', version: manifest.version, kind: board.kind,
+    resetWatchdog: !!board.resetWatchdog,
     table: table ? { offset: table.offset, size: table.size, sha256: table.sha256 } : null,
   };
 }

@@ -59,6 +59,21 @@ def firmware_build(kind):
 ICON_KIND = {'tab5': 'cores3', 'am175': 'watcher', 'crow7': 'cores3'}     # (the AMOLED-1.75C draws the frames of the Watcher)
 
 
+def app_module_srcs(doc, a):
+    """The sources of the app modules ("app": true in the modules of main/apps.json) that the app a uses (also
+    through other app modules): they are not in the firmware, so the app file has their code."""
+    mods, out, todo = doc.get('modules', {}), [], list(a.get('uses', []))
+    seen = set()
+    while todo:
+        m = todo.pop(0)
+        if m in seen or not mods.get(m, {}).get('app'):
+            continue
+        seen.add(m)
+        out += [s for s in mods[m]['srcs'] if s not in out]
+        todo += mods[m].get('uses', [])
+    return out
+
+
 def app_of(name, kinds=None):
     j = json.load(open(os.path.join(ROOT, 'main', 'apps.json'), encoding='utf-8'))
     by = {a['name']: a for a in j['apps']}
@@ -75,6 +90,7 @@ def app_of(name, kinds=None):
     srcs = list(host.get('srcs', []))
     for n in host.get('needs', []) + a.get('needs', []):
         srcs += [s for s in by[n].get('srcs', []) if s not in srcs]
+    srcs += [s for s in app_module_srcs(j, host) if s not in srcs]
     if not srcs:
         die('%s has no sources' % a['name'])
     return a, srcs

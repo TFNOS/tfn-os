@@ -24,6 +24,20 @@ static __attribute__((unused)) esp_err_t reg_read(i2c_master_dev_handle_t dev, u
 }
 
 // A device with a 7-bit address on the bus, at I2C_HZ. A fault stops the start of the board (ESP_ERROR_CHECK).
+// a device with its own clock (a chip that takes only 100 kHz: the M5PM1 and the M5IOE1 of the M5Stack StopWatch)
+static __attribute__((unused)) i2c_master_dev_handle_t add_dev_hz(i2c_master_bus_handle_t bus, uint16_t addr,
+                                                                  uint32_t hz)
+{
+    i2c_device_config_t dc = {
+            .dev_addr_length = I2C_ADDR_BIT_LEN_7,
+            .device_address = addr,
+            .scl_speed_hz = hz,
+    };
+    i2c_master_dev_handle_t dev;
+    ESP_ERROR_CHECK(i2c_master_bus_add_device(bus, &dc, &dev));
+    return dev;
+}
+
 static __attribute__((unused)) i2c_master_dev_handle_t add_dev(i2c_master_bus_handle_t bus, uint16_t addr)
 {
     i2c_device_config_t dc = {

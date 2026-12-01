@@ -35,6 +35,10 @@ int sim_key_presses;
 bool sim_key_down;
 int app_key_presses(void) { int n = sim_key_presses; sim_key_presses = 0; return n; }
 bool app_key_down(void) { return sim_key_down; }
+int sim_keys_count = 1, sim_touch_max = 2;  // (a test sets them: the StopWatch = 2 keys, 1 finger)
+int app_keys_count(void) { return sim_keys_count; }
+int input_touch_max(void) { return sim_touch_max; }
+int app_keys_read(int *pa, int *pb) { if (pa) *pa = app_key_presses(); if (pb) *pb = 0; return sim_key_down ? 1 : 0; }
 void sfx_tone(uint16_t a, uint16_t b, uint16_t d, wave_t w, uint8_t v) { n_sfx++; }
 void audio_set_mute(bool m) {}
 bool audio_muted(void) { return false; }
@@ -159,6 +163,8 @@ bool notify_banner_on(void) { return false; }
 int watch_every(void) { uint32_t v = store_get("wt_every", 5); return (int)v; }
 void watch_set_every(int min) { store_set("wt_every", (uint32_t)min); }
 uint32_t tfn_notify(const char *title, const char *text, const char *link) { (void)title; (void)text; (void)link; return 1; }
+uint32_t tfn_notify_alert(const char *title, const char *text, const char *link, uint32_t flags) { (void)title; (void)text; (void)link; (void)flags; return 1; }
+void notify_alert_tick(int64_t now) { (void)now; }
 const app_t *app_current(void) { return sim_opened; }
 void app_saver_now(bool off) { (void)off; }
 uint8_t sim_caps = APP_NEEDS_BAR | APP_NEEDS_IMU;
@@ -516,7 +522,7 @@ void audio_mic_record(int16_t *buf, uint32_t max) { rec_buf = buf; rec_max = max
 void audio_mic_record_stop(void) { rec_buf = NULL; }
 bool audio_mic_recording(void) { return rec_buf != NULL; }
 uint32_t audio_mic_recorded(void) { return rec_n; }
-// the microphone tap and the voice stream (WALKIE): a test calls sim_mic_tap; the stream counts
+// the microphone tap and the voice stream (TALKIE): a test calls sim_mic_tap; the stream counts
 void (*sim_mic_tap)(const int16_t *s, int n);
 int sim_stream_fill, sim_stream_total, sim_stream_peak;
 void audio_mic_tap(void (*cb)(const int16_t *s, int n)) { sim_mic_tap = cb; }
@@ -524,7 +530,7 @@ void audio_mic_web(void (*cb)(const int16_t *s, int n)) { (void)cb; }
 void audio_out_tap(void (*cb)(const int16_t *s, int n)) { (void)cb; }
 void audio_speaker_off(bool off) { (void)off; }
 bool web_audio_active(void) { return false; }
-// WALKIE: the LAN and the system layer (weak: a test can give its own)
+// TALKIE: the LAN and the system layer (weak: a test can give its own)
 #include "lan.h"
 __attribute__((weak)) int lan_peers(lan_peer_t *out, int max) { (void)out; (void)max; return 0; }
 __attribute__((weak)) bool lan_send_call(const uint8_t to[6], uint8_t op) { (void)to; (void)op; return false; }
@@ -958,13 +964,9 @@ __attribute__((weak)) int clock_source(void) { return 2; }
 __attribute__((weak)) void alarm_init(void) {}
 __attribute__((weak)) bool alarm_voice_on(void) { return false; }
 __attribute__((weak)) void alarm_voice_set(bool on) { (void)on; }
-#include "oref.h"
-#if CONFIG_TFN_EXTRA_OREF  // (with the extra off, oref.h has the empty inline hooks)
-__attribute__((weak)) void oref_init(void) {}
-__attribute__((weak)) void oref_tick(int64_t now) { (void)now; }
-__attribute__((weak)) void oref_log(void) {}
-#endif
-__attribute__((weak)) void power_oref_hold(bool on) { (void)on; }
+// the background services (watch.h; tfn_watch.c is not in the host build: no watchers on the PC)
+__attribute__((weak)) bool watch_service(uint32_t period_ms, void (*tick)(void)) { (void)period_ms; (void)tick; return false; }
+__attribute__((weak)) int watch_service_state(void) { return 0; }
 
 // the names that main.c calls (the simulator compiles main.c): no native radio, no match, no link use on the PC.
 // They are weak, because an app set with duel.c has the real duel_state.
@@ -980,3 +982,10 @@ __attribute__((weak)) bool link_in_use(void) { return false; }
 __attribute__((weak)) void board_touch_log(bool on) { (void)on; }
 __attribute__((weak)) int board_touch_reports(touch_rep_t *out, int max) { (void)out; (void)max; return 0; }
 __attribute__((weak)) int board_touch_read_len_get(void) { return 0; }
+
+// the vibration (tfn/haptic.h): the PC has no motor (weak: a test can give its own)
+#include "tfn/haptic.h"
+__attribute__((weak)) void haptic_play(haptic_t h) { (void)h; }
+__attribute__((weak)) void haptic_pulse(int ms, int strength) { (void)ms; (void)strength; }
+__attribute__((weak)) void haptic_stop(void) {}
+__attribute__((weak)) bool haptic_ready(void) { return false; }

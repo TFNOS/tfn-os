@@ -168,6 +168,34 @@ The code of other projects is in `third_party/<name>/`, each folder with its lic
 - **Source:** the list of public root certificates of Mozilla, as curl publishes it (https://curl.se/ca/cacert.pem).
 - **Licence:** the list is under the Mozilla Public License 2.0; the certificates are public data of their authorities.
 
+## The root certificates of GMAIL, REDDIT and AI LIMITS
+
+- **Files:** `apps/gmail/gm_roots.inc` (GTS Root R1 and R4 in PEM), `apps/reddit/rd_roots.inc` (DigiCert Global Root
+  G2 in PEM), `apps/ai_limits/al_roots.inc` (made by `apps/ai_limits/tools/mk_roots.py`) and the test data
+  `apps/ai_limits/test/al_chains.inc` (the issuer names of the certificates of the hosts).
+- **Source:** the list of public root certificates of Mozilla, as curl publishes it (https://curl.se/ca/cacert.pem).
+- **Licence:** the list is under the Mozilla Public License 2.0; the certificates are public data of their authorities.
+
+## The tables of TELEGRAM (Telethon)
+
+- **Files:** `apps/telegram/tg_keys.inc` (the RSA public keys of the Telegram servers), `apps/telegram/tg_schema.inc`
+  and `apps/telegram/tg_ids.h` (the TL schema of layer 222), made by `apps/telegram/tools/mk_keys.py` and
+  `apps/telegram/tools/mk_schema.py`.
+- **Source:** the files `telethon/crypto/rsa.py`, `telethon_generator/data/api.tl` and
+  `telethon_generator/data/mtproto.tl` of [Telethon](https://github.com/LonamiWebs/Telethon) (Lonami Exo), read as data;
+  the keys and the schema are public data of Telegram (https://core.telegram.org/schema).
+- **Licence:** Telethon is under the MIT License. TELEGRAM is not an official app of Telegram: each user uses his own
+  API ID (https://core.telegram.org/api/obtaining_api_id) and agrees to the terms of the Telegram API.
+
+## The places of HOME FRONT (Pikud HaOref)
+
+- **Files:** `apps/home_front/hf_places.inc` (the names of the places and the areas, the times to the protected space),
+  made by `apps/home_front/tools/mk_places.py` from the public district lists of the Israeli Home Front Command
+  (Pikud HaOref, www.oref.org.il). The app and its background service (`apps/home_front/hf_svc.c`) read the public
+  alerts of that site.
+- **Note:** HOME FRONT is not an official product of the Home Front Command, and it does not take the place of its
+  official app and sirens.
+
 ## The Torah readings table of hebcal
 
 - **File:** `libs/hebcal/hc_parsha.inc` (the weekly readings for each type of Hebrew year).
@@ -262,6 +290,66 @@ The code of other projects is in `third_party/<name>/`, each folder with its lic
 - **The questions:** `apps/trivia/tools/bank/*.json` are own text of this project.
 
 ## RIM RUNNER: the effects
+
+- **The sound effects:** `apps/rim_runner/sfx/*.mp3` (in the app file: `apps/rim_runner/rr_sfx.c`), CC0 (public
+  domain): Kenney (kenney.nl) packs; `apps/rim_runner/sfx/SOURCES.md` names the source of each.
+- **The music:** `apps/rim_runner/rr_music.c` (made by `apps/rim_runner/tools/rr_music.py`) is own music of this
+  project.
+
+## The music of CRUISE, ONE MORE SUNSET and KEEPER
+
+- **Files:** `apps/cruise/cruise_music.c`, `apps/cruise/sunset_music.c` and `apps/keeper/keeper_music.c`, and the BGN
+  track data in them.
+- **Owner:** the tracks are the own compositions of Omer Agmon.
+  (c) Omer Agmon. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): use, share and change them, and name Omer Agmon as the composer.
+- **Use:** they are in this repo only so that the firmware can play them. Do not use them outside this project
+  without permission.
+
+## CRUISE, ONE MORE SUNSET and KEEPER: the art and the fonts
+
+- **The art:** the pixel art of `apps/cruise/` (`cruise_tlv.c`, `apps/cruise/cruise_b_tlv.inc`,
+  `apps/cruise/sunset_hd.inc`) and of `apps/keeper/` is own work of this project, made by art export tools that are not
+  in this tree.
+- **The font:** the glyph bitmaps in `apps/cruise/sunset_font.inc` (Rubik). Source:
+  [Rubik](https://github.com/googlefonts/rubik), Copyright 2015 The Rubik Project Authors. Licence: the
+  [SIL Open Font License 1.1](docs/licenses/Rubik-OFL.txt). The glyph data is under the same licence.
+
+## AFTER HOURS 3D: the scene, the effects and the data pack
+
+- **Files:** `apps/ah3d/` and its data pack `apps/ah3d/pack/ah3d/` (on the card: `/sdcard/ah3d/`).
+- **The scene and the rules:** `apps/ah3d/a3_scene.c`, `apps/ah3d/a3_scene_t5.inc`, `apps/ah3d/a3_actor.inc`,
+  `apps/ah3d/a3_hints.inc`, `apps/ah3d/a3_logic.inc`, `apps/ah3d/a3_pack.inc` and `apps/ah3d/a3_rules.inc` are own work
+  of this project; tools that are not in this tree made the tables from own Blender scenes and own rule files.
+- **The data pack:** the pictures of `apps/ah3d/pack/ah3d/` (renders of own Blender scenes, the documents and the
+  icons of the objects) are own work of this project. The pack has no music.
+- **The sound effects:** `apps/ah3d/sfx/*.mp3` (in the app file: `apps/ah3d/a3_sfx.c`), CC0 (public domain): Kenney
+  (kenney.nl) and OpenGameArt packs; `apps/ah3d/sfx/SOURCES.md` names the source of each.
+
+## RECIPES: the font, the effects and the photos
+
+- **The font:** `apps/recipes/rc_font.c` (the glyph bitmaps, made by `apps/recipes/tools/mk_font.py` from the font
+  file Rubik). Source: [Rubik](https://github.com/googlefonts/rubik), Copyright 2015 The Rubik Project Authors.
+  Licence: the [SIL Open Font License 1.1](docs/licenses/Rubik-OFL.txt). The glyph data is under the same licence.
+- **The sound effects:** `apps/recipes/sfx/*.mp3` (in the app file: `apps/recipes/rc_sfx.c`), CC0 (public domain);
+  `apps/recipes/sfx/SOURCES.md` names the source of each.
+- **The photos:** the data pack `apps/recipes/pack/recipes/` (on the card: `/sdcard/recipes/`), made by
+  `apps/recipes/tools/mk_pack.py`. The list of the photos, their authors and their licences:
+  `apps/recipes/tools/photos.json` and `apps/recipes/pack/recipes/SOURCES.md` (the app shows the credits on each
+  dish page and on its CREDITS page). Source: Wikimedia Commons and Openverse (Flickr, rawpixel): photos by many
+  authors. Licence: CC0, CC BY 2.0 / 3.0 / 4.0 and CC BY-SA 2.0 / 2.5 / 3.0 / 4.0, each as its source says. The
+  pictures of the pack are parts of the photos, made smaller, under the same licence as each source photo.
+
+## WINE HELPER: the effects and the photos
+
+- **The sound effects:** `apps/wine/sfx/*.mp3` (in the app file: `apps/wine/wn_sfx.c`), CC0 (public domain);
+  `apps/wine/sfx/SOURCES.md` names the source of each.
+- **The photos:** the data pack `apps/wine/pack/wine/` (on the card: `/sdcard/wine/`), made by
+  `apps/wine/tools/pics.py`: 72 photos of Wikimedia Commons (https://commons.wikimedia.org) by many authors;
+  `apps/wine/SOURCES.md` lists the page, the author and the licence of each photo (the pack has the same list as
+  `credits.txt`). Licence: each photo has its own free licence: CC0, public domain, CC BY 2.0 / 2.5 / 4.0 or CC BY-SA
+  2.0 / 2.0 fr / 3.0 / 4.0 (https://creativecommons.org/licenses/). The pack has smaller copies of the photos (a part
+  of each, scaled); under the CC BY-SA licences these copies have the same licence as their photo. The app shows the
+  author and the licence under each photo and on its page PHOTO CREDITS.
 
 ## The games of the store: the effects, the music and the data
 

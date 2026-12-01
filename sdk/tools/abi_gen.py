@@ -30,8 +30,8 @@
 #      the tool.
 #   --extra-only (the RELEASE build on the manager host: the approved requests of the manager): only the extra
 #      names go in (each kind), from main/tfn_abi.json; no DEV build is needed.
-# The shared modules of apps.json (midi_bg, toon, duel, duo, scn, strokefont, drumkit, instr) stay in the firmware:
-# their functions are ABI names.
+# The shared modules of apps.json (midi_bg, duel, duo, drumkit, instr ...) stay in the firmware: their functions are
+# ABI names. An app module ("app": true: toon, scn ...) is not in the firmware: each app file that uses it has its code.
 #
 #   python sdk/tools/abi_gen.py                  check and write main/tfn_abi.json + main/tfn_abi.inc
 #   python sdk/tools/abi_gen.py --check          only check (exit 1 when a name is missing from the ABI)
@@ -46,6 +46,9 @@ import shlex
 import subprocess
 import sys
 import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mk_app  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 MAIN = os.path.join(ROOT, 'main')
@@ -118,6 +121,8 @@ def units(apps_json):
         srcs = list(a.get('srcs', []))
         for n in a.get('needs', []):
             srcs += [s for s in by_name[n].get('srcs', []) if s not in srcs]
+        # the app modules that it uses: their code is in the app file (not ABI names)
+        srcs += [s for s in mk_app.app_module_srcs(apps_json, a) if s not in srcs]
         # the apps whose app_t is in this object (SUNSET in CRUISE) come with it
         res[a['name']] = {'srcs': srcs, 'also': [x['name'] for x in apps_json['apps'] if x.get('with') == a['name']]}
     return res

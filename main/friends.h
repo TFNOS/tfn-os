@@ -4,7 +4,7 @@
 
 // FRIENDS: the boards that this board knows (SETTINGS > FRIENDS). Two boards "learn" each other
 // once: with LEARN A FRIEND, or with the ADD badge in a lobby (each board adds the other one).
-// The games for 2 boards and the WALKIE pair only with a friend, at once when it is near; the user
+// The games for 2 boards and TALKIE pair only with a friend, at once when it is near; the user
 // picks the friend when more than one is near. A board that is not a friend gets an ADD badge.
 // "Near": a packet of the arcade from that board came in the last FRIENDS_NEAR_MS (link.c tells).
 // The name beacon: each lobby sends the name of its board each second (link app 'F', kind 3).
@@ -12,13 +12,6 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-// 16 friends (a list of 8 is full with 9 boards and the manager, and then the manager can add a friend on one side
-// only). The NVS keeps the first 8 in the old blob "list" (an older firmware reads it)
-// and the others in "more". Each array that an app file gives to a friends_* function has its own size (the max
-// argument); the HELLO list stays at 8 MACs (FRIENDS_HELLO_MAX: PONG and FIGHT have buffers of that size).
-#define FRIENDS_MAX      16
-#define FRIEND_NAME      16  // with the end 0
-#define FRIENDS_NEAR_MS  3000
 #define FRIENDS_LINK_APP 'N'  // the link app of FRIENDS (the name beacon, LEARN A FRIEND); not 'F' (FIGHT)
 #define FRIENDS_K_NAME   3    // the kind of the name beacon (a lobby or a title sends it, a match does not)
 
@@ -39,32 +32,14 @@ uint32_t friends_lobby_age(void);
 #define FRIENDS_RADIO_GAP_MS 90000
 bool friends_radio_invite_take(uint8_t mac[6], char app[FRIENDS_APP_NAME]);
 
-typedef struct {
-    uint8_t mac[6];
-    char name[FRIEND_NAME];
-} friend_t;
-
 void friends_init(void);  // reads the list (at the start of the board)
-int friends_count(void);
-const friend_t *friends_get(int i);
-const char *friends_my_name(void);
 void friends_set_my_name(const char *name);
-bool friends_add(const uint8_t mac[6], const char *name);
 void friends_remove(int i);
 
 // link.c: a packet of the arcade came from mac (any app)
 void friends_seen(const uint8_t mac[6], int8_t rssi);
 // link.c, for each packet: true = it was a name beacon (link.c does not keep it)
 bool friends_on_packet(const uint8_t mac[6], uint8_t app, uint8_t kind, const uint8_t *data, int len, int8_t rssi);
-// The boards near that are not friends (they sent a beacon); copies them, returns how many
-#define FRIENDS_NEW_MAX 4
-typedef struct {
-    uint8_t mac[6];
-    char name[FRIEND_NAME];
-} friend_new_t;
-int friends_new_near(friend_new_t *out, int max);
-// the friends near now (their indices); returns how many
-int friends_near(int *idx, int max);
 // link.c: a packet of an app that this board sends for now came from mac (by radio or by the LAN: the friend is in the
 // same game or lobby)
 void friends_game_seen(const uint8_t mac[6]);
@@ -75,11 +50,6 @@ int friends_in_game(int *idx, int max);
 
 // The lobbies: may this board pair with mac? (the chosen friend; else any friend)
 bool friends_accept(const uint8_t mac[6]);
-// The friend for the next game (-1 = any friend that is near; FRIENDS_NOBODY = nobody yet:
-// WALKIE pairs only after a tap or a call)
-#define FRIENDS_NOBODY (-2)
-void friends_choose(int i);
-int friends_chosen(void);
 
 // ---- the pools (tfn_pool.h; the design P4 stage 2, sections 2.3, 2.4.4 and 2.8.2)
 // A KEYED friend has a pinned device ID: the roster of a pool gave it (the NVS blob "ids": an older firmware does not

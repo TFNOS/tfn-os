@@ -18,7 +18,7 @@ import json, os, re, shlex, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(os.path.dirname(HERE))  # the project folder (this script is in tests/host/)
 BD = os.environ.get("ESPCHECK_BUILDS") or PROJ
-KINDS = ("lcd349", "cores3", "am18", "watcher", "tab5", "am175")
+KINDS = ("lcd349", "cores3", "am18", "watcher", "tab5", "am175", "stopwatch")
 # the source folders of the project: the tool takes them from this project
 SRC_DIRS = ("main", "apps", "libs", "components", "third_party", "boards")
 # the source files of the build whose compile command the tool takes as the template (the first one that the build has)

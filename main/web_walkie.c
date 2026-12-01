@@ -1,10 +1,10 @@
-// The WALKIE and FRIENDS part of the board web page, and its audio (see web_walkie.h).
+// The TALKIE and FRIENDS part of the board web page, and its audio (see web_walkie.h).
 //
 // /ws/audio (WebSocket). Text "listen 1" / "listen 0": this board sends its microphone to that
 // browser (16-bit mono PCM, 8 kHz, 400 samples = 50 ms in each binary frame; one browser at a
 // time). A binary frame from a browser (the same format) plays on the speaker (voice stream of
 // audio.c, after a start buffer of 120 ms).
-// /api/boards: this board and the boards on the LAN. /api/walkie: the WALKIE state of this
+// /api/boards: this board and the boards on the LAN. /api/walkie: the TALKIE state of this
 // board; /api/walkie?set=hear_them|they_hear_me&on=0|1 sets a switch (as a tap on the board).
 
 #include <stdio.h>
@@ -35,6 +35,7 @@
 #include "link.h"
 #include "esp_http_server.h"
 #include "web_walkie.h"
+#include "walkie_call.h"
 #include "webcam.h"
 #include "ota.h"
 #include "wifi.h"
@@ -64,7 +65,7 @@ bool web_audio_active(void)
 
 // ---------------------------------------------------------------- the microphone to a browser
 
-// the microphone task: 24 kHz to 8 kHz (the mean of 3, gain 2, as WALKIE)
+// the microphone task: 24 kHz to 8 kHz (the mean of 3, gain 2, as TALKIE)
 static void web_tap(const int16_t *s, int n)
 {
     uint32_t w = s_w;
@@ -130,18 +131,19 @@ static void tmr_cb(void *arg)
     }
 }
 
-// the browser listens or talks: WALKIE opens on the board (from any app; not during a match with another board: that
-// would end the match on both boards. The browser then hears the board, but WALKIE does not open)
-static void open_walkie(void)
+// the browser listens or talks: TALKIE opens on the board when it is installed (an app file of the store; from any
+// app; not during a match with another board: that would end the match on both boards. The browser then hears the
+// board, but TALKIE does not open). With no TALKIE, nothing opens: the browser still hears the board.
+static void open_talkie(void)
 {
-    if (app_current() != &app_walkie && !app_in_match()) {
-        app_open(&app_walkie);
+    if (!app_in_match()) {
+        walkie_open();
     }
 }
 
 static void listen_start(int fd)
 {
-    open_walkie();
+    open_talkie();
     s_r = s_w;
     s_acc = s_cnt = 0;
     s_listen_fd = fd;
@@ -176,7 +178,7 @@ static void talk_pcm(const int16_t *x, int n)
 {
     int64_t t = tfn_now_ms();
     if (!s_talk_at || t - s_talk_at > 400) {
-        open_walkie();
+        open_talkie();
         // a new talk: the start buffer
         static const int16_t zero[PKT_N] = {0};
         audio_stream_clear();
@@ -507,7 +509,7 @@ static void ctl_levels(const char *q)
     }
 }
 
-// (from tfn_listen.h: its other names clash with the WALKIE listen of this file)
+// (from tfn_listen.h: its other names clash with the TALKIE listen of this file)
 void listen_console(const char *a, const char *b);
 
 static esp_err_t api_ctl(httpd_req_t *req)
@@ -709,7 +711,7 @@ static esp_err_t api_walkie(httpd_req_t *req)
     return ESP_OK;
 }
 
-// the WALKIE and FRIENDS part of the board page (after wifi_send_page_head)
+// the TALKIE and FRIENDS part of the board page (after wifi_send_page_head)
 static const char BODY[] =
         "<style>.w "
         "b{color:#ffd84a}button.on{background:#1e9e5a}button.t{background:#8a2f2f;touch-action:none;user-select:none;"
@@ -760,9 +762,9 @@ static const char BODY[] =
         "src.connect(p);p.connect(a.destination);mic=st}sock();tk=true;b.classList.add('on')}"
         "function sw(k,v){fetch('/api/walkie?set='+k+'&on='+(v?1:0)).then(st)}"
         "function st(){fetch('/api/walkie').then(r=>r.json()).then(j=>{const e=document.getElementById('ws');"
-        "if(!j.open){e.textContent='WALKIE is not open on this board.';return}if(!j.paired){e.textContent='WALKIE: "
+        "if(!j.open){e.textContent='TALKIE is not open on this board.';return}if(!j.paired){e.textContent='TALKIE: "
         "looking for a friend.';return}"
-        "e.innerHTML='WALKIE with <b>'+j.peer+'</b>'+(j.talk!='none'?' &mdash; talk: '+j.talk:'')+'<br>'"
+        "e.innerHTML='TALKIE with <b>'+j.peer+'</b>'+(j.talk!='none'?' &mdash; talk: '+j.talk:'')+'<br>'"
         "+'<button class=\"'+(j.hear_them?'on':'')+'\" onclick=\"sw(\\'hear_them\\','+!j.hear_them+')\">I HEAR THEM: "
         "'+(j.hear_them?'ON':'OFF')+'</button> '"
         "+'<button class=\"'+(j.they_hear_me?'on':'')+'\" onclick=\"sw(\\'they_hear_me\\','+!j.they_hear_me+')\">THEY "

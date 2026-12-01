@@ -28,12 +28,13 @@
 
 static const char *TAG = "notify";
 
-#define NT_FILE   STORAGE_ROOT "/notify.bin"
-#define NT_RATE   10                // at most this many notices of one app in an hour (not for NT_SYSTEM)
-#define NT_NANS   8                 // the answers of the buttons that wait for the manager
-#define NT_NAPPS  16                // the apps that sent notices (the SETUP page)
-#define BANNER_MS 4000              // the banner stays this long (a finger on it holds it)
-#define WAIT_MS   (30 * 60 * 1000)  // a notice waits this long for its banner (the screen off, the panel open)
+#define NT_FILE    STORAGE_ROOT "/notify.bin"
+#define NT_RATE    10                // at most this many notices of one app in an hour (not for NT_SYSTEM)
+#define NT_RATE_AL 30                // the same for the alerts (tfn_notify_alert)
+#define NT_NANS    8                 // the answers of the buttons that wait for the manager
+#define NT_NAPPS   16                // the apps that sent notices (the SETUP page)
+#define BANNER_MS  4000              // the banner stays this long (a finger on it holds it)
+#define WAIT_MS    (30 * 60 * 1000)  // a notice waits this long for its banner (the screen off, the panel open)
 
 typedef struct {
     char cb[NT_LINK];
@@ -258,8 +259,8 @@ static void changed(void)  // (under the lock)
 }
 
 // ---------------------------------------------------------------- the list
-uint32_t notify_post_ex(const char *app, const char *title, const char *text, const char *link,
-                        const char *const act[NT_NACT], const char *cb)
+static uint32_t post(const char *app, const char *title, const char *text, const char *link,
+                     const char *const act[NT_NACT], const char *cb, int rate)
 {
     if (!s_n || !app || !app[0] || !notify_all_on() || notify_mode(app) == NM_OFF) {
         return 0;
@@ -272,7 +273,7 @@ uint32_t notify_post_ex(const char *app, const char *title, const char *text, co
             recent++;
         }
     }
-    if (recent >= NT_RATE && strcmp(app, NT_SYSTEM)) {
+    if (recent >= rate && strcmp(app, NT_SYSTEM)) {
         UNLOCK();
         ESP_LOGW(TAG, "%s sent %d notices in an hour: this one is not kept", app, recent);
         return 0;
@@ -325,6 +326,12 @@ uint32_t notify_post_ex(const char *app, const char *title, const char *text, co
     return id;
 }
 
+uint32_t notify_post_ex(const char *app, const char *title, const char *text, const char *link,
+                        const char *const act[NT_NACT], const char *cb)
+{
+    return post(app, title, text, link, act, cb, NT_RATE);
+}
+
 uint32_t notify_post(const char *app, const char *title, const char *text, const char *link)
 {
     return notify_post_ex(app, title, text, link, NULL, NULL);
@@ -338,6 +345,76 @@ uint32_t tfn_notify(const char *title, const char *text, const char *link)
     }
     const app_t *a = app_current();
     return a && a->name ? notify_post(a->name, title, text, link) : 0;
+}
+
+// ---------------------------------------------------------------- the alerts (tfn_notify_alert)
+// The flags of the last alert wait here for the main task (notify_alert_tick): a wake, the sound and an open must come
+// from the app task.
+static volatile uint32_t s_al_flags;
+static char s_al_app[NT_NAME], s_al_link[NT_LINK];
+// the alert sound of the system: two rising calls (1.3 s)
+static const tune_note_t AL_TUNE[] = {
+        {0, 600, 76, 12, W_SQUARE | TUNE_HOLD, 70},
+        {650, 600, 76, 12, W_SQUARE | TUNE_HOLD, 70},
+};
+
+uint32_t tfn_notify_alert(const char *title, const char *text, const char *link, uint32_t flags)
+{
+    const char *w = tfn_watch_app_now();  // (a watcher or its service: watch.h)
+    const app_t *a = app_current();
+    const char *app = w ? w : a && a->name ? a->name : NULL;
+    if (!app || !s_n) {
+        return 0;
+    }
+    const uint32_t id = post(app, title, text, link, NULL, NULL, NT_RATE_AL);
+    if (!id || notify_mode(app) != NM_ON) {
+        return id;
+    }
+    flags &= TFN_NOTIFY_WAKE | TFN_NOTIFY_SOUND | TFN_NOTIFY_OPEN;
+    if (!w) {
+        flags &= ~TFN_NOTIFY_OPEN;  // (the open app is open already)
+    }
+    if (!notify_sound(app)) {
+        flags &= ~TFN_NOTIFY_SOUND;
+    }
+    if (flags) {
+        LOCK();
+        snprintf(s_al_app, sizeof s_al_app, "%s", app);
+        snprintf(s_al_link, sizeof s_al_link, "%s", link ? link : "");
+        s_al_flags = flags;
+        UNLOCK();
+    }
+    return id;
+}
+
+void notify_alert_tick(int64_t now)
+{
+    (void)now;
+    if (!s_al_flags || !s_n) {
+        return;
+    }
+    char app[NT_NAME], link[NT_LINK];
+    LOCK();
+    const uint32_t f = s_al_flags;
+    s_al_flags = 0;
+    memcpy(app, s_al_app, sizeof app);
+    memcpy(link, s_al_link, sizeof link);
+    UNLOCK();
+    ESP_LOGW(TAG, "an alert of %s:%s%s%s", app, f & TFN_NOTIFY_WAKE ? " wake" : "",
+             f & TFN_NOTIFY_SOUND ? " sound" : "", f & TFN_NOTIFY_OPEN ? " open" : "");
+    if (f & TFN_NOTIFY_WAKE) {
+        app_screen_wake();
+    }
+    if (f & TFN_NOTIFY_SOUND) {
+        audio_alert(AL_TUNE, sizeof AL_TUNE / sizeof AL_TUNE[0], 80);
+    }
+    if (f & TFN_NOTIFY_OPEN) {
+        const app_t *a = app_find(app);
+        const app_t *cur = app_current();
+        if (a && cur != a && !(cur && cur->name && !strcmp(cur->name, app))) {
+            app_open_arg(a, link);
+        }
+    }
 }
 
 int notify_count(void)

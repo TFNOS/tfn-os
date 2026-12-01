@@ -6,7 +6,7 @@ import { BOARDS, boardByKind } from '../boards.js';
 import { addClip, clipsOk } from '../site.js';
 import { stat } from '../stats.js';
 import {
-  appsFor, checkIndex, decodeIcon, keyId, kindsOf, loadChecked, sizeText, trustedKey, verCmp, verifySig,
+  appKindOf, appsFor, checkIndex, decodeIcon, keyId, kindsOf, loadChecked, sizeText, trustedKey, verCmp, verifySig,
 } from './core.js';
 import { BoardLink } from './usb.js';
 
@@ -607,7 +607,7 @@ function card(app, entry, wide) {
 const FIRST = ['cubby', 'wood', 'murano', 'gummy', 'kart', 'summer', 'coil', 'dirt25', 'deep', 'blvd', 'seasons'];
 
 function rows() {
-  const list = appsFor(state.index, state.kind).filter((r) => state.group === 'all' || groupOf(r.app) === state.group);
+  const list = appsFor(state.index, appKindOf(state.kind, BOARDS)).filter((r) => state.group === 'all' || groupOf(r.app) === state.group);
   const rank = (r) => {
     const i = FIRST.indexOf(r.app.id);
     return i >= 0 ? i : FIRST.length + (groupOf(r.app) === 'games' ? 0 : 2) + (mediaOf(r.app) ? 0 : 1);

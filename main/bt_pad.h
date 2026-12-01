@@ -13,22 +13,10 @@
 // stack keeps about 42 KB of internal RAM, and with it on, the SD card reads and the WiFi can fail). A paired computer
 // reconnects when the app opens again. Pairing: "just works", bonds are kept in NVS.
 
-#define PAD_HAT_CENTER 8  // hat values 0..7: N, NE, E, SE, S, SW, W, NW
-
-typedef struct {
-    uint16_t buttons;  // bit n = button n + 1
-    uint8_t hat;       // 0..7, or PAD_HAT_CENTER
-    int8_t x, y;       // left stick, -127..127 (+x right, +y down)
-    int8_t z, rz;      // right stick
-} pad_report_t;
-
 // Stop the stack and give its RAM back (from the app task); the next bt_pad_start() starts it again.
 void bt_pad_stop(void);
 // Each frame of the app task: the stop after the app that holds the stack closed.
 void bt_pad_tick(int64_t now_ms);
-// Send the state to the computer. It sends only changes, and repeats the state
-// each 200 ms. Safe to call each frame.
-void bt_pad_send(const pad_report_t *r);
 
 #define BT_MOD_RCTRL  0x10
 #define BT_MOD_RSHIFT 0x20

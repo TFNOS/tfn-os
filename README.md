@@ -15,7 +15,7 @@ every app.
 | **Apps that come and go** | An app is an ELF file with a manifest and a signature. The loader links it only to the names of a fixed ABI. Install it to the board memory or to the SD card, and remove it again. When an app closes, its memory comes back. |
 | **A store client** | The STORE app installs the apps of a store that you choose, with a description of each app in English and Hebrew. |
 | **The board is the controller** | A 200 Hz motion engine gives tilt, turns, knocks, shakes and steps. The microphones hear your voice and your claps. |
-| **Play together** | WALKIE and TALKIE carry your voice to other boards. 2 to 6 boards can share one game. |
+| **Play together** | TALKIE (in the store) carries your voice to other boards. 2 to 6 boards can share one game. |
 | **Safe by default** | An app calls only the ABI names of the permission classes that you allow. An app that stops the board two times stays off until you install it again. A safe mode starts the board with no installed app. |
 | **Made for makers** | An SDK with a template and examples, a desktop simulator of the 3.49 board, golden frames, and a host build that runs every app under AddressSanitizer. |
 
@@ -25,7 +25,7 @@ build.
 
 ## The boards
 
-One source tree builds TFN OS for six board kinds. `boards/<kind>/board_caps.h` tells what each board has.
+One source tree builds TFN OS for seven board kinds of the release. `boards/<kind>/board_caps.h` tells what each board has.
 
 | Kind | Board | Chip | Screen |
 |---|---|---|---|
@@ -35,15 +35,19 @@ One source tree builds TFN OS for six board kinds. `boards/<kind>/board_caps.h` 
 | `am175` | Waveshare ESP32-S3-Touch-AMOLED-1.75C | ESP32-S3 | 466 x 466 round AMOLED |
 | `watcher` | Seeed SenseCAP Watcher | ESP32-S3 | 412 x 412 round, a wheel |
 | `tab5` | M5Stack Tab5 | ESP32-P4 | 720 x 1280 |
+| `stopwatch` | M5Stack StopWatch | ESP32-S3 | 466 x 466 round AMOLED (it takes the apps of `am175`) |
 
 [docs/headers.md](docs/headers.md) gives the extension connectors of each board. To add a board kind, read
 [docs/board_guide.md](docs/board_guide.md).
 
 ## The apps in this repo
 
-- **The system:** MENU, SETUP, FILES, STORE, GAMEPAD, WALKIE, TALKIE.
+- **The system:** MENU, SETUP, FILES, STORE.
+- **The voice:** TALKIE (push to talk from board to board), from the store.
 - **The tools:** CLOCK (alarms, timers, a stopwatch), LEVEL, TOUCH LAB, I2C SCANNER, SERIAL MONITOR, MQTT, WEATHER,
-  MIDI.
+  MIDI, GAMEPAD.
+- **Your accounts and services** (store apps; each user signs in with his own account on the board): GMAIL,
+  TELEGRAM, REDDIT, AI LIMITS, HOME FRONT.
 - **The games:** DICE, STACK, SIMON.
 
 `main/apps.json` is the one list of the apps. Each app has its folder in `apps/<app>/`, with a `store.json` (the

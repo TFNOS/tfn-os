@@ -67,7 +67,9 @@ void notify_set_in_games(bool on);
 int notify_apps(char names[][NT_NAME], int max);  // the apps that sent notices (the SETUP page)
 
 // main.c: the app task.
-void notify_tick(int64_t now);               // the banner, the sound, the file
+void notify_tick(int64_t now);  // the banner, the sound, the file
+void notify_alert_tick(
+        int64_t now);  // the wake, the sound and the open of an alert (each pass, also with the screen off)
 bool notify_input(const input_event_t *ev);  // true = the banner or the center took the touch
 void notify_draw(int64_t now);               // the banner over the frame of the app, or the whole center
 bool notify_center_on(void);                 // the center shows (the app stops under it)

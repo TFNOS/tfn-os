@@ -57,7 +57,6 @@
 #include "webcam.h"
 #include "power.h"
 #include "alarm.h"
-#include "oref.h"
 
 // the test hooks of the board (console.c has the empty ones; board.c of the 3.49 has the real ones)
 extern int64_t g_touch_log_until_ms;
@@ -116,13 +115,13 @@ void con_touch2(char *cmd);
 void con_touchraw(char *cmd);
 void con_touches(char *cmd);
 void con_quiet(char *cmd);
+void con_hap(char *cmd);
 void con_say(char *cmd);
 void con_listen(char *cmd);
 void con_snd(char *cmd);
 void con_tap(char *cmd);
 void con_clock(char *cmd);
 void con_standby(char *cmd);
-void con_oref(char *cmd);
 void con_pw(char *cmd);
 void con_pmu(char *cmd);
 void con_bat(char *cmd);

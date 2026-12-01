@@ -85,6 +85,21 @@ export const BOARDS = [
     shot: 'img/screens/board_cores3.webp',
     web: false,
   },
+  {
+    kind: 'stopwatch',
+    name: 'M5Stack StopWatch',
+    short: 'StopWatch',
+    chip: 'ESP32-S3',
+    flashMB: 16,
+    usb: [{ vid: ESPRESSIF_VID, pid: 0x1001 }],
+    screen: '466 x 466 round AMOLED',
+    shot: 'img/screens/cyc_am175_2.webp',
+    web: true,
+    // (the store apps of the am175: the same round panel and the same frames)
+    appKind: 'am175',
+    // (a reset with the RTS pin starts the ROM download mode on this board: the page starts it with the watchdog)
+    resetWatchdog: true,
+  },
 ];
 
 export function boardByKind(kind) {

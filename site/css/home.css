@@ -341,7 +341,7 @@
   color: var(--ink-2);
 }
 
-/* the boards on one shelf, at the same scale (the sum of the case widths is 423 mm) */
+/* the boards on one shelf, at the same scale (the sum of the case widths is 475 mm) */
 .shelf {
   display: flex;
   flex-wrap: wrap;
@@ -354,7 +354,7 @@
 }
 
 .shelf .dev {
-  --mm: calc((100cqw - 130px) / 423);
+  --mm: calc((100cqw - 150px) / 475);
 }
 
 .shelf-note {

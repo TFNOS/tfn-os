@@ -349,15 +349,6 @@ void power_alarm_hold(bool on)
 {
     s_alarm_hold = on;
 }
-#if CONFIG_TFN_EXTRA_OREF
-static volatile bool s_oref_hold;  // oref.c: the watch of HOME FRONT ALERTS is on
-void power_oref_hold(bool on)
-{
-    s_oref_hold = on;
-}
-#else
-#define s_oref_hold false  // (the extra HOME FRONT ALERTS is not in this build)
-#endif
 
 // ---------------------------------------------------------------- DEEP IDLE (power.h)
 // The radio stops in the untouched MENU on the battery. A check: the radio starts and connects; then it stays on for
@@ -551,7 +542,7 @@ bool power_tick(int64_t now)
     src_tick(now);
     deep_tick(now);
     int min = POWER_OFF_MIN[power_off_choice()];
-    if ((s_hold || s_alarm_hold || s_oref_hold) && s_off_at) {
+    if ((s_hold || s_alarm_hold || watch_service_active()) && s_off_at) {
         s_off_at = now;  // (an app or an alarm waits for a time: the POWER OFF time starts again; not s_quiet_at, which
                          // the power source and DEEP IDLE use)
     }
@@ -593,19 +584,19 @@ int power_json(char *b, int n)
     ls = s_ls_now;
     usb = s_usb;
 #endif
-    int k = snprintf(b, (size_t)n,
-                     "{\"mode\":\"%s\",\"bg\":%s,\"mhz\":%u,\"ps\":%d,\"ls_on\":%s,\"ls_set\":%s,\"pwoff\":%d,"
-                     "\"usb\":%s,\"bat\":%d,\"mv\":%d,\"chg\":%s,\"up\":%lld,\"x\":%d,\"xm\":%d,\"src\":%d,\"src_hw\":%"
-                     "d,\"deep\":%d,\"deep_on\":%s,\"radio_off\":%s,\"checks\":%lu,\"radio_off_s\":%lld,\"check_ms\":%"
-                     "d,\"join_ms\":%d,\"hold\":\"%s%"
-                     "s%s\",\"t\":{",
-                     MODE_NAMES[s_mode], s_bg ? "true" : "false", (unsigned)(hz / 1000000), psi, ls ? "true" : "false",
-                     power_light_sleep() ? "true" : "false", POWER_OFF_MIN[power_off_choice()], usb ? "true" : "false",
-                     pct, mv, chg ? "true" : "false", (long long)(t / 1000), s_x, s_xm, s_src, s_src_hw,
-                     power_deep_choice(), s_deep ? "true" : "false", s_deep_off ? "true" : "false",
-                     (unsigned long)s_deep_checks,
-                     (long long)((s_deep_sleep_ms + (s_deep_off ? t - s_deep_t : 0)) / 1000), s_deep_last_ms,
-                     s_deep_join_ms, s_hold ? "app " : "", s_alarm_hold ? "alarm " : "", s_oref_hold ? "oref" : "");
+    int k = snprintf(
+            b, (size_t)n,
+            "{\"mode\":\"%s\",\"bg\":%s,\"mhz\":%u,\"ps\":%d,\"ls_on\":%s,\"ls_set\":%s,\"pwoff\":%d,"
+            "\"usb\":%s,\"bat\":%d,\"mv\":%d,\"chg\":%s,\"up\":%lld,\"x\":%d,\"xm\":%d,\"src\":%d,\"src_hw\":%"
+            "d,\"deep\":%d,\"deep_on\":%s,\"radio_off\":%s,\"checks\":%lu,\"radio_off_s\":%lld,\"check_ms\":%"
+            "d,\"join_ms\":%d,\"hold\":\"%s%"
+            "s%s\",\"t\":{",
+            MODE_NAMES[s_mode], s_bg ? "true" : "false", (unsigned)(hz / 1000000), psi, ls ? "true" : "false",
+            power_light_sleep() ? "true" : "false", POWER_OFF_MIN[power_off_choice()], usb ? "true" : "false", pct, mv,
+            chg ? "true" : "false", (long long)(t / 1000), s_x, s_xm, s_src, s_src_hw, power_deep_choice(),
+            s_deep ? "true" : "false", s_deep_off ? "true" : "false", (unsigned long)s_deep_checks,
+            (long long)((s_deep_sleep_ms + (s_deep_off ? t - s_deep_t : 0)) / 1000), s_deep_last_ms, s_deep_join_ms,
+            s_hold ? "app " : "", s_alarm_hold ? "alarm " : "", watch_service_active() ? "service" : "");
     for (int i = 0; i < PW_MODES && k < n; i++) {
         k += snprintf(b + k, (size_t)(n - k), "%s\"%s\":%lld", i ? "," : "", MODE_NAMES[i], (long long)(ms[i] / 1000));
     }

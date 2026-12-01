@@ -451,11 +451,6 @@ void app_screen_wake(void)
 {
 }
 
-bool walkie_paired(void)
-{
-    return false;
-}
-
 static uint32_t s_note;
 
 uint32_t notify_post(const char *app, const char *title, const char *text, const char *link)

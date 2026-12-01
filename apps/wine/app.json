@@ -1,0 +1,18 @@
+{
+ "tfn_app": 1,
+ "name": "WINE HELPER",
+ "sym": "app_wine",
+ "group": "UTIL",
+ "emoji": "🍷",
+ "icon": "icon.png",
+ "new": true,
+ "srcs": [
+  "app_wine.c",
+  "wn_data.c",
+  "wn_sfx.c"
+ ],
+ "store": {
+  "en": "Six quick questions with picture cards, then 1-3 wine styles for your food: why it fits, the serving temperature, the glass and the label. Israeli wines have a good place. Learn the grapes, the regions and how to taste. Photos on the card. English and Hebrew.",
+  "he": "שש שאלות קצרות עם כרטיסי תמונות, ואז 1-3 סגנונות יין לאוכל שלכם: למה זה מתאים, טמפרטורת הגשה, הכוס ומה לחפש על התווית. ליינות ישראליים יש מקום טוב. למדו על ענבים, אזורים ואיך טועמים. התמונות בכרטיס הזיכרון. עברית ואנגלית."
+ }
+}

@@ -872,7 +872,7 @@ static bool s_xfer_on;   // wifi_xfer(): a transfer runs
 
 // The power save of the station for the state now. A transfer (an OTA, an app install) needs the full radio: with the
 // most power save (the screen off) the radio wakes only at some beacons, and the data of an OTA stopped for 60 s. A
-// radio link of 2 BOARDS needs the radio on all the time (link.c), but not a QUIET WALKIE (link_quiet).
+// radio link of 2 BOARDS needs the radio on all the time (link.c), but not a QUIET TALKIE (link_quiet).
 void wifi_ps_apply(void)
 {
     if (s_capture_active || s_state == WIFI_OFF || s_ap_on) {

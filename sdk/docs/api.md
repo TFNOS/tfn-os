@@ -2,7 +2,7 @@
 
 > A tool makes this file. Do not change it by hand. To make it again: `python sdk/tools/gen_api_doc.py`.
 
-**ABI version 1 rev 34: 1707 names.** An app file can call only these names. `sdk/tools/mk_app.py` stops when an app needs another name and writes a request for it ([raw.md](raw.md)). Inside one ABI version, the list only gets new names; each addition gives the next revision.
+**ABI version 1 rev 35: 1543 names.** An app file can call only these names. `sdk/tools/mk_app.py` stops when an app needs another name and writes a request for it ([raw.md](raw.md)). Inside one ABI version, the list only gets new names; each addition gives the next revision.
 
 The source of each entry is the public header in `main/tfn/` and the comment above the declaration. A name that only some board kinds have shows the kinds. All 5 kinds have each other name (lcd349, cores3, am18, watcher, tab5).
 
@@ -19,18 +19,19 @@ The header helpers at the end (`static inline`, for example `rgb()` and `icon_ti
 - [Start tunes](#start-tunes) (`tunes.h`)
 - [Settings and saves](#settings-and-saves) (`settings.h`)
 - [Files](#files) (`storage.h`, `export.h`)
-- [Fonts](#fonts) (`mfont.h`, `kfont.h`, `strokefont.h`)
+- [Fonts](#fonts) (`mfont.h`, `kfont.h`)
 - [UI kit](#ui-kit) (`uikit.h`)
 - [System layer](#system-layer) (`sysui.h`)
 - [Music engine](#music-engine) (`music.h`, `midi_bg.h`, `midifile.h`, `drumkit.h`, `instr.h`)
 - [MIDI ports](#midi-ports) (`usb_midi.h`, `ble_midi.h`)
-- [Network and radio](#network-and-radio) (`wifi.h`, `link.h`, `friends.h`, `net2.h`, `duo.h`, `duel.h`, `ha.h`)
-- [Drawing modules](#drawing-modules) (`toon.h`, `scn.h`, `qr.h`)
-- [Network and data modules](#network-and-data-modules) (`tfnet.h`, `tfmqtt.h`, `zimread.h`)
+- [Bluetooth gamepad](#bluetooth-gamepad) (`bt_pad.h`, `pad_config.h`)
+- [Network and radio](#network-and-radio) (`wifi.h`, `link.h`, `friends.h`, `net2.h`, `duo.h`, `duel.h`, `ha.h`, `lan.h`, `walkie.h`)
+- [Drawing modules](#drawing-modules) (`qr.h`)
+- [Network and data modules](#network-and-data-modules) (`tfnet.h`)
 - [Other: alarm.h](#other-alarmh)
-- [Other: bt_pad.h](#other-bt_padh)
 - [Other: companion.h](#other-companionh)
 - [Other: device_guard.h](#other-device_guardh)
+- [Other: haptic.h](#other-haptich)
 - [Other: irdecode.h](#other-irdecodeh)
 - [Other: kbd.h](#other-kbdh)
 - [Other: listen.h](#other-listenh)
@@ -40,16 +41,11 @@ The header helpers at the end (`static inline`, for example `rgb()` and `icon_ti
 - [Other: rfp_board.h](#other-rfp_boardh)
 - [Other: rfpulse.h](#other-rfpulseh)
 - [Other: rfsrc.h](#other-rfsrch)
-- [Other: sdr_chan.h](#other-sdr_chanh)
 - [Other: sdr_fft.h](#other-sdr_ffth)
-- [Other: sdr_spec.h](#other-sdr_spech)
-- [Other: sdr_trace.h](#other-sdr_traceh)
-- [Other: sdr_wf.h](#other-sdr_wfh)
 - [Other: speech.h](#other-speechh)
 - [Other: tc_ir.h](#other-tc_irh)
 - [Other: tc_master.h](#other-tc_masterh)
 - [Other: tfncomp.h](#other-tfncomph)
-- [Other: tfphys.h](#other-tfphysh)
 - [Other: tfsfx.h](#other-tfsfxh)
 - [Other: tz.h](#other-tzh)
 - [Other: usb_audio.h](#other-usb_audioh)
@@ -166,6 +162,22 @@ bool app_key_down(void);
 ```
 
 (The comment of the declarations above applies.)
+
+#### `app_keys_read`
+
+```c
+int app_keys_read(int *presses_a, int *presses_b);
+```
+
+THE TWO KEYS (an app with app_t.key = APP_KEY_TWO): the keys down now (bit 0 = KEY A / BOOT, bit 1 = KEY B) and the presses of each key since the last call (each pointer can be NULL). A board with one key: bit 1 is never set (the 1.75C: use the two halves of the screen).
+
+#### `app_keys_count`
+
+```c
+int app_keys_count(void);
+```
+
+The keys that this board gives to an app with APP_KEY_TWO: 2 = KEY A and KEY B (the StopWatch), 1 = KEY A only (the BOOT key of the 3.49), 0 = none (use the screen). An app can show the keys on the screen only when they exist.
 
 ## Graphics
 
@@ -398,6 +410,14 @@ bool input_multitouch(void);
 ```
 
 True after the panel reported two fingers at the same time. If it is false, the panel may see only one finger: a thumb that rests on the other button can hide a press.
+
+#### `input_touch_max`
+
+```c
+int input_touch_max(void);
+```
+
+The most fingers that the touch chip of this board reports at one time: 1 = one finger only (a second finger moves or hides the first point: give the second action to a key or to a later tap), 2 or more = two thumbs work.
 
 #### `input_points`
 
@@ -681,6 +701,22 @@ orient_t imu_upright_any(orient_t current, float min_g);
 
 Pick the upright orientation of the four (portrait or landscape, the menu). The family changes only when the other axis is clearly stronger. Returns `current` if the board is too flat to decide.
 
+#### `imu_velocity_phys`
+
+```c
+void imu_velocity_phys(float v[3]);
+```
+
+The speed of the board in m/s, physical frame (GAMEPAD RETRO MOVE). The linear acceleration against a slow gravity filter, integrated with a leak (0.5 s); at rest it goes to 0 fast.
+
+#### `imu_linacc_phys`
+
+```c
+void imu_linacc_phys(float a[3]);
+```
+
+The linear acceleration (gravity removed) in the physical frame, m/s2, filtered about 20 ms.
+
 ## Sound
 
 ### `audio.h`
@@ -933,6 +969,42 @@ uint32_t audio_captured(void);
 
 (The comment of the declarations above applies.)
 
+#### `audio_stream_write`
+
+```c
+void audio_stream_write(const int16_t *s, int n);
+```
+
+the voice stream (TALKIE): samples at AUDIO_SAMPLE_RATE, mixed into the output One writer (the app) and the audio task as the reader. What does not fit is dropped.
+
+#### `audio_stream_fill`
+
+```c
+int audio_stream_fill(void);
+```
+
+(The comment of the declarations above applies.)
+
+samples that wait
+
+#### `audio_stream_clear`
+
+```c
+void audio_stream_clear(void);
+```
+
+(The comment of the declarations above applies.)
+
+#### `audio_stream_gain`
+
+```c
+void audio_stream_gain(int q8);
+```
+
+(The comment of the declarations above applies.)
+
+256 = 1.0
+
 ## Start tunes
 
 ### `tunes.h`
@@ -1171,40 +1243,6 @@ extern const kfont_t KF_LABEL, KF_TEXT, KF_NAME, KF_BIG, KF_TITLE;
 
 (No comment in the header.)
 
-### `strokefont.h`
-
-#### `stroke_line`
-
-```c
-void stroke_line(float x0, float y0, float x1, float y1, float r, uint16_t c);
-```
-
-A line of round dots (radius r) from (x0, y0) to (x1, y1)
-
-#### `stroke_char`
-
-```c
-void stroke_char(char ch, float x, float y, float h, float r, uint16_t c);
-```
-
-One character in a box of h px height (the width is about 0.6 h): 'A'..'G', '#', '0'..'9'. Others: nothing.
-
-#### `stroke_text`
-
-```c
-float stroke_text(const char *s, float x, float y, float h, float r, uint16_t c);
-```
-
-A string of those characters; the advance is 0.78 h. Returns the width.
-
-#### `stroke_width`
-
-```c
-float stroke_width(const char *s, float h);
-```
-
-(The comment of the declarations above applies.)
-
 ## UI kit
 
 ### `uikit.h`
@@ -1265,6 +1303,22 @@ int ui_text_w(const kfont_t *f, const char *utf8);
 
 (The comment of the declarations above applies.)
 
+#### `ui_text`
+
+```c
+void ui_text(const kfont_t *f, int x, int base, const char *utf8, uint16_t col);
+```
+
+(The comment of the declarations above applies.)
+
+#### `ui_text_fit`
+
+```c
+const kfont_t *ui_text_fit(const kfont_t *const *fonts, int n, const char *utf8, int w);
+```
+
+(The comment of the declarations above applies.)
+
 ## System layer
 
 ### `sysui.h`
@@ -1275,7 +1329,7 @@ int ui_text_w(const kfont_t *f, const char *utf8);
 void sysui_ask(const char *title, const char *line, const char *yes, const char *no, int secs, void (*done)(int));
 ```
 
-A question over any app (a WALKIE call): a title (UTF-8, for example a name), one line, two buttons; secs = 0: until an answer. done(1) = the first button, done(0) = the second, done(-1) = closed (sysui_ask_close, or the time). The app task only.
+A question over any app (a TALKIE call): a title (UTF-8, for example a name), one line, two buttons; secs = 0: until an answer. done(1) = the first button, done(0) = the second, done(-1) = closed (sysui_ask_close, or the time). The app task only.
 
 #### `sysui_ask_close`
 
@@ -1832,6 +1886,208 @@ uint32_t ble_midi_starts(void);
 
 (The comment of the declarations above applies.)
 
+## Bluetooth gamepad
+
+### `bt_pad.h`
+
+#### `bt_pad_start`
+
+```c
+bool bt_pad_start(void);
+```
+
+Start the stack and advertise (from the app task). Returns false on an error. The open app holds the stack.
+
+#### `bt_pad_state`
+
+```c
+pad_state_t bt_pad_state(void);
+```
+
+(The comment of the declarations above applies.)
+
+#### `bt_pad_name`
+
+```c
+const char *bt_pad_name(void);
+```
+
+(The comment of the declarations above applies.)
+
+the name the computer shows
+
+#### `bt_pad_set_name`
+
+```c
+void bt_pad_set_name(const char *name);
+```
+
+Change the name (1..29 characters). Before the start, or at any time: then the board advertises with the new name. A computer that has the old name can keep it until it pairs again.
+
+#### `bt_pad_send`
+
+```c
+void bt_pad_send(const pad_report_t *r);
+```
+
+Send the state to the computer. It sends only changes, and repeats the state each 200 ms. Safe to call each frame.
+
+#### `bt_pad_sent`
+
+```c
+uint32_t bt_pad_sent(void);
+```
+
+Reports sent since the start (for the screen).
+
+#### `bt_pad_forget`
+
+```c
+void bt_pad_forget(void);
+```
+
+Forget all paired computers (a new pairing is necessary).
+
+#### `bt_kbd_report`
+
+```c
+void bt_kbd_report(uint8_t mods, const uint8_t keys[6]);
+```
+
+the state of the keyboard: the modifiers and up to 6 keys (HID usage IDs: a = 0x04 .. z = 0x1D, 1 = 0x1E .. 0 = 0x27, ENTER 0x28, ESC 0x29, BACKSPACE 0x2A, TAB 0x2B, SPACE 0x2C, F1 = 0x3A .. F12 = 0x45, RIGHT 0x4F, LEFT 0x50, DOWN 0x51, UP 0x52, DELETE 0x4C, HOME 0x4A, END 0x4D, PAGE UP 0x4B, PAGE DOWN 0x4E). keys NULL = no key.
+
+#### `bt_kbd_tap`
+
+```c
+void bt_kbd_tap(uint8_t mods, uint8_t key);
+```
+
+a press and a release of one key (with the modifiers)
+
+#### `bt_kbd_type`
+
+```c
+int bt_kbd_type(const char *text);
+```
+
+type ASCII text with the keys of the US layout (the computer uses its own layout); returns the characters queued
+
+#### `bt_kbd_leds`
+
+```c
+uint8_t bt_kbd_leds(void);
+```
+
+the LEDs that the computer sets: NUM LOCK 1, CAPS LOCK 2, SCROLL LOCK 4
+
+#### `bt_media_tap`
+
+```c
+void bt_media_tap(uint16_t usage);
+```
+
+a press and a release of a media key (consumer usage: PLAY/PAUSE 0xCD, NEXT 0xB5, PREVIOUS 0xB6, MUTE 0xE2, VOLUME UP 0xE9, VOLUME DOWN 0xEA)
+
+#### `bt_mouse_move`
+
+```c
+void bt_mouse_move(int dx, int dy, int wheel);
+```
+
+the mouse: relative motion (it adds up and goes out each 8 ms), the buttons (bit 0 left, 1 right, 2 middle)
+
+#### `bt_mouse_buttons`
+
+```c
+void bt_mouse_buttons(uint8_t buttons);
+```
+
+(The comment of the declarations above applies.)
+
+#### `bt_pad_boot`
+
+```c
+bool bt_pad_boot(void);
+```
+
+true: the computer uses the boot protocol (a BIOS): only the keyboard and the mouse work then
+
+### `pad_config.h`
+
+#### `pad_config_load`
+
+```c
+void pad_config_load(void);
+```
+
+NVS -> memory (call it at the app init). Missing or bad values get the defaults.
+
+#### `pad_profile`
+
+```c
+const pad_profile_t *pad_profile(int i);
+```
+
+(The comment of the declarations above applies.)
+
+the profile i (0 .. PAD_PROFILES - 1)
+
+#### `pad_active`
+
+```c
+int pad_active(void);
+```
+
+(The comment of the declarations above applies.)
+
+the active profile
+
+#### `pad_set_active`
+
+```c
+void pad_set_active(int i);
+```
+
+(The comment of the declarations above applies.)
+
+saves to NVS (the app opens with it the next time)
+
+#### `pad_set_move_style`
+
+```c
+void pad_set_move_style(int style);
+```
+
+(The comment of the declarations above applies.)
+
+the MOVE style of the active profile; saves to NVS
+
+#### `pad_config_version`
+
+```c
+uint32_t pad_config_version(void);
+```
+
+(The comment of the declarations above applies.)
+
++1 for each change
+
+#### `pad_cal_take`
+
+```c
+bool pad_cal_take(void);
+```
+
+The requests of the console for GAMEPAD: "padcal" (start a calibration: true one time for each request) and "padlog N" (the live values in the log until this time, ms of esp_timer; 0 = none).
+
+#### `pad_log_until`
+
+```c
+int64_t pad_log_until(void);
+```
+
+(The comment of the declarations above applies.)
+
 ## Network and radio
 
 ### `wifi.h`
@@ -1958,7 +2214,47 @@ bool link_raw_recv(link_raw_t *m);
 
 The next raw frame (no wait). False: none.
 
+#### `link_quiet`
+
+```c
+void link_quiet(bool quiet);
+```
+
+QUIET (TALKIE with the screen off, no voice, the friend on the LAN / VPN): the WiFi power save comes back while the link is on; the LAN copy of each packet carries the link (an ESP-NOW packet can come late or not at all). link_start() and link_stop() end it.
+
 ### `friends.h`
+
+#### `friends_count`
+
+```c
+int friends_count(void);
+```
+
+the number of friends
+
+#### `friends_get`
+
+```c
+const friend_t *friends_get(int i);
+```
+
+the friend i (0 .. friends_count() - 1)
+
+#### `friends_choose`
+
+```c
+void friends_choose(int i);
+```
+
+The friend for the next game (-1 = any friend that is near; FRIENDS_NOBODY = nobody yet: an app pairs only after a tap or a call)
+
+#### `friends_chosen`
+
+```c
+int friends_chosen(void);
+```
+
+(The comment of the declarations above applies.)
 
 #### `friends_find`
 
@@ -2151,6 +2447,22 @@ void net2_draw_lost(int64_t now);
 ```
 
 (The comment of the declarations above applies.)
+
+#### `net2_failed`
+
+```c
+bool net2_failed(void);
+```
+
+the radio did not start
+
+#### `net2_peer`
+
+```c
+const uint8_t *net2_peer(void);
+```
+
+The MAC of the other board (while paired).
 
 ### `duo.h`
 
@@ -2428,543 +2740,51 @@ int ha_call(const char *domain, const char *service, const char *entity, const c
 
 (The comment of the declarations above applies.)
 
+### `lan.h`
+
+#### `lan_peers`
+
+```c
+int lan_peers(lan_peer_t *out, int max);
+```
+
+The boards on the LAN now (not this one). Returns how many.
+
+### `walkie.h`
+
+#### `walkie_call_take_answer`
+
+```c
+int walkie_call_take_answer(void);
+```
+
+The board that answered: the friend to pair with (the app takes it each frame while it waits; -1 = none).
+
+#### `walkie_state_set`
+
+```c
+void walkie_state_set(const walkie_state_t *st);
+```
+
+The app gives its state to the OS each frame (NULL when it leaves): a call from another board gets BUSY while the boards are paired, and the web page of the board shows it.
+
+#### `walkie_web_take`
+
+```c
+int walkie_web_take(int which);
+```
+
+A switch request of the web page of the board: which = 0 (I HEAR THEM) or 1 (THEY HEAR ME). Returns -1 (no request), 0 (off) or 1 (on); the request goes when the app takes it.
+
+#### `web_audio_active`
+
+```c
+bool web_audio_active(void);
+```
+
+A browser listens to this board or talked in the last 2 s (TALKIE keeps its voice at the start; main.c keeps the speaker and the radio on while the screen is off).
+
 ## Drawing modules
-
-### `toon.h`
-
-#### `T`
-
-```c
-extern tcanvas_t T;
-```
-
-(No comment in the header.)
-
-#### `t_begin`
-
-```c
-void t_begin(tcol_t *buf, int w, int h);
-```
-
-(No comment in the header.)
-
-#### `t_identity`
-
-```c
-void t_identity(void);
-```
-
-(No comment in the header.)
-
-#### `t_translate`
-
-```c
-void t_translate(float x, float y);
-```
-
-(No comment in the header.)
-
-#### `t_scale`
-
-```c
-void t_scale(float sx, float sy);
-```
-
-(No comment in the header.)
-
-#### `t_rotate`
-
-```c
-void t_rotate(float a);
-```
-
-(No comment in the header.)
-
-#### `t_push`
-
-```c
-void t_push(void);
-```
-
-(No comment in the header.)
-
-#### `t_pop`
-
-```c
-void t_pop(void);
-```
-
-(No comment in the header.)
-
-#### `t_poly`
-
-```c
-void t_poly(const float *xy, int n, tcol_t c);
-```
-
-any simple polygon (even-odd)
-
-#### `t_rect`
-
-```c
-void t_rect(float x, float y, float w, float h, tcol_t c);
-```
-
-(No comment in the header.)
-
-#### `t_ellipse`
-
-```c
-void t_ellipse(float cx, float cy, float rx, float ry, tcol_t c);
-```
-
-(No comment in the header.)
-
-#### `t_capsule`
-
-```c
-void t_capsule(float ax, float ay, float bx, float by, float r1, float r2, tcol_t c);
-```
-
-(No comment in the header.)
-
-#### `t_line`
-
-```c
-void t_line(float ax, float ay, float bx, float by, float w, tcol_t c);
-```
-
-(No comment in the header.)
-
-#### `t_arc`
-
-```c
-void t_arc(float cx, float cy, float r, float a0, float a1, float w, tcol_t c);
-```
-
-(No comment in the header.)
-
-#### `t_tri`
-
-```c
-void t_tri(float ax, float ay, float bx, float by, float cx, float cy, tcol_t c);
-```
-
-(No comment in the header.)
-
-#### `t_srect`
-
-```c
-void t_srect(int x, int y, int w, int h, tcol_t c);
-```
-
-Screen-space helpers (no transform), in buffer pixels.
-
-#### `t_text_w`
-
-```c
-int t_text_w(const char *s, int sc);
-```
-
-text (5 x 7 pixel font)
-
-#### `t_text`
-
-```c
-void t_text(const char *s, int x, int y, int sc, trow_fn col, void *ctx, bool outline, tcol_t shadow);
-```
-
-Screen space, in buffer pixels. outline: 1 dark pixel around; shadow: a color or 0.
-
-#### `t_text_xf`
-
-```c
-void t_text_xf(const char *s, float x, float y, float sc, trow_fn col, void *ctx, tcol_t shadow);
-```
-
-With the current transform (for rotated words). x, y = top-left in units.
-
-#### `t_view_init`
-
-```c
-void t_view_init(tview_t *v, int W, int H, float ps);
-```
-
-camera and parallax
-
-#### `t_layer`
-
-```c
-void t_layer(const tview_t *v, const tcam_t *cam, float p);
-```
-
-(The comment of the declarations above applies.)
-
-p = parallax (0 far .. 1 the fight)
-
-#### `t_proj`
-
-```c
-void t_proj(const tview_t *v, const tcam_t *cam, float p, float x, float y, float *sx, float *sy);
-```
-
-(The comment of the declarations above applies.)
-
-#### `t_cam_clamp`
-
-```c
-void t_cam_clamp(const tview_t *v, tcam_t *cam, float half_w);
-```
-
-(The comment of the declarations above applies.)
-
-#### `t_pose_blend`
-
-```c
-void t_pose_blend(const tpose_t *a, const tpose_t *b, float u, tpose_t *out);
-```
-
-puppets
-
-#### `t_pose_hip`
-
-```c
-float t_pose_hip(const tpose_t *p);
-```
-
-The hip height that puts the feet on the floor for this pose (when not in the air).
-
-#### `t_puppet_solve`
-
-```c
-void t_puppet_solve(tpuppet_t *pp, float vx, float vy, float t);
-```
-
-Make the joints. vx, vy: the speed of the hip (for the hair). t: seconds (the hair waves).
-
-#### `t_puppet_joint`
-
-```c
-void t_puppet_joint(const tpuppet_t *pp, int j, float *wx, float *wy);
-```
-
-(The comment of the declarations above applies.)
-
-#### `t_puppet_draw`
-
-```c
-void t_puppet_draw(const tpuppet_t *pp, float pxs);
-```
-
-(The comment of the declarations above applies.)
-
-pxs = buffer pixels per unit now
-
-#### `t_stage_draw`
-
-```c
-void t_stage_draw(const tview_t *v, const tcam_t *cam, const tstage_t *st);
-```
-
-stage (toon_stage.c)
-
-#### `t_shadow`
-
-```c
-void t_shadow(float x, float h);
-```
-
-(The comment of the declarations above applies.)
-
-#### `t_two_cores`
-
-```c
-void t_two_cores(bool on);
-```
-
-src: the low-resolution buffer (w x h); dst: the frame buffer (2w x 2h, byte-swapped). With t_two_cores(true), core 1 makes the odd rows (call it in enter, and false in leave).
-
-#### `t_vhs_begin`
-
-```c
-void t_vhs_begin(const tcol_t *src, int w, int h, uint16_t *dst, const tvhs_t *o);
-```
-
-The same work in two parts: begin starts core 1 on the rows; draw the next frame on core 0 (into another buffer); then end makes the rows that are left and waits for core 1.
-
-#### `t_vhs_end`
-
-```c
-void t_vhs_end(void);
-```
-
-(The comment of the declarations above applies.)
-
-#### `t_post_clean`
-
-```c
-void t_post_clean(const tcol_t *src, int w, int h, uint16_t *dst);
-```
-
-Other looks for special moments (same buffers as t_vhs): the clean picture (each pixel 2 x 2), and black and white comic ink (halftone dots).
-
-#### `t_post_ink`
-
-```c
-void t_post_ink(const tcol_t *src, int w, int h, uint16_t *dst);
-```
-
-(The comment of the declarations above applies.)
-
-#### `t_post_fx`
-
-```c
-void t_post_fx(const tcol_t *src, int w, int h, uint16_t *dst, int kind, float t);
-```
-
-More looks (FIGHT: one for each fighter): 0 a speed smear, 1 old film (sepia, scratches), 2 an RGB split, 3 a heat camera, 4 black and white with the red kept, 5 cycling hues. t = seconds (for the motion).
-
-#### `t_vhs`
-
-```c
-void t_vhs(const tcol_t *src, int w, int h, uint16_t *dst, const tvhs_t *o);
-```
-
-(The comment of the declarations above applies.)
-
-### `scn.h`
-
-#### `SCN_VW`
-
-```c
-extern const int SCN_VW[SCN_BOARDS], SCN_VH[SCN_BOARDS], SCN_VS[SCN_BOARDS];
-```
-
-320 x 86 (2x: the BIG PIXELS of the 3.49)
-
-#### `sc_pack`
-
-```c
-scol sc_pack(float r, float g, float b);
-```
-
-colours
-
-rounded and clamped, as PX2.pack
-
-#### `sc_mix`
-
-```c
-scol sc_mix(scol a, scol b, float t);
-```
-
-(The comment of the declarations above applies.)
-
-#### `sc_bay`
-
-```c
-float sc_bay(int x, int y);
-```
-
-sinf() and cosf() are slow library calls on the board: a fast sine (error < 0.001; a pixel position can move by one pixel where it is on the edge of a rounding)
-
-the 4 x 4 Bayer level (0..1) of a pixel
-
-#### `sc_h2u`
-
-```c
-uint32_t sc_h2u(int a, int b);
-```
-
-(The comment of the declarations above applies.)
-
-#### `scn_alloc`
-
-```c
-void *scn_alloc(int bytes);
-```
-
-memory: everything a scene allocates goes to a pool (PSRAM); scn_pool_free() frees it all when the scene ends. A temporary buffer: scn_free() it at once.
-
-zeroed; NULL when there is no memory (scn_oom is set)
-
-#### `scn_free`
-
-```c
-void scn_free(void *p);
-```
-
-(The comment of the declarations above applies.)
-
-#### `scn_pool_free`
-
-```c
-void scn_pool_free(void);
-```
-
-(The comment of the declarations above applies.)
-
-#### `scn_oom`
-
-```c
-extern bool scn_oom;
-```
-
-(The comment of the declarations above applies.)
-
-an allocation failed since the last scn_pool_free()
-
-#### `scn_pool_bytes`
-
-```c
-extern int scn_pool_bytes, scn_pool_peak;
-```
-
-(The comment of the declarations above applies.)
-
-the bytes in the pool now, and the most since scn_pool_free()
-
-#### `scn_yield`
-
-```c
-void scn_yield(void);
-```
-
-a long build: call it now and then (scn_surf_new and scn_layer_make do); it sleeps 10 ms at most each 100 ms
-
-#### `scn_surf_new`
-
-```c
-scn_surf *scn_surf_new(int w, int h);
-```
-
-surfaces
-
-in the pool, all pixels 0; NULL = no memory
-
-#### `scn_rect`
-
-```c
-void scn_rect(scn_surf *s, float x, float y, float w, float h, scol c);
-```
-
-(The comment of the declarations above applies.)
-
-#### `scn_hl`
-
-```c
-void scn_hl(scn_surf *s, float x0, float x1, float y, scol c);
-```
-
-(The comment of the declarations above applies.)
-
-#### `scn_vl`
-
-```c
-void scn_vl(scn_surf *s, float x, float y0, float y1, scol c);
-```
-
-(The comment of the declarations above applies.)
-
-#### `scn_line`
-
-```c
-void scn_line(scn_surf *s, float x0, float y0, float x1, float y1, scol c);
-```
-
-(The comment of the declarations above applies.)
-
-#### `scn_ell`
-
-```c
-void scn_ell(scn_surf *s, float cx, float cy, float rx, float ry, scol c);
-```
-
-(The comment of the declarations above applies.)
-
-#### `scn_ring`
-
-```c
-void scn_ring(scn_surf *s, float cx, float cy, float r, scol c);
-```
-
-(The comment of the declarations above applies.)
-
-#### `scn_poly`
-
-```c
-void scn_poly(scn_surf *s, const float *xy, int n, scol c);
-```
-
-(The comment of the declarations above applies.)
-
-xy = x0, y0, x1, y1, ... (n points)
-
-#### `scn_blit`
-
-```c
-void scn_blit(scn_surf *s, const scn_surf *src, float dx, float dy, bool flip);
-```
-
-copy a sprite (its origin is not used) with its top-left at world dx, dy; flip = mirror left-right
-
-#### `scn_halo`
-
-```c
-void scn_halo(scn_surf *s, float cx, float cy, const float (*rings)[2], int n, scol col, float sy);
-```
-
-flat rings of light (pix.halo): rings = {radius, strength} pairs, the biggest first; sy = the y scale (0 = 1)
-
-#### `scn_text3`
-
-```c
-int scn_text3(scn_surf *s, const char *str, float x, float y, scol c, int sc);
-```
-
-a 3 x 5 font (PX2.text3); returns the width
-
-#### `scn_outline`
-
-```c
-void scn_outline(scn_surf *s, scol col);
-```
-
-a dark line round a sprite (on the free pixels next to it)
-
-#### `scn_prof_us`
-
-```c
-extern int64_t scn_prof_us[SCN_PROF_N];
-```
-
-a profile of a frame (the speed work): scn_prof(i) adds the time since the last mark to slot i; the app prints the slots each 5 s
-
-#### `scn_prof_name`
-
-```c
-extern const char *scn_prof_name[SCN_PROF_N];
-```
-
-(The comment of the declarations above applies.)
-
-#### `scn_render`
-
-```c
-void scn_render(const scn_def_t *S, float t, float L, int board, uint16_t *band, int band_rows, uint16_t *fb, int fw,
-                int fh, int fade, const uint16_t *freeze, int mix);
-```
-
-draw a frame of a scene into a frame buffer (fb, fw x fh, the LCD byte order): prep, then the bands in band (bw x bh pixels; internal RAM), each written once at scale sc (1 or 2). fade = 0..256 (256 = full light); mix > 0: the band is mixed from the frozen frame (the same size as fb) by mix / 256. board SCN_349B with a scene that has no big view: its SCN_349 camera, the middle 320 x 86 of it (build it for SCN_349)
-
-#### `scn_render15` *(only: lcd349, tab5)*
-
-```c
-void scn_render15(const scn_def_t *S, float t, float L, int cx, int cy, uint16_t *buf, int buf_px, uint16_t *fb, int fw,
-                  int fh, int fade);
-```
-
-a frame at 1.5x (the close view of STATION X on the 3.49): each 2 x 2 world pixels give 3 x 3 screen pixels, and the middle row and the middle column are the mean of their two neighbours (thus the dither of the light makes no stripes). The screen pixel (X, Y) shows the pixel (cx + X, cy + Y) of the whole world at 1.5x, so the camera moves in steps of one screen pixel. prep() is called as in scn_render, but its camera is not used. buf: buf_px pixels of work memory (internal RAM): two screen rows and the band (at least one row of fw * 2 / 3 + 4 pixels).
 
 ### `qr.h`
 
@@ -3203,473 +3023,6 @@ tn_js_t tn_js_next(tn_js_t v, tn_js_t cur);
 
 (The comment of the declarations above applies.)
 
-### `tfmqtt.h`
-
-#### `mq_rc_text`
-
-```c
-const char *mq_rc_text(int rc);
-```
-
-the CONNACK return codes
-
-#### `mq_type_name`
-
-```c
-const char *mq_type_name(int type);
-```
-
-(The comment of the declarations above applies.)
-
-#### `mq_rx_init`
-
-```c
-void mq_rx_init(mq_rx_t *r);
-```
-
-(No comment in the header.)
-
-#### `mq_rx_feed`
-
-```c
-int mq_rx_feed(mq_rx_t *r, const void *d, int n);
-```
-
-Gives up to n bytes into the framer; returns the bytes that it took (it takes less when its buffer is full: call mq_rx_next, then give the rest again).
-
-#### `mq_rx_next`
-
-```c
-bool mq_rx_next(mq_rx_t *r, mq_pkt_t *p);
-```
-
-The next whole packet: true and *p; false = no whole packet yet (or r->bad).
-
-#### `mq_enc_connect`
-
-```c
-int mq_enc_connect(uint8_t *o, int max, const mq_connect_t *c);
-```
-
-================================================================ the encoders (> 0 = the bytes in o; 0 = no room)
-
-#### `mq_enc_connack`
-
-```c
-int mq_enc_connack(uint8_t *o, int max, bool session, int rc);
-```
-
-(The comment of the declarations above applies.)
-
-#### `mq_enc_publish`
-
-```c
-int mq_enc_publish(uint8_t *o, int max, const char *topic, const void *msg, int len, int qos, bool retain, bool dup,
-                   uint16_t id);
-```
-
-(The comment of the declarations above applies.)
-
-#### `mq_enc_ack`
-
-```c
-int mq_enc_ack(uint8_t *o, int max, int type, uint16_t id);
-```
-
-(The comment of the declarations above applies.)
-
-PUBACK, PUBREC, PUBREL, PUBCOMP, UNSUBACK
-
-#### `mq_enc_subscribe`
-
-```c
-int mq_enc_subscribe(uint8_t *o, int max, uint16_t id, const char *const *filters, const uint8_t *qos, int n);
-```
-
-(The comment of the declarations above applies.)
-
-#### `mq_enc_suback`
-
-```c
-int mq_enc_suback(uint8_t *o, int max, uint16_t id, const uint8_t *codes, int n);
-```
-
-(The comment of the declarations above applies.)
-
-#### `mq_enc_unsubscribe`
-
-```c
-int mq_enc_unsubscribe(uint8_t *o, int max, uint16_t id, const char *const *filters, int n);
-```
-
-(The comment of the declarations above applies.)
-
-#### `mq_enc_simple`
-
-```c
-int mq_enc_simple(uint8_t *o, int max, int type);
-```
-
-(The comment of the declarations above applies.)
-
-PINGREQ, PINGRESP, DISCONNECT
-
-#### `mq_topic_ok`
-
-```c
-bool mq_topic_ok(const char *t);
-```
-
-================================================================ the topics
-
-a topic of a PUBLISH: 1..MQ_TOPIC_MAX bytes, no '+' or '#'
-
-#### `mq_filter_ok`
-
-```c
-bool mq_filter_ok(const char *f);
-```
-
-(The comment of the declarations above applies.)
-
-a filter of a SUBSCRIBE: '+' = one whole level, '#' = the last level only
-
-#### `mq_match`
-
-```c
-bool mq_match(const char *filter, const char *topic);
-```
-
-(The comment of the declarations above applies.)
-
-(a filter that starts with '+' or '#' does not match "$...")
-
-#### `mq_get_str`
-
-```c
-bool mq_get_str(const mq_pkt_t *p, int *at, char *out, int max);
-```
-
-A string of the packet: a 16-bit length, then the bytes. *at moves on. false = the packet ends first. out gets up to max-1 bytes and a 0 (a longer string is false).
-
-#### `mq_get_u16`
-
-```c
-bool mq_get_u16(const mq_pkt_t *p, int *at, uint16_t *v);
-```
-
-(The comment of the declarations above applies.)
-
-#### `mq_lost_text`
-
-```c
-const char *mq_lost_text(int why);
-```
-
-================================================================ the client
-
-#### `mq_cli_init`
-
-```c
-void mq_cli_init(mq_cli_t *c);
-```
-
-(No comment in the header.)
-
-#### `mq_cli_start`
-
-```c
-bool mq_cli_start(mq_cli_t *c, const mq_connect_t *k, int64_t now_ms);
-```
-
-The CONNECT (after the socket is up). false = the packet does not fit or the send failed.
-
-#### `mq_cli_in`
-
-```c
-void mq_cli_in(mq_cli_t *c, const void *d, int n, int64_t now_ms);
-```
-
-The bytes from the socket.
-
-#### `mq_cli_tick`
-
-```c
-void mq_cli_tick(mq_cli_t *c, int64_t now_ms);
-```
-
-Each 100 ms or so: the PINGREQ, the resends of QoS 1, the time limit of the CONNACK.
-
-#### `mq_cli_publish`
-
-```c
-int mq_cli_publish(mq_cli_t *c, const char *topic, const void *msg, int len, int qos, bool retain, int64_t now_ms);
-```
-
-> 0 = the packet id (QoS 1), 0 = sent (QoS 0), < 0 = an error (-1 the topic, -2 too long, -3 full, -4 the link)
-
-#### `mq_cli_subscribe`
-
-```c
-int mq_cli_subscribe(mq_cli_t *c, const char *filter, int qos);
-```
-
-(The comment of the declarations above applies.)
-
-the packet id, or < 0
-
-#### `mq_cli_unsubscribe`
-
-```c
-int mq_cli_unsubscribe(mq_cli_t *c, const char *filter);
-```
-
-(The comment of the declarations above applies.)
-
-#### `mq_cli_stop`
-
-```c
-void mq_cli_stop(mq_cli_t *c);
-```
-
-(The comment of the declarations above applies.)
-
-DISCONNECT (no will message), then free the state
-
-#### `mq_cli_free`
-
-```c
-void mq_cli_free(mq_cli_t *c);
-```
-
-(The comment of the declarations above applies.)
-
-the messages that wait (no packet)
-
-#### `mq_gone_text`
-
-```c
-const char *mq_gone_text(int why);
-```
-
-(No comment in the header.)
-
-#### `mq_brk_new`
-
-```c
-mq_brk_t *mq_brk_new(const mq_brk_cfg_t *cfg);
-```
-
-NULL = no memory
-
-#### `mq_brk_free`
-
-```c
-void mq_brk_free(mq_brk_t *b);
-```
-
-(No comment in the header.)
-
-#### `mq_brk_open`
-
-```c
-int mq_brk_open(mq_brk_t *b, int64_t now_ms);
-```
-
-A new socket: the slot (0 .. MQ_BRK_CLIENTS-1), or -1 = full (close the socket).
-
-#### `mq_brk_in`
-
-```c
-void mq_brk_in(mq_brk_t *b, int slot, const void *d, int n, int64_t now_ms);
-```
-
-(The comment of the declarations above applies.)
-
-#### `mq_brk_closed`
-
-```c
-void mq_brk_closed(mq_brk_t *b, int slot);
-```
-
-(The comment of the declarations above applies.)
-
-the socket closed (or failed): the will message goes out
-
-#### `mq_brk_tick`
-
-```c
-void mq_brk_tick(mq_brk_t *b, int64_t now_ms);
-```
-
-(The comment of the declarations above applies.)
-
-the keep-alive limits (1.5 x) and the CONNECT time limit
-
-#### `mq_brk_publish`
-
-```c
-int mq_brk_publish(mq_brk_t *b, const char *topic, const void *msg, int len, int qos, bool retain);
-```
-
-A message from the app itself (it is not a client): the number of subscribers that got it, or < 0.
-
-#### `mq_brk_info`
-
-```c
-void mq_brk_info(const mq_brk_t *b, int slot, mq_brk_info_t *out);
-```
-
-(The comment of the declarations above applies.)
-
-#### `mq_brk_retained`
-
-```c
-int mq_brk_retained(const mq_brk_t *b);
-```
-
-(The comment of the declarations above applies.)
-
-#### `mq_brk_sub_at`
-
-```c
-int mq_brk_sub_at(const mq_brk_t *b, int slot, int i, char *out, int max);
-```
-
-(The comment of the declarations above applies.)
-
-the filter i of a slot: its QoS, or -1
-
-### `zimread.h`
-
-#### `zim_open`
-
-```c
-zim_t *zim_open(const char *path, char *err, int errlen);
-```
-
-Open a ZIM file (path = name.zim; the parts name.zimaa ... are found when name.zim is not there). err gets a short English reason when the result is NULL.
-
-#### `zim_close`
-
-```c
-void zim_close(zim_t *z);
-```
-
-(The comment of the declarations above applies.)
-
-#### `zim_entry_count`
-
-```c
-uint32_t zim_entry_count(const zim_t *z);
-```
-
-(No comment in the header.)
-
-#### `zim_main_page`
-
-```c
-uint32_t zim_main_page(const zim_t *z);
-```
-
-ZIM_NONE: no main page
-
-#### `zim_mime`
-
-```c
-const char *zim_mime(const zim_t *z, uint16_t mime);
-```
-
-"" for a number that is not in the list
-
-#### `zim_size`
-
-```c
-uint64_t zim_size(const zim_t *z);
-```
-
-(No comment in the header.)
-
-#### `zim_parts`
-
-```c
-int zim_parts(const zim_t *z);
-```
-
-(No comment in the header.)
-
-#### `zim_entry`
-
-```c
-bool zim_entry(zim_t *z, uint32_t idx, zim_entry_t *e);
-```
-
-One entry by its place in the URL list. false: a read fault.
-
-#### `zim_follow`
-
-```c
-uint32_t zim_follow(zim_t *z, uint32_t idx);
-```
-
-The content entry at the end of the redirects (at most 8 steps). ZIM_NONE: a loop or a fault.
-
-#### `zim_find_url`
-
-```c
-uint32_t zim_find_url(zim_t *z, char ns, const char *url);
-```
-
-The entry of a namespace + URL (a link of an article: "C" + "Tel_Aviv"). ZIM_NONE: not found.
-
-#### `zim_title_count`
-
-```c
-uint32_t zim_title_count(zim_t *z);
-```
-
-THE TITLES: the count of the title listing (0: the file has none), the entry at place i of it, and the first place whose title is not less than prefix (a byte compare of UTF-8, as the listing is sorted).
-
-#### `zim_title_entry`
-
-```c
-uint32_t zim_title_entry(zim_t *z, uint32_t i);
-```
-
-(The comment of the declarations above applies.)
-
-#### `zim_title_lower_bound`
-
-```c
-uint32_t zim_title_lower_bound(zim_t *z, const char *prefix);
-```
-
-(The comment of the declarations above applies.)
-
-#### `zim_blob`
-
-```c
-const uint8_t *zim_blob(zim_t *z, uint32_t cluster, uint32_t blob, uint32_t *len);
-```
-
-The content of a content entry: a pointer that stays valid until the next zim_blob() or zim_close(), and its length. NULL: a read fault, no memory, or a compression that this reader does not know (xz).
-
-#### `zim_drop_cache`
-
-```c
-void zim_drop_cache(zim_t *z);
-```
-
-Free the decoded cluster (the app leaves, or needs the PSRAM).
-
-#### `zim_stats`
-
-```c
-void zim_stats(const zim_t *z, zim_stats_t *s);
-```
-
-(for the tests and the log) the bytes read from the card, the clusters decoded, the time of the last decode in ms, the opens of a part file (one part is open at a time)
-
 ## Other: alarm.h
 
 ### `alarm.h`
@@ -3790,124 +3143,6 @@ int clock_source(void);
 
 0 none, 1 the clock chip, 2 the network
 
-## Other: bt_pad.h
-
-### `bt_pad.h`
-
-#### `bt_pad_start`
-
-```c
-bool bt_pad_start(void);
-```
-
-Start the stack and advertise (from the app task). Returns false on an error. The open app holds the stack.
-
-#### `bt_pad_state`
-
-```c
-pad_state_t bt_pad_state(void);
-```
-
-(The comment of the declarations above applies.)
-
-#### `bt_pad_name`
-
-```c
-const char *bt_pad_name(void);
-```
-
-(The comment of the declarations above applies.)
-
-the name the computer shows
-
-#### `bt_pad_set_name`
-
-```c
-void bt_pad_set_name(const char *name);
-```
-
-Change the name (1..29 characters). Before the start, or at any time: then the board advertises with the new name. A computer that has the old name can keep it until it pairs again.
-
-#### `bt_pad_sent`
-
-```c
-uint32_t bt_pad_sent(void);
-```
-
-Reports sent since the start (for the screen).
-
-#### `bt_pad_forget`
-
-```c
-void bt_pad_forget(void);
-```
-
-Forget all paired computers (a new pairing is necessary).
-
-#### `bt_kbd_report`
-
-```c
-void bt_kbd_report(uint8_t mods, const uint8_t keys[6]);
-```
-
-the state of the keyboard: the modifiers and up to 6 keys (HID usage IDs: a = 0x04 .. z = 0x1D, 1 = 0x1E .. 0 = 0x27, ENTER 0x28, ESC 0x29, BACKSPACE 0x2A, TAB 0x2B, SPACE 0x2C, F1 = 0x3A .. F12 = 0x45, RIGHT 0x4F, LEFT 0x50, DOWN 0x51, UP 0x52, DELETE 0x4C, HOME 0x4A, END 0x4D, PAGE UP 0x4B, PAGE DOWN 0x4E). keys NULL = no key.
-
-#### `bt_kbd_tap`
-
-```c
-void bt_kbd_tap(uint8_t mods, uint8_t key);
-```
-
-a press and a release of one key (with the modifiers)
-
-#### `bt_kbd_type`
-
-```c
-int bt_kbd_type(const char *text);
-```
-
-type ASCII text with the keys of the US layout (the computer uses its own layout); returns the characters queued
-
-#### `bt_kbd_leds`
-
-```c
-uint8_t bt_kbd_leds(void);
-```
-
-the LEDs that the computer sets: NUM LOCK 1, CAPS LOCK 2, SCROLL LOCK 4
-
-#### `bt_media_tap`
-
-```c
-void bt_media_tap(uint16_t usage);
-```
-
-a press and a release of a media key (consumer usage: PLAY/PAUSE 0xCD, NEXT 0xB5, PREVIOUS 0xB6, MUTE 0xE2, VOLUME UP 0xE9, VOLUME DOWN 0xEA)
-
-#### `bt_mouse_move`
-
-```c
-void bt_mouse_move(int dx, int dy, int wheel);
-```
-
-the mouse: relative motion (it adds up and goes out each 8 ms), the buttons (bit 0 left, 1 right, 2 middle)
-
-#### `bt_mouse_buttons`
-
-```c
-void bt_mouse_buttons(uint8_t buttons);
-```
-
-(The comment of the declarations above applies.)
-
-#### `bt_pad_boot`
-
-```c
-bool bt_pad_boot(void);
-```
-
-true: the computer uses the boot protocol (a BIOS): only the keyboard and the mouse work then
-
 ## Other: companion.h
 
 ### `companion.h`
@@ -3978,7 +3213,7 @@ int comp_fw_poll(int *fw, uint8_t **img, int *len, char *msg, int mlen);
 bool device_guard_setup_allowed(void);
 ```
 
-(No comment in the header.)
+true = this request may change an account (a protected board: only after an admin login)
 
 #### `device_guard_accounts_read`
 
@@ -4019,6 +3254,42 @@ static inline int device_guard_accounts_write(const char *text, size_t len);
 ```
 
 (The comment of the declarations above applies.)
+
+## Other: haptic.h
+
+### `haptic.h`
+
+#### `haptic_play`
+
+```c
+void haptic_play(haptic_t h);
+```
+
+Play a pattern. A weaker pattern does not cut a stronger one that plays now.
+
+#### `haptic_pulse`
+
+```c
+void haptic_pulse(int ms, int strength);
+```
+
+One pulse: ms 1..2000, strength 1..100 (a part of the strength that the user set)
+
+#### `haptic_stop`
+
+```c
+void haptic_stop(void);
+```
+
+Stop the motor now.
+
+#### `haptic_ready`
+
+```c
+bool haptic_ready(void);
+```
+
+true = the board has a motor and VIBRATION is not OFF
 
 ## Other: irdecode.h
 
@@ -4315,6 +3586,14 @@ uint32_t tfn_notify(const char *title, const char *text, const char *link);
 ```
 
 A store app (the ABI name, the permission class "notify"): a notice of the app that runs now.
+
+#### `tfn_notify_alert`
+
+```c
+uint32_t tfn_notify_alert(const char *title, const char *text, const char *link, uint32_t flags);
+```
+
+AN ALERT (the permission class "sound.alert"): a notice, and what the flags ask. The flags act only when the user keeps the notices of the app ON (SETUP > NOTIFICATIONS; LIST ONLY and OFF stop them), also in DO NOT DISTURB: - TFN_NOTIFY_WAKE: the screen comes on (also from off); - TFN_NOTIFY_SOUND: the alert sound of the system, also with the sound off (not when the user turns SOUND of the app off); - TFN_NOTIFY_OPEN: the app opens with the link as its argument (app_launch_arg()); only from a watcher or its service (watch.h), and not when the app is open already. An app can send 30 alerts in an hour. Returns the id of the notice, or 0.
 
 ## Other: rf_native.h
 
@@ -4720,26 +3999,6 @@ bool rfsrc_demo_sweep(rfsrc_t *out);
 
 rfsrc_demo.c: made-up signals as a SWEEP source (the test of that kind)
 
-## Other: sdr_chan.h
-
-### `sdr_chan.h`
-
-#### `sdr_chplans`
-
-```c
-int sdr_chplans(const sdr_chplan_t **out, int max);
-```
-
-All plans (returns the count)
-
-#### `sdr_band_power`
-
-```c
-float sdr_band_power(const float *db, int n, int64_t f0_hz, double df_hz, int64_t f_hz, uint32_t bw_hz);
-```
-
-The mean power (dB) of the points of a band on an axis (SDR_NODATA when the band is not on the axis)
-
 ## Other: sdr_fft.h
 
 ### `sdr_fft.h`
@@ -4791,186 +4050,6 @@ void sdr_window(int type, int n, float *w, float *cg, float *enbw);
 ```
 
 The window of n points into w; *cg = the coherent gain (the mean of w), *enbw = the noise bandwidth in bins
-
-## Other: sdr_spec.h
-
-### `sdr_spec.h`
-
-#### `sdr_plan_make`
-
-```c
-bool sdr_plan_make(const rfsrc_caps_t *c, const sdr_req_t *r, sdr_plan_t *p);
-```
-
-The plan of a request for a source. Returns false only for a source that cannot give a spectrum.
-
-#### `sdr_plan_same_axis`
-
-```c
-bool sdr_plan_same_axis(const sdr_plan_t *a, const sdr_plan_t *b);
-```
-
-Two plans with the same axis (the same points at the same frequencies)
-
-#### `sdr_engine_start`
-
-```c
-int sdr_engine_start(sdr_engine_t *e, const rfsrc_t *src, const sdr_plan_t *p);
-```
-
-Open the source with the first plan. Returns 0 or the error of the source.
-
-#### `sdr_engine_frame`
-
-```c
-void sdr_engine_frame(sdr_engine_t *e, const sdr_plan_t *p, float *out, sdr_frame_t *info);
-```
-
-One frame of the plan into out (p->req.bins levels in dB).
-
-#### `sdr_engine_stop`
-
-```c
-void sdr_engine_stop(sdr_engine_t *e);
-```
-
-(The comment of the declarations above applies.)
-
-## Other: sdr_trace.h
-
-### `sdr_trace.h`
-
-#### `sdr_traces_init`
-
-```c
-bool sdr_traces_init(sdr_traces_t *t, int nmax);
-```
-
-(No comment in the header.)
-
-#### `sdr_traces_free`
-
-```c
-void sdr_traces_free(sdr_traces_t *t);
-```
-
-(No comment in the header.)
-
-#### `sdr_traces_reset`
-
-```c
-void sdr_traces_reset(sdr_traces_t *t);
-```
-
-All traces empty
-
-#### `sdr_traces_axis`
-
-```c
-void sdr_traces_axis(sdr_traces_t *t, int n, int64_t f0_hz, double df_hz);
-```
-
-A new axis: n points, point i = the band f0 + i * df .. f0 + (i + 1) * df. The traces move to it.
-
-#### `sdr_traces_push`
-
-```c
-void sdr_traces_push(sdr_traces_t *t, const float *db, float dt_s);
-```
-
-One frame (n points on the axis of the traces); dt_s = the time since the last frame (for the fall of MAX)
-
-#### `sdr_floor`
-
-```c
-float sdr_floor(const float *db, int n);
-```
-
-The floor of the noise: the 20th percentile of the points that have data (SDR_NODATA when none)
-
-#### `sdr_peaks`
-
-```c
-int sdr_peaks(const float *db, int n, float floor_db, float rise_db, int sep, sdr_peak_t *out, int max);
-```
-
-The highest local maxima: at least rise_db over the floor and over the lowest point between them and a higher peak (the prominence), at least sep points from each other. Returns the count (at most max), the highest first.
-
-## Other: sdr_wf.h
-
-### `sdr_wf.h`
-
-#### `sdr_wf_init`
-
-```c
-bool sdr_wf_init(sdr_wf_t *h, int w, int rows);
-```
-
-(No comment in the header.)
-
-#### `sdr_wf_free`
-
-```c
-void sdr_wf_free(sdr_wf_t *h);
-```
-
-(No comment in the header.)
-
-#### `sdr_wf_clear`
-
-```c
-void sdr_wf_clear(sdr_wf_t *h);
-```
-
-(No comment in the header.)
-
-#### `sdr_wf_push`
-
-```c
-void sdr_wf_push(sdr_wf_t *h, const float *db, int n, int64_t f0_hz, double df_hz, uint32_t t_ms);
-```
-
-One row (n <= w points) on the axis f0 / df. The SDR_NODATA points become 0.
-
-#### `sdr_wf_row`
-
-```c
-const uint8_t *sdr_wf_row(const sdr_wf_t *h, int age, const sdr_wf_row_t **hdr);
-```
-
-The row of this age (0 = the newest), or NULL.
-
-#### `sdr_persist_init`
-
-```c
-bool sdr_persist_init(sdr_persist_t *p, int w, int levels);
-```
-
-(No comment in the header.)
-
-#### `sdr_persist_free`
-
-```c
-void sdr_persist_free(sdr_persist_t *p);
-```
-
-(No comment in the header.)
-
-#### `sdr_persist_scale`
-
-```c
-void sdr_persist_scale(sdr_persist_t *p, float top_db, float range_db, int64_t f0_hz, double df_hz);
-```
-
-A new scale or a new axis clears the map
-
-#### `sdr_persist_push`
-
-```c
-void sdr_persist_push(sdr_persist_t *p, const float *db, int n, int shift);
-```
-
-One frame: a fade of all cells (shift: 5 = a fade of 1/32 a frame), then +1 at each point's level
 
 ## Other: speech.h
 
@@ -5462,372 +4541,6 @@ int tc_levels_from_vals(const uint16_t *v, int n, int32_t *d, int max);
 
 The other way: the values of one level are one time again. Returns the count of level times.
 
-## Other: tfphys.h
-
-### `tfphys.h`
-
-#### `tp_world_defaults`
-
-```c
-tp_world_def_t tp_world_defaults(void);
-```
-
-the world
-
-#### `tp_mem_size`
-
-```c
-size_t tp_mem_size(const tp_world_def_t *d);
-```
-
-(The comment of the declarations above applies.)
-
-the bytes that tp_init needs for d
-
-#### `tp_init`
-
-```c
-tp_world_t *tp_init(const tp_world_def_t *d);
-```
-
-(The comment of the declarations above applies.)
-
-NULL = no memory (or a bad def)
-
-#### `tp_free`
-
-```c
-void tp_free(tp_world_t *w);
-```
-
-(The comment of the declarations above applies.)
-
-frees the memory (only the memory that tp_init got)
-
-#### `tp_clear`
-
-```c
-void tp_clear(tp_world_t *w);
-```
-
-(The comment of the declarations above applies.)
-
-removes all bodies, joints and particles (a new level)
-
-#### `tp_step`
-
-```c
-void tp_step(tp_world_t *w);
-```
-
-(The comment of the declarations above applies.)
-
-one fixed step of w->dt
-
-#### `tp_body_def`
-
-```c
-tp_body_def_t tp_body_def(int kind, float x, float y, int mat);
-```
-
-the bodies
-
-#### `tp_add_box`
-
-```c
-tp_id_t tp_add_box(tp_world_t *w, const tp_body_def_t *d, float hw, float hh);
-```
-
-(The comment of the declarations above applies.)
-
-half width, half height
-
-#### `tp_add_circle`
-
-```c
-tp_id_t tp_add_circle(tp_world_t *w, const tp_body_def_t *d, float r);
-```
-
-(The comment of the declarations above applies.)
-
-#### `tp_add_poly`
-
-```c
-tp_id_t tp_add_poly(tp_world_t *w, const tp_body_def_t *d, const tp_vec_t *pts, int n);
-```
-
-a convex polygon: the convex hull of the n points (3 .. 8, round d->pos, turned by d->angle); TP_NONE = a bad shape
-
-#### `tp_body`
-
-```c
-tp_body_t *tp_body(tp_world_t *w, tp_id_t id);
-```
-
-(The comment of the declarations above applies.)
-
-NULL = the body went away
-
-#### `tp_body_id`
-
-```c
-tp_id_t tp_body_id(const tp_world_t *w, int slot);
-```
-
-(The comment of the declarations above applies.)
-
-the id of a live slot (TP_NONE for a free slot)
-
-#### `tp_remove`
-
-```c
-void tp_remove(tp_world_t *w, tp_id_t id);
-```
-
-(The comment of the declarations above applies.)
-
-removes the body and its joints now (no event)
-
-#### `tp_wake`
-
-```c
-void tp_wake(tp_world_t *w, tp_id_t id);
-```
-
-(The comment of the declarations above applies.)
-
-#### `tp_set_vel`
-
-```c
-void tp_set_vel(tp_world_t *w, tp_id_t id, tp_vec_t v, float spin);
-```
-
-(The comment of the declarations above applies.)
-
-wakes the body
-
-#### `tp_impulse`
-
-```c
-void tp_impulse(tp_world_t *w, tp_id_t id, tp_vec_t imp, tp_vec_t point);
-```
-
-(The comment of the declarations above applies.)
-
-N s at a world point; wakes it
-
-#### `tp_force`
-
-```c
-void tp_force(tp_world_t *w, tp_id_t id, tp_vec_t f, tp_vec_t point);
-```
-
-(The comment of the declarations above applies.)
-
-N at a world point, for the next step
-
-#### `tp_set_place`
-
-```c
-void tp_set_place(tp_world_t *w, tp_id_t id, tp_vec_t pos, float angle);
-```
-
-(The comment of the declarations above applies.)
-
-a jump to a new place (the speed stays)
-
-#### `tp_move_to`
-
-```c
-void tp_move_to(tp_world_t *w, tp_id_t id, tp_vec_t pos, float angle);
-```
-
-a kinematic body (a crane, a platform): it moves to pos, angle in the next step (the speed for it; it pushes the dynamic bodies). Call it in each frame for a smooth path.
-
-#### `tp_break`
-
-```c
-bool tp_break(tp_world_t *w, tp_id_t id, tp_vec_t p, tp_vec_t dir);
-```
-
-break the body now at the world point p (dir: the direction of the hit, into the body; 0, 0 = from p to the centre); false = it cannot break (no material pattern, no place for the pieces)
-
-#### `tp_angle`
-
-```c
-float tp_angle(const tp_body_t *b);
-```
-
-(The comment of the declarations above applies.)
-
-the angle of the body (rad)
-
-#### `tp_verts`
-
-```c
-int tp_verts(const tp_body_t *b, tp_vec_t *out);
-```
-
-(The comment of the declarations above applies.)
-
-the corners in the world (TP_POLY; returns n)
-
-#### `tp_world_point`
-
-```c
-tp_vec_t tp_world_point(const tp_body_t *b, tp_vec_t local);
-```
-
-(The comment of the declarations above applies.)
-
-a local point (from the centre) in the world
-
-#### `tp_local_point`
-
-```c
-tp_vec_t tp_local_point(const tp_body_t *b, tp_vec_t world);
-```
-
-(The comment of the declarations above applies.)
-
-#### `tp_point_vel`
-
-```c
-tp_vec_t tp_point_vel(const tp_body_t *b, tp_vec_t world);
-```
-
-(The comment of the declarations above applies.)
-
-the speed of the body at a world point
-
-#### `tp_revolute_def`
-
-```c
-tp_joint_def_t tp_revolute_def(tp_id_t a, tp_id_t b, tp_vec_t anchor);
-```
-
-the joints
-
-#### `tp_weld_def`
-
-```c
-tp_joint_def_t tp_weld_def(tp_id_t a, tp_id_t b, tp_vec_t anchor);
-```
-
-(The comment of the declarations above applies.)
-
-#### `tp_distance_def`
-
-```c
-tp_joint_def_t tp_distance_def(tp_id_t a, tp_id_t b, tp_vec_t pa, tp_vec_t pb);
-```
-
-(The comment of the declarations above applies.)
-
-rigid at the length now
-
-#### `tp_rope_def`
-
-```c
-tp_joint_def_t tp_rope_def(tp_id_t a, tp_id_t b, tp_vec_t pa, tp_vec_t pb, float len);
-```
-
-(The comment of the declarations above applies.)
-
-slack below len
-
-#### `tp_add_joint`
-
-```c
-tp_id_t tp_add_joint(tp_world_t *w, const tp_joint_def_t *d);
-```
-
-(The comment of the declarations above applies.)
-
-TP_NONE = no place or a bad def
-
-#### `tp_joint`
-
-```c
-tp_joint_t *tp_joint(tp_world_t *w, tp_id_t id);
-```
-
-(The comment of the declarations above applies.)
-
-NULL = the joint went away
-
-#### `tp_joint_remove`
-
-```c
-void tp_joint_remove(tp_world_t *w, tp_id_t id);
-```
-
-(The comment of the declarations above applies.)
-
-(no event)
-
-#### `tp_motor`
-
-```c
-void tp_motor(tp_world_t *w, tp_id_t id, float speed, float torque);
-```
-
-(The comment of the declarations above applies.)
-
-a revolute motor (speed rad/s); wakes it
-
-#### `tp_joint_anchors`
-
-```c
-void tp_joint_anchors(const tp_world_t *w, const tp_joint_t *j, tp_vec_t *pa, tp_vec_t *pb);
-```
-
-(The comment of the declarations above applies.)
-
-in the world
-
-#### `tp_emit`
-
-```c
-tp_part_t *tp_emit(tp_world_t *w, int kind, tp_vec_t p, tp_vec_t v);
-```
-
-the particles (no forces between them)
-
-NULL = full
-
-#### `tp_spill`
-
-```c
-int tp_spill(tp_world_t *w, tp_id_t id, int n, int kind);
-```
-
-n particles at random points in the shape of the body, with its speed (the water of a tank spills)
-
-#### `tp_ray`
-
-```c
-bool tp_ray(tp_world_t *w, tp_vec_t p0, tp_vec_t p1, uint16_t mask, tp_ray_t *out);
-```
-
-the first body on the line from p0 to p1 whose cat has a bit of mask (0xFFFF = all); false = none
-
-#### `tp_point`
-
-```c
-tp_id_t tp_point(tp_world_t *w, tp_vec_t p, float r, uint16_t mask);
-```
-
-the body under a point (a finger), at most r from it: a dynamic or kinematic body first, then a static one
-
-#### `tp_query_box`
-
-```c
-int tp_query_box(tp_world_t *w, tp_box_t box, uint16_t mask, tp_id_t *out, int max);
-```
-
-the bodies whose boxes touch the box: at most max ids into out; returns the count
-
 ## Other: tfsfx.h
 
 ### `tfsfx.h`
@@ -6012,6 +4725,22 @@ true: the mode is 1 (a computer)
 
 ### `watch.h`
 
+#### `watch_service`
+
+```c
+bool watch_service(uint32_t period_ms, void (*tick)(void));
+```
+
+THE BACKGROUND SERVICE (the permission class "service", RUNS A SERVICE IN THE BACKGROUND): a watcher can ask for a short tick, also while another app runs and with the screen off. Call it in init() of the watcher (or in a check). The tick runs on the watch task (the same rules as a check: no screen, no sound, no touch), each period_ms (WATCH_SVC_MIN_MS or more). From the tick, tfn_notify_alert() (notify.h) can wake the screen, play the alert sound and open the app. The limits: WATCH_SVC_MAX services on a board; a tick of more than WATCH_SVC_BUDGET_MS is a fault, and WATCH_SVC_FAULTS faults in a row stop the service (until a new version of the app); a crash stops the watcher. The user can stop the service (SETUP > NOTIFICATIONS). A service keeps the WiFi on and the board from the automatic POWER OFF. Returns false when the board has no place for it, or the service is off after a fault.
+
+#### `watch_service_state`
+
+```c
+int watch_service_state(void);
+```
+
+The state of the service of this app (the app or its watcher): WATCH_SVC_NONE, WATCH_SVC_RUNS, WATCH_SVC_USER_OFF (stopped in SETUP), WATCH_SVC_FAULT (off after a fault, until a new version of the app).
+
 #### `tfn_secret_get`
 
 ```c
@@ -6066,23 +4795,6 @@ ESP-IDF functions that no built-in app calls. They come from `main/tfn_abi_extra
 
 | Name | Permission class | Rev | Why |
 | --- | --- | --- | --- |
-| `ZSTD_DCtx_reset` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
-| `ZSTD_DCtx_setParameter` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
-| `ZSTD_DStreamInSize` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
-| `ZSTD_DStreamOutSize` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
-| `ZSTD_createDCtx` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
-| `ZSTD_createDStream` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
-| `ZSTD_decompress` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
-| `ZSTD_decompressDCtx` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
-| `ZSTD_decompressStream` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
-| `ZSTD_findFrameCompressedSize` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
-| `ZSTD_freeDCtx` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
-| `ZSTD_freeDStream` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
-| `ZSTD_getErrorName` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
-| `ZSTD_getFrameContentSize` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
-| `ZSTD_initDStream` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
-| `ZSTD_isError` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
-| `ZSTD_versionNumber` | none | 22 | the module zstd (third_party/zstd/zstd.h, Zstandard 1.5.6): the stable decoder API (zimread uses it) |
 | `__ledf2` | none | 11 | the compare of two doubles (a <= b): the code of gcc for any app with double math |
 | `_uart_set_pin6` | `gpio` (USE THE PINS OF THE BOARD) | 14 | the UART driver of ESP-IDF: the SERIAL MONITOR app (a serial device on the free pins; the app deletes the driver in leave) |
 | `ceil` | none | 11 | the math of the C library (double): the SDR app |
@@ -6121,7 +4833,6 @@ ESP-IDF functions that no built-in app calls. They come from `main/tfn_abi_extra
 | `uart_set_word_length` | `gpio` (USE THE PINS OF THE BOARD) | 14 | the UART driver of ESP-IDF: the SERIAL MONITOR app (a serial device on the free pins; the app deletes the driver in leave) |
 | `uart_wait_tx_done` | `gpio` (USE THE PINS OF THE BOARD) | 14 | the UART driver of ESP-IDF: the SERIAL MONITOR app (a serial device on the free pins; the app deletes the driver in leave) |
 | `uart_write_bytes` | `gpio` (USE THE PINS OF THE BOARD) | 14 | the UART driver of ESP-IDF: the SERIAL MONITOR app (a serial device on the free pins; the app deletes the driver in leave) |
-| `ui_text` | none | 33 | the text of a kfont face at a place (a core app as an app file) |
 
 ## Compiler runtime (automatic)
 
@@ -7142,8 +5853,11 @@ typedef struct app {
                                                 // 1:1 inside the circle (not the zoom that cuts its corners)
     bool wheel;                                 // it reads the wheel itself (input_wheel*); else the wheel
                                                 // is a left/right tilt and its button a tap in the middle
-    bool key;                                   // it reads the BOOT key of the 3.49 itself (app_key_*: a jump in
-                                                // a platform game); the key opens no CHAT in it
+    uint8_t key;                                // APP_KEY_*: it reads the keys itself. APP_KEY_BOOT: the BOOT key
+                                                // of the 3.49 (app_key_*: a jump in a platform game; the key opens no
+                                                // CHAT in it). APP_KEY_TWO: also the second key of the board (the
+                                                // StopWatch: KEY A at 10 o'clock, KEY B at 2 o'clock; app_keys_read):
+                                                // KEY B is no BACK then (BACK = the power key)
     bool run;                                   // the settings panel (sysui.h): the app runs on under the panel
                                                 // (a timer, a music tool, a call); false = it stops there, and its
                                                 // clock stops too (also true while a radio link is on: main.c)
@@ -7155,6 +5869,8 @@ typedef struct app {
 #define strlcpy tfn_host_strlcpy
 #define APP_ROUND    1
 #define APP_ROUND_HI 2
+#define APP_KEY_BOOT 1
+#define APP_KEY_TWO  3    // (the BOOT key and the second key)
 #define APP_NEEDS_BAR 0x01    // the 172 x 640 bar screen (its layout is for that shape only)
 #define APP_NEEDS_IMU 0x02    // the motion sensor (no use without it)
 ```
@@ -7589,3 +6305,11 @@ static inline bool orient_is_landscape(orient_t o);
 ```
 
 True for ORIENT_LAND_A and ORIENT_LAND_B.
+
+### `uikit.h`
+
+```c
+static inline bool ui_hit(int x, int y, int rx, int ry, int rw, int rh, int m);
+```
+
+true when (x, y) is in the box rx, ry, rw x rh, or less than m px out of it (a margin for a thumb)

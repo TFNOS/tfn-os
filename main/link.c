@@ -501,7 +501,7 @@ bool link_start(void)
     s_peer_ms = (uint32_t)(esp_timer_get_time() / 1000) - 60000;
     s_espnow_ms = s_quiet_peer_ms = s_peer_ms;
     // a new lobby or game: no friend is chosen yet (PONG and FIGHT kept the friend of an earlier lobby and then
-    // waited for it for ever; net2_open does the same; WALKIE sets its own choice after the start)
+    // waited for it for ever; net2_open does the same; TALKIE sets its own choice after the start)
     if (!s_restart) {
         friends_choose(-1);
     }
@@ -809,7 +809,7 @@ static void link_recover(uint32_t now)
 static bool send_frame(const uint8_t *buf, int n)
 {
     // the LAN copy (only on a WiFi network with other boards) only when ESP-NOW of the game does not come: always-on copies
-    // jam the TX buffers of the driver. A QUIET peer (WALKIE with its screen off)
+    // jam the TX buffers of the driver. A QUIET peer (TALKIE with its screen off)
     // hears few broadcasts: it gets the LAN copy too, although its ESP-NOW packets come here.
     const uint32_t now = (uint32_t)(esp_timer_get_time() / 1000);
     if (!g_link_no_lan && (now - s_espnow_ms > LAN_FALLBACK_MS || now - s_quiet_peer_ms < QUIET_PEER_MS)) {

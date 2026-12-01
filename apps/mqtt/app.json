@@ -12,6 +12,10 @@
   "app_mqtt.c",
   "mq_net.c"
  ],
+ "libs": [
+  "tfmqtt/tfmqtt.c",
+  "tfmqtt/mq_broker.c"
+ ],
  "idf": "all",
  "store": {
   "en": "An MQTT 3.1.1 client and broker. Connect to a broker (a public test broker or your home broker), see each topic with its last value, JSON and charts, and publish. Or make this board the broker of your network. English and Hebrew.",

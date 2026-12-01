@@ -1,0 +1,27 @@
+{
+ "tfn_app": 1,
+ "name": "REDDIT",
+ "sym": "app_reddit",
+ "group": "UTIL",
+ "emoji": "📰",
+ "icon": "icon.png",
+ "new": true,
+ "form": "saved|RSS address of your saved links|s;inbox|RSS address of your inbox (for notices; optional)|s",
+ "form_help": "No Reddit app is needed. On your phone or PC, log in at https://old.reddit.com/prefs/feeds (Reddit: preferences, RSS feeds). Copy the RSS address of \"your saved links\" and paste it here; for notices, also the RSS address of your inbox. Then SAVE. The addresses are private: the board keeps them; LOG OUT removes them.",
+ "srcs": [
+  "app_reddit.c",
+  "rd_api.c"
+ ],
+ "watch": {
+  "srcs": [
+   "rd_watch.c",
+   "rd_api.c"
+  ],
+  "sym": "watch_reddit",
+  "every": 15
+ },
+ "store": {
+  "en": "Your saved Reddit posts and your inbox on the board, read only: a resting finger scrolls slowly, a swipe goes to the next post. Needs WiFi and the private RSS addresses of your account (old.reddit.com/prefs/feeds) on the page /app/reddit.",
+  "he": "הפוסטים השמורים שלך ב-Reddit ותיבת ההודעות על הלוח, לקריאה בלבד: אצבע שנחה גוללת לאט, החלקה עוברת לפוסט הבא. צריך WiFi ואת כתובות ה-RSS הפרטיות של החשבון (old.reddit.com/prefs/feeds) בדף /app/reddit."
+ }
+}

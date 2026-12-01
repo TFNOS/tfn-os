@@ -84,6 +84,8 @@ menu "TFN OS"
             bool "Seeed SenseCAP Watcher (412 x 412 round; the apps draw 320 x 240 in the middle)"
         config TFN_TARGET_AMOLED175
             bool "Waveshare ESP32-S3-Touch-AMOLED-1.75C (466 x 466 round; the round frame 412 x 412 and the 320 x 240 frame, scaled)"
+        config TFN_TARGET_STOPWATCH
+            bool "M5Stack StopWatch (466 x 466 round, as the AMOLED-1.75C; its apps are the apps of the am175)"
         config TFN_TARGET_TAB5
             bool "M5Stack Tab5, ESP32-P4 (720 x 1280 DSI; the apps draw 320 x 240, scaled 3 times)"
         config TFN_TARGET_CROW7

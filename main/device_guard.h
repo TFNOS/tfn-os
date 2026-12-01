@@ -1,4 +1,7 @@
 #pragma once
+// The OS part of this header: the public part (the account vault of the apps) is in tfn/device_guard.h.
+#include "tfn/device_guard.h"
+
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -7,11 +10,6 @@
 #endif
 
 #if defined(CONFIG_TFN_DEVICE_PROTECTION) && CONFIG_TFN_DEVICE_PROTECTION
-bool device_guard_setup_allowed(void);
-// -2 means an ordinary build (use the app's existing storage). Other negative
-// values fail closed. Account text is never returned to a generic file viewer.
-int device_guard_accounts_read(char *out, size_t cap);
-int device_guard_accounts_write(const char *text, size_t len);
 bool device_guard_enabled(void);
 bool device_guard_vault_init(void);
 void device_guard_log_init(void);
@@ -28,22 +26,6 @@ bool device_guard_verify_app(const uint8_t *data, size_t len, const uint8_t *sig
 const uint8_t *device_guard_app_key(void);
 bool device_guard_local_path(const char *path);
 #else
-static inline bool device_guard_setup_allowed(void)
-{
-    return true;
-}
-static inline int device_guard_accounts_read(char *out, size_t cap)
-{
-    (void)out;
-    (void)cap;
-    return -2;
-}
-static inline int device_guard_accounts_write(const char *text, size_t len)
-{
-    (void)text;
-    (void)len;
-    return -2;
-}
 static inline bool device_guard_enabled(void)
 {
     return false;

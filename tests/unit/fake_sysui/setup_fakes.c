@@ -455,3 +455,29 @@ void power_set_deep_choice(int i)
 {
     (void)i;
 }
+
+// the vibration (haptic.h): the rows of SETUP
+int haptic_level(void)
+{
+    return 2;
+}
+
+void haptic_set_level(int level)
+{
+    (void)level;
+}
+
+bool haptic_ui_on(void)
+{
+    return true;
+}
+
+void haptic_set_ui(bool on)
+{
+    (void)on;
+}
+
+void haptic_play(haptic_t p)
+{
+    (void)p;
+}

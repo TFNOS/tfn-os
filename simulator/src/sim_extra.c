@@ -99,9 +99,6 @@ bool power_tick(int64_t now_ms) { (void)now_ms; return false; }
 void power_hold(bool on) { (void)on; }
 void power_idle1_hold(bool hold) { (void)hold; }
 
-// the background checks of the app files (watch.h): no installed apps
-void watch_init(void) {}
-
 // the serial console (the console of the PC shows the log)
 void console_init(void) {}
 

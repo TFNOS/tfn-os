@@ -96,7 +96,12 @@ A notice comes from the system (for example a new firmware or an update of an ap
   of a row to the side removes it. CLEAR ALL removes all of them (tap again to agree).
 - **The badge:** the icon of an app in the menu shows the count of its unread notices.
 - **SETUP > NOTIFICATIONS:** ALL ON or OFF, DO NOT DISTURB, IN GAMES, the background checks of the apps (every 5, 10,
-  15 or 30 minutes, or OFF), and for each app: ON, LIST ONLY or OFF, WAKE (light the screen) and SOUND.
+  15 or 30 minutes, or OFF), the background services of the apps (a row "<APP> SERVICE" for each one: RUNS or
+  STOPPED), and for each app: ON, LIST ONLY or OFF, WAKE (light the screen) and SOUND.
+- **A background service:** an app with the permission "service" (for example HOME FRONT) watches for an event also
+  while another app is open and with the screen off. At an event it lights the screen, plays the alert sound and opens
+  its app. A running service keeps the WiFi on, so the battery lasts a shorter time. Tap its row in SETUP >
+  NOTIFICATIONS to stop it.
 
 There is no banner in DO NOT DISTURB, in a game (unless IN GAMES is on), or when the app of the notice is open. With the
 screen off, the notice waits.
@@ -172,7 +177,7 @@ PAGE shows the address and a QR code.
 | `/apps` | The installed apps: install a package, remove an app, the developer mode |
 | `/files` | The files of the board and of the SD card |
 | `/pad` | The profiles and the Bluetooth name of the gamepad |
-| `/walkie` | WALKIE from the browser |
+| `/walkie` | talk with the board from the browser, and the state of TALKIE |
 | `/login`, `/logout` | The web password (section 7.1) |
 
 The extras add more pages when they are in the firmware (for example `/ha` for Home Assistant and `/cam` for the web
@@ -196,7 +201,7 @@ If you forget the password, use the USB console: `webpass off` (or `webpass set 
 
 ### 8.1 Friends
 
-Two boards learn each other one time. Then the games for 2 boards and WALKIE pair at once when a friend is near.
+Two boards learn each other one time. Then the games for 2 boards and TALKIE pair at once when a friend is near.
 
 1. Open SETUP > FRIENDS on both boards.
 2. Tap LEARN A FRIEND on both boards. Each board adds the other one.

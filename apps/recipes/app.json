@@ -1,0 +1,26 @@
+{
+ "tfn_app": 1,
+ "name": "RECIPES",
+ "sym": "app_recipes",
+ "group": "UTIL",
+ "emoji": "🍲",
+ "icon": "icon.png",
+ "new": true,
+ "srcs": [
+  "app_recipes.c",
+  "rc_data.c",
+  "rc_font.c",
+  "rc_sfx.c"
+ ],
+ "kinds": [
+  "lcd349",
+  "cores3",
+  "am175",
+  "tab5"
+ ],
+ "idf": "all",
+ "store": {
+  "en": "34 dishes of the Israeli kitchen in Hebrew, intermediate to advanced, from Kurdish kubbeh to jachnun and kanafeh. One shop list for many dishes for N people, a cook mode with big text, one tap to the next step and timers. Needs an SD card (36 MB of photos).",
+  "he": "34 מנות של המטבח הישראלי, ברמה בינונית ומתקדמת: מקובה כורדית ועד ג׳חנון וכנאפה. רשימת קניות אחת לכמה מנות ולכל מספר סועדים, מצב בישול עם טקסט גדול, נגיעה אחת לשלב הבא וטיימרים. עברית. צריך כרטיס SD (כ-36 MB של תמונות)."
+ }
+}

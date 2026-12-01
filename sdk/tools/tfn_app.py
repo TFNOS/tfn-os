@@ -38,7 +38,7 @@ from tfn_pkg import die  # noqa: E402
 
 GROUPS = ('GAMES', 'UTIL')
 APP_KEYS = {'tfn_app', 'id', 'name', 'sym', 'group', 'emoji', 'version', 'srcs', 'defines', 'link', 'watch', 'new',
-            'form', 'form_help', 'oauth', 'class', 'kinds', 'idf', 'store', 'icon', 'abi_rev', 'about'}
+            'form', 'form_help', 'oauth', 'class', 'kinds', 'idf', 'store', 'icon', 'abi_rev', 'about', 'libs'}
 
 
 def norm(p):
@@ -98,6 +98,17 @@ def find_compiler(meta, toolbin):
             return c.replace('\\', '/')
     die('no %s of the version %s (tried: %s): install the ESP-IDF tools of %s, or give --toolchain <bin folder>'
         % (meta['compiler'], meta['toolchain_version'], ', '.join(tried) or 'none found', meta.get('idf', '?')))
+
+
+def lib_sources(sdk, libs):
+    """The files of app.json "libs" ("<lib>/<file>.c") in libs/ of the SDK package."""
+    out = []
+    for f in libs:
+        p = os.path.join(sdk, 'libs', f)
+        if not os.path.isfile(p):
+            die('app.json: the lib source %s is not in the SDK package (libs/%s)' % (f, f))
+        out.append(p)
+    return out
 
 
 def load_app(folder, sdk_kinds):
@@ -305,6 +316,8 @@ class Build:
         self.abi = json.load(open(os.path.join(self.sdk, 'tfn_abi.json')))
         self.folder = os.path.abspath(args.folder)
         self.j, self.a, self.pid, kinds = load_app(self.folder, list(self.info['kinds']))
+        # "libs": the sources of the libs that the app file compiles (the app modules, not in the firmware)
+        self.a['srcs'] = self.a['srcs'] + lib_sources(self.sdk, self.j.get('libs', []))
         self.kinds = args.kinds.split(',') if args.kinds else kinds
         for k in self.kinds:
             if k not in self.info['kinds']:

@@ -22,6 +22,7 @@ runs `python sdk/tools/app_json.py --check`: each `apps/<app>/app.json` must agr
 | `version` | text | no | The version of the package (`1.0.0` when you do not give it; `--ver` replaces it). |
 | `srcs` | list of text | yes | The sources (`.c`, `.cc`, `.cpp`), relative to the folder of `app.json`. The tool compiles each one. A source can include more files of the folder (`.inc`, `.h`). |
 | `defines` | list of text | no | More `-D` options for each source, for example `"MY_DEBUG=1"`. |
+| `libs` | list of text | no | The sources of the app modules that the app uses, as `<lib>/<file>.c` in `libs/` of the SDK package (for example `"tfphys/tfphys.c"`). An app module is not in the firmware, so the app file has its code. `app_json.py` writes it from `uses` of `main/apps.json`. |
 | `link` | list of text | no | Prebuilt libraries (`.a`) that the app file links, relative to the folder. A library is for one CPU (Xtensa: all kinds but `tab5`; RISC-V: `tab5`). |
 | `watch` | object | no | A background check (`watch.elf`, [notify.md](notify.md)): `srcs` (a list), `sym` (the `watch_t`), `every` (the minutes between two checks, 15 by default). |
 | `new` | true/false | no | The menu puts the app first, with its NEW pill. |
@@ -39,6 +40,11 @@ The tool stops at a field that is not in this list (a typing error).
 The fields of `main/apps.json` that are not here are for the firmware build (`on`, `psram`, `uses`, `test349`,
 `tests3`, `core`, `guard`, `requires`, `private`, `host`). The `app_t` flags of the manifest (`landscape`, `native`,
 `round`, `round_fit`, `wheel`, `key`, `run`, `needs`) come from the `app_t` in `app.elf` of each kind.
+
+Two apps in one object (`"with"` in `main/apps.json`, for example SUNSET in the object of CRUISE): each app has its
+own folder and its own `app.json`. The `app.json` of the second app (`apps/sunset/app.json`) names the sources of the
+folder of the first app (`../cruise/app_cruise.c`), and its `sym` is the `app_t` of the second app. The store text of
+both apps is in `store.json` of the first folder. `sdk/tools/app_json.py <APP>` writes it so.
 
 ## Example
 

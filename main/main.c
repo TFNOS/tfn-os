@@ -368,7 +368,7 @@ void app_main(void)
     settings_load();
     web_auth_init();  // the web password (before the WiFi starts the web server)
     friends_init();
-    walkie_call_init();  // WALKIE calls over the LAN and the VPN
+    walkie_call_init();  // TALKIE calls over the LAN and the VPN
     vpn_init();
     ha_init();
     stocks_init();
@@ -436,7 +436,6 @@ void app_main(void)
     imu_gravity_phys(&mai_ref_g[0], &mai_ref_g[1], &mai_ref_g[2]);
     power_init();
     alarm_init();  // the alarms of CLOCK and the clock chip (alarm.h)
-    oref_init();   // HOME FRONT ALERTS (oref.h; off by default)
 
     s_fps_t0 = tfn_now_ms();
     for (;;) {
@@ -475,9 +474,9 @@ static bool frame_saver(int64_t t)
         mai_pwr_key_poll(t);
         mai_boot_key_poll(t);
         listen_tick(t);         // (a talk-key turn also ends with the screen off: its command runs)
-        walkie_call_update(t);  // (a call or a WAKE: it wakes the screen, opens WALKIE / TALKIE)
+        walkie_call_update(t);  // (a call or a WAKE: it wakes the screen, opens TALKIE)
         radio_play_update(t, mai_app == &app_menu);  // (a radio invite also while the screen is off)
-        if (s_next_app) {                            // (the web page opens WALKIE with the screen off)
+        if (s_next_app) {                            // (an app opens with the screen off)
             const app_t *a = s_next_app;
             s_next_app = NULL;
             switch_app(a, t);
@@ -724,6 +723,7 @@ static void frame_end(int64_t t)
         s_backlight_on = true;
     }
 
+    mai_keys_two_poll(t);  // (first: an app with APP_KEY_TWO takes KEY B from the PWR key)
     mai_pwr_key_poll(t);
     mai_boot_key_poll(t);
     listen_tick(t);  // (the end of a talk-key turn: the command, the answer)
@@ -779,8 +779,8 @@ static void main_frame(void)
         mai_saver_update(t);
         ota_tick(t);
         layout_tick(t);
-        bt_pad_tick(t);  // (the BLE stack stops after the app that started it: its RAM comes back)
-        oref_tick(t);    // HOME FRONT ALERTS: the settings, an alert, the siren (also with the screen off)
+        bt_pad_tick(t);        // (the BLE stack stops after the app that started it: its RAM comes back)
+        notify_alert_tick(t);  // an alert of a service (tfn_notify_alert): the wake, the sound, the open of its app
         standby_tick(t,
                      mai_saver == SAVER_ON    ? 2
                      : mai_saver == SAVER_DIM ? 1

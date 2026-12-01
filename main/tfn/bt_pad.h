@@ -20,6 +20,15 @@ typedef enum {
     PAD_FAILED,       // the stack did not start (memory)
 } pad_state_t;
 
+#define PAD_HAT_CENTER 8  // hat values 0..7: N, NE, E, SE, S, SW, W, NW
+
+typedef struct {
+    uint16_t buttons;  // bit n = button n + 1
+    uint8_t hat;       // 0..7, or PAD_HAT_CENTER
+    int8_t x, y;       // left stick, -127..127 (+x right, +y down)
+    int8_t z, rz;      // right stick
+} pad_report_t;
+
 // Start the stack and advertise (from the app task). Returns false on an error. The open app holds the stack.
 bool bt_pad_start(void);
 pad_state_t bt_pad_state(void);
@@ -27,6 +36,9 @@ const char *bt_pad_name(void);  // the name the computer shows
 // Change the name (1..29 characters). Before the start, or at any time: then the board
 // advertises with the new name. A computer that has the old name can keep it until it pairs again.
 void bt_pad_set_name(const char *name);
+// Send the state to the computer. It sends only changes, and repeats the state
+// each 200 ms. Safe to call each frame.
+void bt_pad_send(const pad_report_t *r);
 // Reports sent since the start (for the screen).
 uint32_t bt_pad_sent(void);
 // Forget all paired computers (a new pairing is necessary).

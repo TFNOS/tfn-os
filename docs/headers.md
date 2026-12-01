@@ -11,6 +11,7 @@ in our firmware. It tells which pins are free, and the cautions.
 | M5Stack Tab5 (ESP32-P4) | The M5-Bus socket (2 x 15) on the back; ExtPort1 (2 x 5 header, 2.54 mm); ExtPort2 (RS-485 + I2C); PORT.A; the STAMP pads | [4](#4-the-m5stack-tab5) |
 | Waveshare ESP32-S3-Touch-AMOLED-1.8 | No pin header and no socket. Only small test pads on the PCB | [5](#5-the-waveshare-amoled-18) |
 | Elecrow CrowPanel Advance 7.0 | The GPIO8 UART1/GPIO header and the I2C header (GPIO15, GPIO16) on the back | [6](#6-the-elecrow-crowpanel-advance-70) |
+| M5Stack StopWatch | A 2 x 7 female socket (2.54 mm) on the back; a Grove port (HY2.0-4P) | [7](#7-the-m5stack-stopwatch) |
 
 The sources:
 - 3.49: the V1 schematic (https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-3.49/ESP32-S3-Touch-LCD-3.49-Schematic.pdf,
@@ -27,6 +28,8 @@ The sources:
   https://docs.m5stack.com/en/core/Tab5.
 - AMOLED: the schematic https://files.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-1.8/ESP32-S3-Touch-AMOLED-1.8.pdf
   (TP2 to TP18).
+- StopWatch: the page https://docs.m5stack.com/en/core/StopWatch (the PinMap, the EXT 2.54 bus, HY2.0-4P), the M5GFX
+  board data (github.com/m5stack/M5GFX `src/board_detect/m5`) and the demo github.com/m5stack/M5StopWatch-UserDemo.
 - Our pin maps: `main/board.c`, `main/board_cores3.c`, `main/board_watcher.c`, `main/board_tab5.c`,
   `main/board_amoled.c`, `main/audio.c`, `main/webcam.c`, `sdkconfig.defaults.tab5`.
 
@@ -425,3 +428,41 @@ The internal I2C bus (GPIO15 SDA, GPIO16 SCL): STC8H1K28 (backlight and power co
 
 - GPIO19 and GPIO20 (USB D- and D+ on the ESP32-S3) are wired to board power rails and are driven high by `board_crow7.c`. The console uses UART0 over the onboard CH340 chip (`1a86:7523`), and USB MIDI / USB AUDIO stay off.
 - The NS4168 speaker amplifier shares GPIO4, GPIO5, and GPIO6 with the microSD card SPI bus (`SPI2_HOST`). Our firmware leaves `BOARD_I2S_*` set to `GPIO_NUM_NC` so the audio driver does not take those pins from the SD card.
+---
+
+## 7. The M5Stack StopWatch
+
+### The socket on the back (2 x 7, 2.54 mm)
+
+The pin numbers of the M5Stack docs: the odd pins in one row, the even pins in the other.
+
+| Pin | Signal | Our use | Pin | Signal | Our use |
+|---|---|---|---|---|---|
+| 1 | 3V3 (L2) | Power for a module | 2 | GPIO3 | Free (a strapping pin: no module) |
+| 3 | GPIO43 (TX) or USB D+ | The TX of SERIAL MONITOR | 4 | GPIO4 | Free |
+| 5 | GPIO44 (RX) or USB D- | The RX of SERIAL MONITOR | 6 | GPIO5 | RF DECODER: the DATA of a receiver |
+| 7 | GPIO9 | I2C SCANNER: SCL of the free bus | 8 | GPIO6 | IR DECODER: the DATA of an IR receiver |
+| 9 | GPIO0 (BOOT) | Do not use (a strapping pin) | 10 | GPIO7 | IR DECODER: the IR LED (TX) |
+| 11 | GND | Ground | 12 | GPIO8 | I2C SCANNER: SDA of the free bus |
+| 13 | (no pin) | | 14 | BAT | v1.0 boards: 5 V IN. NEVER a battery here |
+
+Pins 3 and 5 go through a switch (CH442E): the pin 1 of the M5IOE1 low (the TFN OS default) = UART0 (GPIO43/44),
+high = the USB of the chip.
+
+### The Grove port (HY2.0-4P)
+
+Black GND, red 5 V (the M5PM1 makes it only with its BOOST on: TFN OS leaves it off now), yellow GPIO10, white GPIO11.
+
+### The internal bus
+
+SDA GPIO47, SCL GPIO48: M5PM1 0x6E, M5IOE1 0x4F, CST820 0x15 or CST9217 0x5A (the touch), ES8311 0x18, BMI270 0x68,
+RX8130 0x32, NFC 0x50.
+
+### What is free
+
+GPIO4, 5, 6, 7, 8, 9 on the socket; GPIO10 and 11 on the Grove port; GPIO43 / 44 when no serial device is there.
+
+### The cautions
+
+- 3.3 V logic on all pins.
+- Pin 14 (BAT) is a 5 V input on the v1.0 boards (the M5Stack docs): a battery there can damage the board.

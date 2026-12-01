@@ -1,5 +1,6 @@
 // The console commands of the input: the touch, the keys and the keyboard, the motion sensor, the gamepad (the table: console.c).
 #include "console_priv.h"
+#include "pad_config.h"
 
 static const char *TAG = "console";
 
@@ -46,9 +47,8 @@ void con_padtest(char *cmd)
 // "padcal"
 void con_padcal(char *cmd)
 {
-    // GAMEPAD: start the calibration (the app must be open)
-    extern volatile int g_pad_cal_req;
-    g_pad_cal_req = 1;
+    // GAMEPAD: start the calibration (the app must be open; it takes the request: tfn/pad_config.h)
+    pad_cal_ask();
     ESP_LOGI(TAG, "padcal: asked");
 }
 
@@ -56,10 +56,9 @@ void con_padcal(char *cmd)
 void con_padlog(char *cmd)
 {
     // GAMEPAD: the live tilt, speed and direction, 10 lines a second, for N s
-    extern volatile int64_t g_pad_log_until;
     char *a = strtok(NULL, " \t\r\n");
     int secs = a ? atoi(a) : 10;
-    g_pad_log_until = esp_timer_get_time() / 1000 + (int64_t)secs * 1000;
+    pad_log_set(esp_timer_get_time() / 1000 + (int64_t)secs * 1000);
     ESP_LOGI(TAG, "padlog %d s", secs);
 }
 
@@ -89,15 +88,16 @@ void con_key(char *cmd)
 {
     // tests: the BOOT key of the 3.49 down for ms ("key 80"; main.c: a press for an app with app_t.key, else a
     // hold of 700 ms opens CHAT); "key pwr 80": the PWR key (main_keys.c)
-    extern int64_t g_vkey_until_ms, g_vpwr_until_ms;
+    // "key b 80": KEY B of an app with APP_KEY_TWO (main_keys.c)
+    extern int64_t g_vkey_until_ms, g_vpwr_until_ms, g_vkeyb_until_ms;
     char *a = strtok(NULL, " \t\r\n");
-    const bool pwr = a && !strcmp(a, "pwr");
-    if (pwr) {
+    const bool pwr = a && !strcmp(a, "pwr"), kb = a && !strcmp(a, "b");
+    if (pwr || kb) {
         a = strtok(NULL, " \t\r\n");
     }
     const int ms = a ? atoi(a) : 80;
-    *(pwr ? &g_vpwr_until_ms : &g_vkey_until_ms) = esp_timer_get_time() / 1000 + ms;
-    ESP_LOGI(TAG, "%s key down for %d ms", pwr ? "PWR" : "BOOT", ms);
+    *(pwr ? &g_vpwr_until_ms : kb ? &g_vkeyb_until_ms : &g_vkey_until_ms) = esp_timer_get_time() / 1000 + ms;
+    ESP_LOGI(TAG, "%s key down for %d ms", pwr ? "PWR" : kb ? "KEY B" : "BOOT", ms);
 }
 
 // "finger2", "fmove2"

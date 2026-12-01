@@ -1,6 +1,15 @@
 {
  "icons": [
   {
+   "app": "ah3d",
+   "of": "e3a9fe2c0d567dbbae58e041cc0b9d3398d531de1f9d902879647989accfd131",
+   "file": "ah3d-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "73e55063"
+  },
+  {
    "app": "backgammon",
    "of": "4266382848be2fd78bd94ba27215d322a42d36a72491422c3f66a1053211b8dd",
    "file": "backgammon-icon.webp",
@@ -35,6 +44,15 @@
    "frames": 16,
    "ms": 125,
    "v": "2c8fb0f8"
+  },
+  {
+   "app": "bubble",
+   "of": "8c43e4eb987b8a79d00570021c667e4b715ce9dec2ea1301955b883ed8dc14f6",
+   "file": "bubble-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "157aa200"
   },
   {
    "app": "checkers",
@@ -100,6 +118,15 @@
    "v": "0111116c"
   },
   {
+   "app": "cruise",
+   "of": "4db70943405ce5c302888189504d6e6ab15836a425a8428b0245dbe265be4004",
+   "file": "cruise-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "62d5e279"
+  },
+  {
    "app": "cubby",
    "of": "25394972eb45d330b0f5812f70862544d5d4d874ddba440ba5719352502c49fe",
    "file": "cubby-icon.webp",
@@ -134,6 +161,15 @@
    "frames": 16,
    "ms": 125,
    "v": "de0a4d61"
+  },
+  {
+   "app": "drums",
+   "of": "63ca8742d6d533db2f490f4027cb794c55c88b2a7aaef1f81cf1459b52161d6d",
+   "file": "drums-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "c1366d26"
   },
   {
    "app": "glass",
@@ -208,6 +244,15 @@
    "v": "f81969d9"
   },
   {
+   "app": "kaboom",
+   "of": "3ae80ac273e9bdb1842743e669577a8933c72dd7b973b53aa0875de51b39518e",
+   "file": "kaboom-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "0c867c8d"
+  },
+  {
    "app": "kart",
    "of": "51014662b2ee7a85d51ac71f239f10f57698de1bdaf9935fe6d0cac71db8a251",
    "file": "kart-icon.webp",
@@ -215,6 +260,24 @@
    "frames": 16,
    "ms": 125,
    "v": "f06c5a6f"
+  },
+  {
+   "app": "keeper",
+   "of": "5ca055256b1aac00c1577f04594982806306a89f0e90efad4c935be929bc2dec",
+   "file": "keeper-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "65e2e33c"
+  },
+  {
+   "app": "knight",
+   "of": "34908e596f96b015edfcc7837a7b33135022d6e5d3f2ff3369558391f2cdf82e",
+   "file": "knight-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "595badad"
   },
   {
    "app": "level",
@@ -298,6 +361,15 @@
    "v": "bf8c6107"
   },
   {
+   "app": "notepad",
+   "of": "ca765eb4173fc621c108a705a9fa1b7255b057261b38ba6d4290aa28a524e394",
+   "file": "notepad-icon.webp",
+   "size": 128,
+   "frames": 1,
+   "ms": 125,
+   "v": "f3b2bc5f"
+  },
+  {
    "app": "ohm",
    "of": "26488c4e871b2b41b9ae04118362e96b94a394d371aab0f6bfa97f267cce2d81",
    "file": "ohm-icon.webp",
@@ -316,6 +388,15 @@
    "v": "006ce52d"
   },
   {
+   "app": "pads",
+   "of": "47efcc977fd1c5d6ddc7f5c0e48aa3a251d4b5dd3461f13ca2d89473138e84e2",
+   "file": "pads-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "0a94fd48"
+  },
+  {
    "app": "pinball",
    "of": "33ee006fd249442cce6758e630e6d7b48e0a82db962dc94597fd2407d59d096e",
    "file": "pinball-icon.webp",
@@ -323,6 +404,33 @@
    "frames": 16,
    "ms": 125,
    "v": "a8c85878"
+  },
+  {
+   "app": "pong",
+   "of": "8a426a341b959d5356c0a21d3bf3de0e08317704839e936a58abd440b40b8ee6",
+   "file": "pong-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "df1fbebe"
+  },
+  {
+   "app": "prism",
+   "of": "a7aad76d28503b7de050c822d43841aedc9f4211c2ac175a059dc623d09ae7e6",
+   "file": "prism-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "c3c02259"
+  },
+  {
+   "app": "recipes",
+   "of": "fe606f9573f12903c11f4d33a44cb2e683d39e6a71388435bbcb50d5a3fff988",
+   "file": "recipes-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "a15df674"
   },
   {
    "app": "rfdec",
@@ -334,6 +442,15 @@
    "v": "d7f86241"
   },
   {
+   "app": "rimrun",
+   "of": "5bcebe143224e54f3b7316f5144b173d9e9707071e56ff003b193bc93dc9e4ba",
+   "file": "rimrun-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "204f3ddd"
+  },
+  {
    "app": "ringseq",
    "of": "061a71c3571ea6a6de6e7287a3d12d811f8cc6db9c243f3980a9b08f142ccd1b",
    "file": "ringseq-icon.webp",
@@ -341,6 +458,15 @@
    "frames": 16,
    "ms": 125,
    "v": "34ba1128"
+  },
+  {
+   "app": "safe",
+   "of": "b880a91840ea290dc0b8fc9289d23e56e30a871455f1e30d4744fba4c8d15bf4",
+   "file": "safe-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "043b3f66"
   },
   {
    "app": "sdr",
@@ -415,6 +541,15 @@
    "v": "f2638a78"
   },
   {
+   "app": "studio",
+   "of": "bc102993bfc0a1d609de183cbb74452b18d90a3f66fc849348be2b66d9745b64",
+   "file": "studio-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "9e5c24a8"
+  },
+  {
    "app": "summer",
    "of": "f5da4cdebad8edc8fd7520700664d7194dc955f67f452d107b808a6afb368e1d",
    "file": "summer-icon.webp",
@@ -422,6 +557,24 @@
    "frames": 16,
    "ms": 125,
    "v": "4c44b846"
+  },
+  {
+   "app": "sunset",
+   "of": "b3c59ea5ed2777bbe14eb0cc9893992950ea6d4fb14d3e7052ce8ce9c1203c4c",
+   "file": "sunset-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "64f729e3"
+  },
+  {
+   "app": "tiles",
+   "of": "70fbbbac85cbb5312ed21c621dc97ae6e2dcbb24f2d22ee1d47a1f6e70496216",
+   "file": "tiles-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "52154d90"
   },
   {
    "app": "tilt",
@@ -469,6 +622,15 @@
    "v": "70bfc0d7"
   },
   {
+   "app": "whack",
+   "of": "5a50ed184a565e5c3bbc96b0352445f2b607f89756a240bc061cdfc43f990583",
+   "file": "whack-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "4fb78e0e"
+  },
+  {
    "app": "wiki",
    "of": "0449b4717acbb16f74665f3e530fa8a691004cdcac4493ff51a41119cd2a6978",
    "file": "wiki-icon.webp",
@@ -478,6 +640,15 @@
    "v": "ec703b5b"
   },
   {
+   "app": "wine",
+   "of": "41095d4641cdea05094600d8b853db43a89654097ca1f8323488a3776f9d688e",
+   "file": "wine-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "fa3d7938"
+  },
+  {
    "app": "wood",
    "of": "a92061993fae99bbad95d6d8ce18c8b6a3b2ef2424a3da44a95a9cf086100fca",
    "file": "wood-icon.webp",
@@ -485,6 +656,15 @@
    "frames": 16,
    "ms": 125,
    "v": "ef7ba06f"
+  },
+  {
+   "app": "zap",
+   "of": "191f4ecbf4ab9933aa8c6cc78461e35033834bcb1da7cb936a560143be75c55e",
+   "file": "zap-icon.webp",
+   "size": 128,
+   "frames": 16,
+   "ms": 125,
+   "v": "9be89fa0"
   }
  ]
 }

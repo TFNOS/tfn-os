@@ -42,7 +42,6 @@
 #include "device_guard.h"
 #include "watch.h"
 #include "notify.h"
-#include "tfphys.h"
 #include "tfsfx.h"
 #include "link.h"
 #include "wifi.h"
@@ -55,7 +54,13 @@
 #include "tfn_abi.inc"
 #undef ELFSYM
 
+// the kind of the app files that this board takes (the store, the install): BOARD_APP_KIND_NAME when the board takes
+// the apps of another kind (the M5Stack StopWatch: am175), else the kind of the build
+#ifdef BOARD_APP_KIND_NAME
+#define TFN_KIND BOARD_APP_KIND_NAME
+#else
 #define TFN_KIND BOARD_KIND_NAME
+#endif
 // the kind of the build as 0 / 1 for the conditions of the ABI table (tfn_abi.inc): the header of the board
 // (boards/<kind>/board_caps.h) defines only its own BOARD_KIND_<kind>
 #ifdef BOARD_KIND_LCD349
